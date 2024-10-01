@@ -11,7 +11,6 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
     {
         public bool CreateCustomer(Customer employee);
         public Customer ReadCustomer(int id);
-        public Customer[] ReadSeveralCustomers(int quantity, int offset);
         public bool UpdaterCustomer(Customer employee);
         public bool DeleteCustomer(Customer employee);
     }
