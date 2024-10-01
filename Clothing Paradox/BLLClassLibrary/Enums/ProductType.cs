@@ -4,9 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BLLClassLibrary.Entities
+namespace BLLClassLibrary.Enums
 {
-    internal class Permission
+    public enum ProductType
     {
+        Vintage,
+        New
     }
 }

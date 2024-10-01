@@ -3,10 +3,31 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BLLClassLibrary.Enums;
 
 namespace BLLClassLibrary.Entities
 {
-    internal class Product
+    public class Product
     {
+        public int Id { get; private set; }
+        public string Name { get; private set; }
+        public string Brand { get; private set; }
+        public string MadeOf { get; private set; }
+        public string OriginCountry { get; private set; }
+        public Size Size {get; private set; }
+        public  ProductType Type { get; private set; }
+
+        public Product(int id, string name, string brand, string madeOf, string originCountry, Size size,
+            ProductType productType)
+        {
+            this.Id = id;
+            this.Name = name;
+            this.Brand = brand;
+            this.MadeOf = madeOf;
+            this.OriginCountry = originCountry;
+            this.Size = size;
+            this.Type = productType;
+        }
+
     }
 }

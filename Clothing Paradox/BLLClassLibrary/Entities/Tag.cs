@@ -6,7 +6,18 @@ using System.Threading.Tasks;
 
 namespace BLLClassLibrary.Entities
 {
-    internal class Tag
+    public class Tag
     {
+        public int Id { get; private set; }
+        public string Name { get; private set; }
+        public string Type { get; private set; }
+
+        public Tag(int id, string name, string Type)
+        {
+            this.Id = id;
+            this.Name = name;
+            this.Type = Type;
+        }
+
     }
 }
