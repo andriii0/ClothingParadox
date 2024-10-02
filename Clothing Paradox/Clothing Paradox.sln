@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.8.34330.188
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DALClassLibrary", "DAL\DALClassLibrary.csproj", "{2532217B-B6D2-4EE9-9B6F-7CDEB880E6AE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DALClassLibrary", "DALClassLibrary\DALClassLibrary.csproj", "{2532217B-B6D2-4EE9-9B6F-7CDEB880E6AE}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Desktop App", "Desktop App\Desktop App.csproj", "{12786954-2ADC-4CC2-B1F6-39074096CD22}"
 EndProject
