@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BLLClassLibrary\BLLClassLibrary.csproj" />
+    <ProjectReference Include="..\DALClassLibrary\DALClassLibrary.csproj" />
     <ProjectReference Include="..\DAL\DALClassLibrary.csproj" />
   </ItemGroup>
 
