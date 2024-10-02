@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace BLLClassLibrary.Enums
 {
-    public enum ProductType
+    public enum Role
     {
-        Vintage,
-        New
+        SalesManager,
+        Admin
     }
 }

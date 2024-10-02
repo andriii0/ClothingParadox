@@ -8,23 +8,23 @@ namespace BLLClassLibrary.Entities
 {
     public abstract class User
     {
-        public int id { get; set; }
-        public string name { get; private set; }
-        public DateOnly dateOfBirth { get; private set; }   //DateOnly
-        public string phoneNumber { get; private set; }
-        public string email { get; private set; }
-        public string? address { get; private set; }
-        public int? imageId { get; private set; }
-
-        public User(int id, string name, DateOnly dateOfBirth, string phoneNumber, string email, string? address, int? imageId)
+        public int Id { get; set; }
+        public string Name { get; private set; }
+        public DateOnly DateOfBirth { get; private set; }   //DateOnly
+        public string PhoneNumber { get; private set; }
+        public string Email { get; private set; }
+        public string? Address { get; private set; }
+        public int Password { get; private set; }
+            
+        public User(int id, string name, DateOnly dateOfBirth, string phoneNumber, string email, string? address, int password)
         {
-            this.id = id;
-            this.name = name;
-            this.dateOfBirth = dateOfBirth;
-            this.phoneNumber = phoneNumber;
-            this.email = email;
-            this.address = address;
-            this.imageId = imageId;
+            this.Id = id;
+            this.Name = name;
+            this.DateOfBirth = dateOfBirth;
+            this.PhoneNumber = phoneNumber;
+            this.Email = email;
+            this.Address = address;
+            this.Password = password;
         }
     }
 }

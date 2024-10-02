@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BLLClassLibrary.Enums;
 
 namespace BLLClassLibrary.Entities
 {
@@ -10,9 +11,9 @@ namespace BLLClassLibrary.Entities
     {
         private List<Role> roles;
 
-        public Employee(int id, string name, DateOnly dateOfBirth, string phoneNumber, string email, string? address, int? imageId, List<Role> roles) : base(id, name, dateOfBirth, phoneNumber, email, address, imageId)
+        public Employee(int id, string name, DateOnly dateOfBirth, string phoneNumber, string email, string? address, int password, List<Role> roles) : base(id, name, dateOfBirth, phoneNumber, email, address, password)
         {
-            this.roles = roles;
+            this.roles = roles ?? new List<Role>();
         }
 
         public void AddRole(Role role)

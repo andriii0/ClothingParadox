@@ -13,7 +13,7 @@ namespace BLLClassLibrary.Entities
 
         NewProduct(DateOnly releaseDate, int id, string name, string brand, string madeOf, string originCountry,
             Size size,
-            ProductType productType) : base(id, name, brand, madeOf, originCountry, size, productType)
+            int amountinStock, List<Tag> tags) : base(id, name, brand, madeOf, originCountry, size, amountinStock, tags)
         {
             this.releaseDate = releaseDate;
         }

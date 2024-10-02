@@ -15,10 +15,11 @@ namespace BLLClassLibrary.Entities
         public string MadeOf { get; private set; }
         public string OriginCountry { get; private set; }
         public Size Size {get; private set; }
-        public  ProductType Type { get; private set; }
+        public int AmountInStock { get; private set; }
+        public List<Tag> Tags { get; private set; }
 
         public Product(int id, string name, string brand, string madeOf, string originCountry, Size size,
-            ProductType productType)
+            int amountInStock, List<Tag> tags)
         {
             this.Id = id;
             this.Name = name;
@@ -26,7 +27,8 @@ namespace BLLClassLibrary.Entities
             this.MadeOf = madeOf;
             this.OriginCountry = originCountry;
             this.Size = size;
-            this.Type = productType;
+            this.AmountInStock = amountInStock;
+            this.Tags = tags ?? new List<Tag>();
         }
 
     }
