@@ -1,3 +1,7 @@
+using BLLClassLibrary.Entities;
+using BLLClassLibrary.Enums;
+using Size = System.Drawing.Size;
+
 namespace Desktop_App
 {
     public partial class MainForm : Form
@@ -9,16 +13,28 @@ namespace Desktop_App
         private Rectangle ImageOriginalSize;
         private Rectangle WelcomeLabelOriginalSize;
 
+        
         public MainForm()
         {
             InitializeComponent();
         }
-
         private void SubmitButton_Click(object sender, EventArgs e)
         {
+            string login = LoginTxtBox.Text;
+            int password = Int32.Parse(PasswordTxtBox.Text);
+
+            if (login == "Admin" && password == 123)
+            {
+                User employee = new Employee(0, login, null, "+31687224488", "admin@gmail.com", null, password, Role.Admin);
+                EmployeeForm employeeForm = new EmployeeForm(employee);
+            }
+            else
+            {
+                MessageBox.Show("Incorrect cridentials");
+            }
 
         }
-
+        
         // form resize 
         private void MainForm_Load(object sender, EventArgs e)
         {

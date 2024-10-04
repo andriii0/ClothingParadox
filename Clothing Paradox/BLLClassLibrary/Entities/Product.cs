@@ -7,7 +7,7 @@ using BLLClassLibrary.Enums;
 
 namespace BLLClassLibrary.Entities
 {
-    public class Product
+    public abstract class Product
     {
         public int Id { get; private set; }
         public string Name { get; private set; }
