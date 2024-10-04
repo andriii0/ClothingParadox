@@ -21,12 +21,17 @@ namespace Desktop_App
         private void SubmitButton_Click(object sender, EventArgs e)
         {
             string login = LoginTxtBox.Text;
-            int password = Int32.Parse(PasswordTxtBox.Text);
-
-            if (login == "Admin" && password == 123)
+            string password = (PasswordTxtBox.Text);
+            if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
+            {
+                MessageBox.Show("Please fill in all the required data");
+                return;
+            }
+            if (login == "Admin" && password == "123")
             {
                 User employee = new Employee(0, login, null, "+31687224488", "admin@gmail.com", null, password, Role.Admin);
                 EmployeeForm employeeForm = new EmployeeForm(employee);
+                employeeForm.Show();
             }
             else
             {
@@ -34,7 +39,7 @@ namespace Desktop_App
             }
 
         }
-        
+
         // form resize 
         private void MainForm_Load(object sender, EventArgs e)
         {

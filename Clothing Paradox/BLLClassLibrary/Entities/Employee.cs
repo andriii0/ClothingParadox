@@ -11,7 +11,7 @@ namespace BLLClassLibrary.Entities
     {
         private Role role;
 
-        public Employee(int id, string name, DateOnly? dateOfBirth, string phoneNumber, string email, string? address, int password, Role role) : base(id, name, dateOfBirth, phoneNumber, email, address, password)
+        public Employee(int id, string name, DateOnly? dateOfBirth, string phoneNumber, string email, string? address, string password, Role role) : base(id, name, dateOfBirth, phoneNumber, email, address, password)
         {
             this.role = role;
         }

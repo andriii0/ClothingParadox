@@ -14,9 +14,9 @@ namespace BLLClassLibrary.Entities
         public string PhoneNumber { get; private set; }
         public string Email { get; private set; }
         public string? Address { get; private set; }
-        public int Password { get; private set; }
+        public string Password { get; private set; }
             
-        public User(int id, string name, DateOnly? dateOfBirth, string phoneNumber, string email, string? address, int password)
+        public User(int id, string name, DateOnly? dateOfBirth, string phoneNumber, string email, string? address, string password)
         {
             this.Id = id;
             this.Name = name;
