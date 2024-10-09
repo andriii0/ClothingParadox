@@ -10,7 +10,7 @@ namespace Web_App.Pages.Products
     {
         public List<Product> Products { get; set; }
 
-        private readonly ProductManager productManager;
+        private ProductManager productManager;
 
         public IndexModel(ProductManager productManager)
         {

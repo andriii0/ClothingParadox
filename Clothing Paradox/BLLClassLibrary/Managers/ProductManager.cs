@@ -12,7 +12,7 @@ namespace BLLClassLibrary.Managers
     {
         private IProductDAL productDAL;
 
-        ProductManager(IProductDAL productDAL)
+        public ProductManager(IProductDAL productDAL)
         {
             this.productDAL = productDAL;
         }
