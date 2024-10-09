@@ -17,14 +17,14 @@ namespace BLLClassLibrary.Managers
             this.productDAL = productDAL;
         }
 
-        public void AddProduct(Product product)
+        public int? AddProduct(Product product)
         {
-            productDAL.AddProduct(product);
+            return productDAL.AddProduct(product);
         }
 
-        public void EditProduct(Product product)
+        public int? UpdateProduct(Product product)
         {
-            productDAL.UpdateProduct(product);
+            return productDAL.UpdateProduct(product);
         }
 
         public void DeleteProduct(Product product)
@@ -32,10 +32,19 @@ namespace BLLClassLibrary.Managers
             productDAL.DeleteProduct(product);
         }
 
-        public string GetProductInfo(int id)
+        public Product GetProductInfo(int id)
         {
-            string info = productDAL.GetProductInfo(id);
-            return info;
+            return productDAL.GetProductInfo(id);
+        }
+
+        public List<Tag> GetProductTags(int id)
+        {
+            return productDAL.GetProductTags(id);
+        }
+
+        public List<Product> GetAllProducts()
+        {
+            return productDAL.GetAllProducts();
         }
     }
 }

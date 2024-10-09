@@ -1,0 +1,62 @@
+﻿@page
+@model Web_App.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2>Products</h2>
+
+@if (Model.Products != null && Model.Products.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Brand</th>
+                <th>Material</th>
+                <th>Country of Origin</th>
+                <th>Size</th>
+                <th>Stock</th>
+                <th>Type</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model.Products)
+            {
+                <tr>
+                    <td>@product.Name</td>
+                    <td>@product.Brand</td>
+                    <td>@product.MadeOf</td>
+                    <td>@product.OriginCountry</td>
+                    <td>@product.Size</td>
+                    <td>@product.AmountInStock</td>
+                    <td>
+                        @if (product is BLLClassLibrary.Entities.VintageProduct)
+                        {
+                            <span>Vintage</span>
+                        }
+                        else if (product is BLLClassLibrary.Entities.NewProduct)
+                        {
+                            <span>New</span>
+                        }
+                    </td>
+                    <td>
+                        @if (product is BLLClassLibrary.Entities.VintageProduct vintageProduct)
+                        {
+                            <span>Condition: @vintageProduct.condition</span>
+                        }
+                        else if (product is BLLClassLibrary.Entities.NewProduct newProduct)
+                        {
+                            <span>Release Date: @newProduct.releaseDate.ToString("yyyy-MM-dd")</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No products available.</p>
+}

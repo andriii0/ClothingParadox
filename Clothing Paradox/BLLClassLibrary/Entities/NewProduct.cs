@@ -11,7 +11,7 @@ namespace BLLClassLibrary.Entities
     {
         public DateOnly releaseDate { get; private set; }
 
-        NewProduct(DateOnly releaseDate, int id, string name, string brand, string madeOf, string originCountry,
+        public NewProduct(DateOnly releaseDate, int id, string name, string brand, string madeOf, string originCountry,
             Size size,
             int amountinStock, List<Tag> tags) : base(id, name, brand, madeOf, originCountry, size, amountinStock, tags)
         {

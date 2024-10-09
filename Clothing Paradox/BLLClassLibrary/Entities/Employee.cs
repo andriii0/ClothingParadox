@@ -9,11 +9,11 @@ namespace BLLClassLibrary.Entities
 {
     public class Employee: User
     {
-        private Role role;
+        public Role Role {get; private set; }
 
         public Employee(int id, string name, DateOnly? dateOfBirth, string phoneNumber, string email, string? address, string password, Role role) : base(id, name, dateOfBirth, phoneNumber, email, address, password)
         {
-            this.role = role;
+            this.Role = role;
         }
 
     }

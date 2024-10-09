@@ -10,13 +10,11 @@ namespace BLLClassLibrary.Entities
     {
         public int Id { get; private set; }
         public string Name { get; private set; }
-        public string Type { get; private set; }
 
-        public Tag(int id, string name, string Type)
+        public Tag(int id, string name)
         {
             this.Id = id;
             this.Name = name;
-            this.Type = Type;
         }
 
     }

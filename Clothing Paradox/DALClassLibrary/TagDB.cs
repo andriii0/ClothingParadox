@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,6 +11,7 @@ namespace DALClassLibrary
 {
     public class TagDB: MainDB, ITagDAL
     {
+        private const string ADD_PRODUCT_TAG  = "INSERT INTO ProductTags (ProductId, TagId) VALUES (@ProductId, @TagId)";
         public void AddTag(Tag tag)
         {
             throw new NotImplementedException();
@@ -24,5 +26,29 @@ namespace DALClassLibrary
         {
             throw new NotImplementedException();
         }
+        public void AddProductTag(int productId, int tagId)
+        {
+            try
+            {
+                using (SqlCommand cmd = GetCommand(ADD_PRODUCT_TAG))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@ProductId", productId);
+                    cmd.Parameters.AddWithValue("@TagId", tagId);
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (SqlException ex)
+            {
+                // Логирование ошибки
+            }
+            finally
+            {
+                CloseConnection();
+            }
+        }
+
     }
 }

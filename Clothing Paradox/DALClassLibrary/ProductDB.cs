@@ -1,26 +1,274 @@
-﻿using BLLClassLibrary.Entities;
+﻿using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using BLLClassLibrary.Entities;
+using BLLClassLibrary.Enums;
 using BLLClassLibrary.Interfaces.DALInterfaces;
 using DALClassLibrary;
 
 namespace DAL
 {
-    public class ProductDB: MainDB, IProductDAL
+    public class ProductDB : MainDB, IProductDAL
     {
-        public void AddProduct(Product product)
+        private const string ADD_PRODUCT = "INSERT INTO Products (Name, Brand, MadeOf, OriginCountry, Size, AmountInStock, IsVintage, Condition, ReleaseDate) OUTPUT INSERTED.Id VALUES (@Name, @Brand, @MadeOf, @OriginCountry, @Size, @AmountInStock, @IsVintage, @Condition, @ReleaseDate);";
+        private const string UPDATE_PRODUCT = "UPDATE Products SET Name = @Name, Brand = @Brand, MadeOf = @MadeOf, OriginCountry = @OriginCountry, Size = @Size, AmountInStock = @AmountInStock, IsVintage = @IsVintage, Condition = @Condition, ReleaseDate = @ReleaseDate WHERE Id = @Id;";
+        private const string DELETE_PRODUCT = "DELETE FROM Products WHERE Id = @Id;";
+        private const string READ_PRODUCT = "SELECT * FROM Products WHERE Id = @Id;";
+        private const string GET_PRODUCT_TAGS = "SELECT Tags.* FROM Tags INNER JOIN ProductTags ON Tags.Id = ProductTags.TagId WHERE ProductTags.ProductId = @ProductId;";
+
+        public int? AddProduct(Product product)
         {
-            throw new NotImplementedException();
+            int? newProductId = null;
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(ADD_PRODUCT))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@Name", product.Name);
+                    cmd.Parameters.AddWithValue("@Brand", product.Brand);
+                    cmd.Parameters.AddWithValue("@MadeOf", product.MadeOf);
+                    cmd.Parameters.AddWithValue("@OriginCountry", product.OriginCountry);
+                    cmd.Parameters.AddWithValue("@Size", product.Size);
+                    cmd.Parameters.AddWithValue("@AmountInStock", product.AmountInStock);
+
+                    if (product is VintageProduct vintageProduct)
+                    {
+                        cmd.Parameters.AddWithValue("@IsVintage", true);
+                        cmd.Parameters.AddWithValue("@Condition", vintageProduct.condition.ToString());
+                        cmd.Parameters.AddWithValue("@ReleaseDate", DBNull.Value);
+                    }
+                    else if (product is NewProduct newProduct)
+                    {
+                        cmd.Parameters.AddWithValue("@IsVintage", false);
+                        cmd.Parameters.AddWithValue("@ReleaseDate", newProduct.releaseDate);
+                        cmd.Parameters.AddWithValue("@Condition", DBNull.Value);
+                    }
+
+                    newProductId = (int?)cmd.ExecuteScalar();
+                }
+            }
+            catch (SqlException ex)
+            {
+                newProductId = null;
+                throw new Exception("Something went wrong...");
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return newProductId;
         }
-        public void UpdateProduct(Product product)
+        public int? UpdateProduct(Product product)
         {
-            throw new NotImplementedException();
+            int? updatedProductId = null;
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(UPDATE_PRODUCT))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@Id", product.Id);
+                    cmd.Parameters.AddWithValue("@Name", product.Name);
+                    cmd.Parameters.AddWithValue("@Brand", product.Brand);
+                    cmd.Parameters.AddWithValue("@MadeOf", product.MadeOf);
+                    cmd.Parameters.AddWithValue("@OriginCountry", product.OriginCountry);
+                    cmd.Parameters.AddWithValue("@Size", product.Size);
+                    cmd.Parameters.AddWithValue("@AmountInStock", product.AmountInStock);
+
+                    if (product is VintageProduct vintageProduct)
+                    {
+                        cmd.Parameters.AddWithValue("@IsVintage", true);
+                        cmd.Parameters.AddWithValue("@Condition", vintageProduct.condition.ToString());
+                        cmd.Parameters.AddWithValue("@ReleaseDate", DBNull.Value);
+                    }
+                    else if (product is NewProduct newProduct)
+                    {
+                        cmd.Parameters.AddWithValue("@IsVintage", false);
+                        cmd.Parameters.AddWithValue("@ReleaseDate", newProduct.releaseDate);
+                        cmd.Parameters.AddWithValue("@Condition", DBNull.Value);
+                    }
+
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    updatedProductId = rowsAffected > 0 ? product.Id : (int?)null;
+                }
+            }
+            catch (SqlException ex)
+            {
+                updatedProductId = null;
+                throw new Exception("Something went wrong...");
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return updatedProductId;
         }
+
+
         public void DeleteProduct(Product product)
         {
-            throw new NotImplementedException();
+            try
+            {
+                using (SqlCommand cmd = GetCommand(DELETE_PRODUCT))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@Id", product.Id);
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Something went wrong...");
+            }
+            finally
+            {
+                CloseConnection();
+            }
         }
-        public string GetProductInfo(int id)
+
+        public Product GetProductInfo(int id)
         {
-            throw new NotImplementedException();
+            Product product = null;
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(READ_PRODUCT))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@Id", id);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            string name = reader["Name"].ToString();
+                            string brand = reader["Brand"].ToString();
+                            string madeOf = reader["MadeOf"].ToString();
+                            string originCountry = reader["OriginCountry"].ToString();
+                            int size = (int)reader["Size"];
+                            int amountInStock = (int)reader["AmountInStock"];
+
+                            bool isVintage = reader["IsVintage"] != DBNull.Value && (bool)reader["IsVintage"];
+                            if (isVintage)
+                            {
+                                Condition condition = (Condition)Enum.Parse(typeof(Condition), reader["Condition"].ToString());
+                                product = new VintageProduct(condition, id, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>());
+                            }
+                            else
+                            {
+                                DateOnly releaseDate = DateOnly.Parse(reader["ReleaseDate"].ToString());
+                                product = new NewProduct(releaseDate, id, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>());
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                product = null;
+                throw new Exception("Something went wrong...");
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return product;
         }
+
+
+        public List<Tag> GetProductTags(int id)
+        {
+            List<Tag> tags = new List<Tag>();
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(GET_PRODUCT_TAGS))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@ProductId", id);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int tagId = (int)reader["Id"];
+                            string tagName = reader["Name"].ToString();
+
+                            tags.Add(new Tag(tagId, tagName));
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Something went wrong...");
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return tags;
+        }
+
+        public List<Product> GetAllProducts()
+        {
+            List<Product> products = new List<Product>();
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand("SELECT * FROM Products"))
+                {
+                    OpenConnection();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int id = (int)reader["Id"];
+                            string name = reader["Name"].ToString();
+                            string brand = reader["Brand"].ToString();
+                            string madeOf = reader["MadeOf"].ToString();
+                            string originCountry = reader["OriginCountry"].ToString();
+                            Size size = (Size)(int)reader["Size"];
+                            int amountInStock = (int)reader["AmountInStock"];
+
+                            bool isVintage = reader["IsVintage"] != DBNull.Value && (bool)reader["IsVintage"];
+                            if (isVintage)
+                            {
+                                Condition condition = (Condition)Enum.Parse(typeof(Condition), reader["Condition"].ToString());
+                                products.Add(new VintageProduct(condition, id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>()));
+                            }
+                            else
+                            {
+                                DateOnly releaseDate = DateOnly.Parse(reader["ReleaseDate"].ToString());
+                                products.Add(new NewProduct(releaseDate, id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>()));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Something went wrong...");
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return products;
+        }
+
     }
 }
