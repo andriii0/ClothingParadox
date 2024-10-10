@@ -1,11 +1,18 @@
+using BLLClassLibrary.Managers;
+using BLLClassLibrary.Interfaces.DALInterfaces;
+using DAL;
+
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.AddScoped<IProductDAL, ProductDB>();
+builder.Services.AddScoped<ProductManager>();
+
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");

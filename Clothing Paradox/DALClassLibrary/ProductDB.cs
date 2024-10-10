@@ -10,11 +10,12 @@ namespace DAL
 {
     public class ProductDB : MainDB, IProductDAL
     {
-        private const string ADD_PRODUCT = "INSERT INTO Products (Name, Brand, MadeOf, OriginCountry, Size, AmountInStock, IsVintage, Condition, ReleaseDate) OUTPUT INSERTED.Id VALUES (@Name, @Brand, @MadeOf, @OriginCountry, @Size, @AmountInStock, @IsVintage, @Condition, @ReleaseDate);";
-        private const string UPDATE_PRODUCT = "UPDATE Products SET Name = @Name, Brand = @Brand, MadeOf = @MadeOf, OriginCountry = @OriginCountry, Size = @Size, AmountInStock = @AmountInStock, IsVintage = @IsVintage, Condition = @Condition, ReleaseDate = @ReleaseDate WHERE Id = @Id;";
+        private const string ADD_PRODUCT = "INSERT INTO Products (Name, Brand, MadeOf, OriginCountry, Size, AmountInStock, IsVintage, Condition, ReleaseDate, ImageId) OUTPUT INSERTED.Id VALUES (@Name, @Brand, @MadeOf, @OriginCountry, @Size, @AmountInStock, @IsVintage, @Condition, @ReleaseDate, @ImageId);";
+        private const string UPDATE_PRODUCT = "UPDATE Products SET Name = @Name, Brand = @Brand, MadeOf = @MadeOf, OriginCountry = @OriginCountry, Size = @Size, AmountInStock = @AmountInStock, IsVintage = @IsVintage, Condition = @Condition, ReleaseDate = @ReleaseDate, ImageId = @ImageId WHERE Id = @Id;";
         private const string DELETE_PRODUCT = "DELETE FROM Products WHERE Id = @Id;";
         private const string READ_PRODUCT = "SELECT * FROM Products WHERE Id = @Id;";
         private const string GET_PRODUCT_TAGS = "SELECT Tags.* FROM Tags INNER JOIN ProductTags ON Tags.Id = ProductTags.TagId WHERE ProductTags.ProductId = @ProductId;";
+        private const string GET_ALL_PRODUCTS = "SELECT * FROM Products;";
 
         public int? AddProduct(Product product)
         {
@@ -32,6 +33,7 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@OriginCountry", product.OriginCountry);
                     cmd.Parameters.AddWithValue("@Size", product.Size);
                     cmd.Parameters.AddWithValue("@AmountInStock", product.AmountInStock);
+                    cmd.Parameters.AddWithValue("@ImageId", (object)product.imageId ?? DBNull.Value);
 
                     if (product is VintageProduct vintageProduct)
                     {
@@ -52,7 +54,7 @@ namespace DAL
             catch (SqlException ex)
             {
                 newProductId = null;
-                throw new Exception("Something went wrong...");
+                throw new Exception("Something went wrong...", ex);
             }
             finally
             {
@@ -61,6 +63,7 @@ namespace DAL
 
             return newProductId;
         }
+
         public int? UpdateProduct(Product product)
         {
             int? updatedProductId = null;
@@ -78,6 +81,7 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@OriginCountry", product.OriginCountry);
                     cmd.Parameters.AddWithValue("@Size", product.Size);
                     cmd.Parameters.AddWithValue("@AmountInStock", product.AmountInStock);
+                    cmd.Parameters.AddWithValue("@ImageId", (object)product.imageId ?? DBNull.Value);
 
                     if (product is VintageProduct vintageProduct)
                     {
@@ -99,7 +103,7 @@ namespace DAL
             catch (SqlException ex)
             {
                 updatedProductId = null;
-                throw new Exception("Something went wrong...");
+                throw new Exception("Something went wrong...", ex);
             }
             finally
             {
@@ -109,7 +113,6 @@ namespace DAL
             return updatedProductId;
         }
 
-
         public void DeleteProduct(Product product)
         {
             try
@@ -117,15 +120,13 @@ namespace DAL
                 using (SqlCommand cmd = GetCommand(DELETE_PRODUCT))
                 {
                     OpenConnection();
-
                     cmd.Parameters.AddWithValue("@Id", product.Id);
-
                     cmd.ExecuteNonQuery();
                 }
             }
             catch (SqlException ex)
             {
-                throw new Exception("Something went wrong...");
+                throw new Exception("Something went wrong...", ex);
             }
             finally
             {
@@ -142,13 +143,13 @@ namespace DAL
                 using (SqlCommand cmd = GetCommand(READ_PRODUCT))
                 {
                     OpenConnection();
-
                     cmd.Parameters.AddWithValue("@Id", id);
 
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
                         if (reader.Read())
                         {
+                            int? imageId = reader["ImageId"] != DBNull.Value ? (int)reader["ImageId"] : (int?)null;
                             string name = reader["Name"].ToString();
                             string brand = reader["Brand"].ToString();
                             string madeOf = reader["MadeOf"].ToString();
@@ -160,12 +161,12 @@ namespace DAL
                             if (isVintage)
                             {
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), reader["Condition"].ToString());
-                                product = new VintageProduct(condition, id, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>());
+                                product = new VintageProduct(condition, id, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), imageId);
                             }
                             else
                             {
                                 DateOnly releaseDate = DateOnly.Parse(reader["ReleaseDate"].ToString());
-                                product = new NewProduct(releaseDate, id, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>());
+                                product = new NewProduct(releaseDate, id, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), imageId);
                             }
                         }
                     }
@@ -173,8 +174,7 @@ namespace DAL
             }
             catch (SqlException ex)
             {
-                product = null;
-                throw new Exception("Something went wrong...");
+                throw new Exception("Something went wrong...", ex);
             }
             finally
             {
@@ -183,7 +183,6 @@ namespace DAL
 
             return product;
         }
-
 
         public List<Tag> GetProductTags(int id)
         {
@@ -194,7 +193,6 @@ namespace DAL
                 using (SqlCommand cmd = GetCommand(GET_PRODUCT_TAGS))
                 {
                     OpenConnection();
-
                     cmd.Parameters.AddWithValue("@ProductId", id);
 
                     using (SqlDataReader reader = cmd.ExecuteReader())
@@ -211,7 +209,7 @@ namespace DAL
             }
             catch (SqlException ex)
             {
-                throw new Exception("Something went wrong...");
+                throw new Exception("Something went wrong...", ex);
             }
             finally
             {
@@ -227,7 +225,7 @@ namespace DAL
 
             try
             {
-                using (SqlCommand cmd = GetCommand("SELECT * FROM Products"))
+                using (SqlCommand cmd = GetCommand(GET_ALL_PRODUCTS))
                 {
                     OpenConnection();
 
@@ -236,6 +234,7 @@ namespace DAL
                         while (reader.Read())
                         {
                             int id = (int)reader["Id"];
+                            int? imageId = reader["ImageId"] != DBNull.Value ? (int)reader["ImageId"] : (int?)null;
                             string name = reader["Name"].ToString();
                             string brand = reader["Brand"].ToString();
                             string madeOf = reader["MadeOf"].ToString();
@@ -247,12 +246,12 @@ namespace DAL
                             if (isVintage)
                             {
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), reader["Condition"].ToString());
-                                products.Add(new VintageProduct(condition, id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>()));
+                                products.Add(new VintageProduct(condition, id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>(), imageId));
                             }
                             else
                             {
                                 DateOnly releaseDate = DateOnly.Parse(reader["ReleaseDate"].ToString());
-                                products.Add(new NewProduct(releaseDate, id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>()));
+                                products.Add(new NewProduct(releaseDate, id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>(), imageId));
                             }
                         }
                     }
@@ -260,7 +259,7 @@ namespace DAL
             }
             catch (SqlException ex)
             {
-                throw new Exception("Something went wrong...");
+                throw new Exception("Something went wrong...", ex);
             }
             finally
             {
@@ -269,6 +268,5 @@ namespace DAL
 
             return products;
         }
-
     }
 }

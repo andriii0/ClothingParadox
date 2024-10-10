@@ -12,7 +12,7 @@ namespace BLLClassLibrary.Entities
         public Condition condition { get; set; }
 
         public VintageProduct(Condition condition, int id, string name, string brand, string madeOf, string originCountry, Size size,
-            int amountinStock, List<Tag> tags) : base(id, name, brand, madeOf, originCountry, size, amountinStock, tags)
+            int amountinStock, List<Tag> tags, int? imageId) : base(id, name, brand, madeOf, originCountry, size, amountinStock, tags, imageId)
         {
             this.condition = condition;
         }
