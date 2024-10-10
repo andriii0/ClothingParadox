@@ -180,7 +180,9 @@ namespace DAL
                         {
                             int id = (int)reader["Id"];
                             string name = reader["Name"].ToString();
-                            DateOnly? dateOfBirth = reader["DateOfBirth"] != DBNull.Value ? DateOnly.Parse(reader["DateOfBirth"].ToString()) : null;
+                            DateOnly? dateOfBirth = reader["DateOfBirth"] != DBNull.Value
+                                ? DateOnly.FromDateTime(DateTime.Parse(reader["DateOfBirth"].ToString()))
+                                : null;
                             string phoneNumber = reader["PhoneNumber"].ToString();
                             string address = reader["Address"] != DBNull.Value ? reader["Address"].ToString() : null;
                             string password = reader["Password"].ToString();
