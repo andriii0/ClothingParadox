@@ -14,6 +14,8 @@ namespace DAL
         private const string UPDATE_USER = "UPDATE Users SET Name = @Name, DateOfBirth = @DateOfBirth, PhoneNumber = @PhoneNumber, Email = @Email, Address = @Address, Role = @Role WHERE Id = @Id;";
         private const string DELETE_USER = "DELETE FROM Users WHERE Id = @Id;";
         private const string CHECK_PASSWORD = "SELECT Password FROM Users WHERE Id = @Id;";
+        private const string READ_USER_BY_EMAIL= "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role FROM Users WHERE Email = @Email;";
+
 
         public int? AddUser(User user, int password)
         {
@@ -159,6 +161,54 @@ namespace DAL
             {
                 CloseConnection();
             }
+            return user;
+        }
+        public User GetUserInfoByEmail(string email)
+        {
+            User? user = null;
+            try
+            {
+                using (SqlCommand cmd = GetCommand(READ_USER_BY_EMAIL))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@Email", email);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            int id = (int)reader["Id"];
+                            string name = reader["Name"].ToString();
+                            DateOnly? dateOfBirth = reader["DateOfBirth"] != DBNull.Value ? DateOnly.Parse(reader["DateOfBirth"].ToString()) : null;
+                            string phoneNumber = reader["PhoneNumber"].ToString();
+                            string address = reader["Address"] != DBNull.Value ? reader["Address"].ToString() : null;
+                            string password = reader["Password"].ToString();
+
+                            Role role = (Role)Enum.Parse(typeof(Role), reader["Role"].ToString());
+
+                            if (role == Role.Customer)
+                            {
+                                user = new Customer(id, name, dateOfBirth, phoneNumber, email, address, password);
+                            }
+                            else
+                            {
+                                user = new Employee(id, name, dateOfBirth, phoneNumber, email, address, password, role);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                user = null;
+                throw new Exception("Something went wrong...", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
             return user;
         }
 

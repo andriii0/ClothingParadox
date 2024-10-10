@@ -29,22 +29,35 @@ namespace BLLClassLibrary.Managers
         {
             userDAL.DeleteUser(user);
         }
-        public void GetUserInfo(int id)
+        public User GetUserInfo(int id)
         {
-            userDAL.GetUserInfo(id);
+            return userDAL.GetUserInfo(id);
+        }
+        public User GetUserInfoByEmail(string email)
+        {
+            return userDAL.GetUserInfoByEmail(email);
         }
 
-        public bool CheckPassword(User user, int password)
+        public bool CheckPassword(string email, string password)
         {
-            if (userDAL.CheckPassword(user, password) == false)
+            User user = GetUserInfoByEmail(email);
+            if (user == null || user.Email != email)
             {
                 return false;
             }
+
+
+            // to be hashed later on
+            if (user.Password == password)
+            {
+                return true; 
+            }
             else
             {
-                return true;
+                return false; 
             }
         }
+
 
     }
 }
