@@ -243,16 +243,24 @@ namespace DAL
                             int amountInStock = (int)reader["AmountInStock"];
 
                             bool isVintage = reader["IsVintage"] != DBNull.Value && (bool)reader["IsVintage"];
+                            Product product;
+
                             if (isVintage)
                             {
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), reader["Condition"].ToString());
-                                products.Add(new VintageProduct(condition, id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>(), imageId));
+                                product = new VintageProduct(condition, id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>(), imageId);
                             }
                             else
                             {
-                                DateOnly releaseDate = DateOnly.Parse(reader["ReleaseDate"].ToString());
-                                products.Add(new NewProduct(releaseDate, id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>(), imageId));
+                                DateOnly? releaseDate = null;
+                                if (reader["ReleaseDate"] != DBNull.Value && !string.IsNullOrEmpty(reader["ReleaseDate"].ToString()))
+                                {
+                                    releaseDate = DateOnly.Parse(reader["ReleaseDate"].ToString());
+                                }
+                                product = new NewProduct(releaseDate ?? default(DateOnly), id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>(), imageId);
                             }
+
+                            products.Add(product);
                         }
                     }
                 }

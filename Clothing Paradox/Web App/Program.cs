@@ -1,6 +1,7 @@
 using BLLClassLibrary.Managers;
 using BLLClassLibrary.Interfaces.DALInterfaces;
 using DAL;
+using DALClassLibrary;
 
 
 var builder = WebApplication.CreateBuilder(args);
