@@ -16,6 +16,7 @@
                     <p class="card-text"><strong>Surname:</strong> @Model.CurrentUser.Email</p>
                     <p class="card-text"><strong>Phone Number:</strong> @Model.CurrentUser.PhoneNumber</p>
                     <p class="card-text"><strong>Address:</strong> @Model.CurrentUser.Address</p>
+                    <p class="card-text"><strong>Role:</strong> @Model.UserRole</p>
                     <form method="post" asp-page-handler="Logout">
                         <button type="submit" class="btn btn-danger">Logout</button>
                     </form>

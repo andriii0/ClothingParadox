@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication;
+using BLLClassLibrary.Enums;
 
 namespace Web_App.Pages.Account
 {
@@ -14,6 +15,7 @@ namespace Web_App.Pages.Account
         private UserManager userManager;
 
         public User CurrentUser { get; private set; }
+        public string UserRole { get; private set; }
 
         public ProfileModel(UserManager userManager)
         {
@@ -23,7 +25,8 @@ namespace Web_App.Pages.Account
         public void OnGet()
         {
             var email = User.Identity.Name; 
-            CurrentUser = userManager.GetUserInfoByEmail(email); 
+            CurrentUser = userManager.GetUserInfoByEmail(email);
+            UserRole = CurrentUser is Employee employee ? employee.Role.ToString() : Role.Customer.ToString();
         }
         public async Task<IActionResult> OnPostLogout()
         {
