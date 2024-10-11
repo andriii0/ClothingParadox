@@ -140,13 +140,13 @@ namespace DAL
 
                             Role role = (Role)Enum.Parse(typeof(Role), reader["Role"].ToString());
 
-                            if (role == Role.Customer)
+                            if (role == Role.Admin || role == Role.SalesManager)
                             {
-                                user = new Customer(id, name, dateOfBirth, phoneNumber, email, address, password);
+                                user = new Employee(id, name, dateOfBirth, phoneNumber, email, address, password, role);
                             }
                             else
                             {
-                                user = new Employee(id, name, dateOfBirth, phoneNumber, email, address, password, role);
+                                user = new Customer(id, name, dateOfBirth, phoneNumber, email, address, password);
                             }
                         }
                     }
