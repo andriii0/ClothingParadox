@@ -1,25 +1,29 @@
-using BLLClassLibrary.Managers;
 using BLLClassLibrary.Interfaces.DALInterfaces;
+using BLLClassLibrary.Managers;
 using DAL;
-using DALClassLibrary;
-
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Настройка сервисов
 builder.Services.AddRazorPages();
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login"; 
+        options.AccessDeniedPath = "/Account/AccessDenied";
+    });
 
 builder.Services.AddScoped<IProductDAL, ProductDB>();
 builder.Services.AddScoped<ProductManager>();
 builder.Services.AddScoped<IUserDAL, UserDB>();
 builder.Services.AddScoped<UserManager>();
 
-
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -28,9 +32,10 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseAuthorization();
+app.UseAuthentication(); 
+app.UseAuthorization();  
 
-app.MapRazorPages();
+app.MapRazorPages(); 
 
 app.MapFallbackToPage("/Products/MainPage");
 

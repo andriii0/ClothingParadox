@@ -1,0 +1,26 @@
+﻿@page
+@model Web_App.Pages.Account.ProfileModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center">Profile</h2>
+
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">User Information</h5>
+                    <p class="card-text"><strong>Name:</strong> @Model.CurrentUser.Name</p>
+                    <p class="card-text"><strong>Surname:</strong> @Model.CurrentUser.Email</p>
+                    <p class="card-text"><strong>Phone Number:</strong> @Model.CurrentUser.PhoneNumber</p>
+                    <p class="card-text"><strong>Address:</strong> @Model.CurrentUser.Address</p>
+                    <form method="post" asp-page-handler="Logout">
+                        <button type="submit" class="btn btn-danger">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

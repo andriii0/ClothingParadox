@@ -1,32 +1,36 @@
 ﻿@page
 @model Web_App.Pages.Account.LoginModel
 @{
+    Layout = "_Layout";
+    ViewData["Title"] = "Login";
 }
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
-    <title>Login</title>
-</head>
-<body>
 <div class="container mt-5">
     <h2 class="text-center">Login</h2>
+    
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@error.ErrorMessage</p>
+            }
+        </div>
+    }
+    
     <form method="post">
         <div class="form-group">
-                <label for="email">email</label>
-                <input type="text" class="form-control" id="email" name="email" required />
+            <label for="email">Email</label>
+            <input type="text" class="form-control" id="email" name="email" required />
         </div>
         <div class="form-group">
             <label for="password">Password</label>
             <input type="password" class="form-control" id="password" name="password" required />
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Login</button>
+        <div>
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </div>
     </form>
     <div class="text-center mt-3">
         <a href="/Account/Register">Don't have an account? Register here.</a>
     </div>
 </div>
-</body>
-</html>
