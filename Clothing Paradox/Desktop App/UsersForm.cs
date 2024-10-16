@@ -1,0 +1,53 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using BLLClassLibrary.Entities;
+using BLLClassLibrary.Managers;
+using Desktop_App.UCforms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
+
+
+namespace Desktop_App
+{
+    public partial class UsersForm : Form
+    {
+
+        private User currentUser;
+        private UserManager userManager;
+
+
+
+        public UsersForm(User user, UserManager userManager)
+        {
+            InitializeComponent();
+            this.currentUser = user;
+            this.userManager = userManager; 
+            LoadUsers();
+        }
+
+        private void LoadUsers()
+        {
+            List<User> users = userManager.GetAllUsers();
+
+            flowLayoutPanel.Controls.Clear();
+
+            foreach (User user in users)
+            {
+                Users userControl = new Users();
+                userControl.SetUserData(user);
+
+                flowLayoutPanel.Controls.Add(userControl); 
+            }
+        }
+
+
+    }
+
+}

@@ -1,3 +1,7 @@
+using BLLClassLibrary.Interfaces.DALInterfaces;
+using BLLClassLibrary.Managers;
+using DAL;
+
 namespace Desktop_App
 {
     internal static class Program
@@ -10,8 +14,10 @@ namespace Desktop_App
         {
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
+            IUserDAL userDal = new UserDB();
+            UserManager userManager = new UserManager(userDal);
             ApplicationConfiguration.Initialize();
-            Application.Run(new MainForm());
+            Application.Run(new LoginForm(userManager));
         }
     }
 }

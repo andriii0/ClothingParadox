@@ -1,6 +1,6 @@
 ﻿namespace Desktop_App
 {
-    partial class MainForm
+    partial class LoginForm
     {
         /// <summary>
         ///  Required designer variable.
@@ -62,7 +62,7 @@
             LoginTxtBox.Font = new Font("Yu Gothic UI", 24F);
             LoginTxtBox.Location = new Point(575, 137);
             LoginTxtBox.Name = "LoginTxtBox";
-            LoginTxtBox.PlaceholderText = "Login/Email";
+            LoginTxtBox.PlaceholderText = "Email";
             LoginTxtBox.Size = new Size(402, 50);
             LoginTxtBox.TabIndex = 2;
             // 
@@ -108,7 +108,7 @@
             SubmitButton.TextOffset = new Point(0, 0);
             SubmitButton.Click += SubmitButton_Click;
             // 
-            // MainForm
+            // LoginForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -119,10 +119,8 @@
             Controls.Add(LoginTxtBox);
             Controls.Add(WelcomeLabel);
             Controls.Add(PictureBox);
-            Name = "MainForm";
+            Name = "LoginForm";
             Text = "Clothing Paradox";
-            Load += MainForm_Load;
-            Resize += MainForm_Resize;
             ResumeLayout(false);
             PerformLayout();
         }

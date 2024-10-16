@@ -58,6 +58,10 @@ namespace BLLClassLibrary.Managers
             }
         }
 
+        public List<User> GetAllUsers()
+        {
+            return userDAL.GetAllUsers();
+        }
 
     }
 }

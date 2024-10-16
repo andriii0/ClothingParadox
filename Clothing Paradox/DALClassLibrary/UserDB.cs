@@ -15,7 +15,7 @@ namespace DAL
         private const string DELETE_USER = "DELETE FROM Users WHERE Id = @Id;";
         private const string CHECK_PASSWORD = "SELECT Password FROM Users WHERE Id = @Id;";
         private const string READ_USER_BY_EMAIL= "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role FROM Users WHERE Email = @Email;";
-
+        private const string GET_ALL_USERS = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role FROM Users;";
 
         public int? AddUser(User user, int password)
         {
@@ -244,5 +244,55 @@ namespace DAL
             }
             return isPasswordCorrect;
         }
+
+        public List<User> GetAllUsers()
+        {
+            List<User> users = new List<User>();
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(GET_ALL_USERS))
+                {
+                    OpenConnection();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int id = (int)reader["Id"];
+                            string name = reader["Name"].ToString();
+                            DateOnly? dateOfBirth = reader["DateOfBirth"] != DBNull.Value
+                                ? DateOnly.FromDateTime(DateTime.Parse(reader["DateOfBirth"].ToString()))
+                                : null;
+                            string phoneNumber = reader["PhoneNumber"].ToString();
+                            string email = reader["Email"].ToString();
+                            string address = reader["Address"] != DBNull.Value ? reader["Address"].ToString() : null;
+                            string password = reader["Password"].ToString();
+                            Role role = (Role)Enum.Parse(typeof(Role), reader["Role"].ToString());
+
+                            if (role == Role.Customer)
+                            {
+                                users.Add(new Customer(id, name, dateOfBirth, phoneNumber, email, address, password));
+                            }
+                            else
+                            {
+                                users.Add(new Employee(id, name, dateOfBirth, phoneNumber, email, address, password, role));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Something went wrong while retrieving users", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return users;
+        }
+
     }
 }

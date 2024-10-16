@@ -1,0 +1,115 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using BLLClassLibrary.Entities;
+using BLLClassLibrary.Managers;
+
+namespace Desktop_App
+{
+    public partial class MainPage : Form
+    {
+        private bool mouseDown;
+        private Point lastLocation;
+        private User currentUser;
+        private UserManager userManager;
+
+        private MainPageManager buttonDesigner;
+        public event EventHandler MainLoggedOut;
+        public event EventHandler MainPageClosed;
+
+        public MainPage(User currentUser, UserManager userManager)
+        {
+            InitializeComponent();
+            MainPanel.Height = BtnUsers.Height;
+            MainPanel.Top = BtnUsers.Top;
+            MainPanel.Left = BtnUsers.Left;
+            LiveTimeTimer.Start();
+            this.currentUser = currentUser;
+            this.userManager = userManager;
+        }
+
+
+        public void Loadform(object Form)
+        {
+            if (this.MainPanel.Controls.Count > 0)
+                this.MainPanel.Controls.RemoveAt(0);
+            Form f = Form as Form;
+            f.TopLevel = false;
+            f.Dock = DockStyle.Fill;
+            this.MainPanel.Controls.Add(f);
+            this.MainPanel.Tag = f;
+            f.Show();
+        }
+
+        private void TopBarPanel_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                int dx = e.X - lastLocation.X;
+                int dy = e.Y - lastLocation.Y;
+                this.Location = new Point(this.Left + dx, this.Top + dy);
+            }
+        }
+
+        private void BtnClose_Click(object sender, EventArgs e)
+        {
+            MainPageClosed?.Invoke(this, EventArgs.Empty);
+            this.Close();
+
+        }
+
+        private void BtnMaximize_Click(object sender, EventArgs e)
+        {
+            if (this.WindowState == FormWindowState.Normal)
+
+                this.WindowState = FormWindowState.Maximized;
+
+            else
+                this.WindowState = FormWindowState.Normal;
+
+        }
+
+        private void MinimizeBtn_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
+        }
+
+        private void TopBarPanel_MouseDown(object sender, MouseEventArgs e)
+        {
+            lastLocation = e.Location;
+        }
+
+        private void LiveTimeTimer_Tick(object sender, EventArgs e)
+        {
+            TimeLBL.Text = DateTime.Now.ToString("hh:mm:ss");
+        }
+
+        private void MainPage_Load(object sender, EventArgs e)
+        {
+            buttonDesigner = new MainPageManager(currentUser, userManager);
+            WelcomeLbl.Text = $"Welcome, {currentUser.Name}";
+        }
+
+        private void BtnEmployees_Click_1(object sender, EventArgs e)
+        {
+            buttonDesigner.ButtonDesign(new UsersForm(currentUser, userManager), PnlNav, BtnUsers);
+        }
+
+        private void BtnProducts_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void MainPage_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
+        }
+    }
+}
