@@ -12,6 +12,6 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         public void AddTag(Tag tag);
         public void UpdateTag(Tag tag);
         public void DeleteTag(Tag tag);
-        public void AddProductTag(int productId, int tagId);
+        public void AddTagToProduct(int productId, int tagId);
     }
 }

@@ -215,7 +215,7 @@ namespace DAL
         }
 
 
-        public bool CheckPassword(User user, int password)
+        public bool CheckPassword(User user, string password)
         {
             bool isPasswordCorrect = false;
             try
@@ -227,7 +227,7 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Id", user.Id);
 
                     object result = cmd.ExecuteScalar();
-                    if (result != null && (int)result == password)
+                    if (result != null && result == password)
                     {
                         isPasswordCorrect = true;
                     }

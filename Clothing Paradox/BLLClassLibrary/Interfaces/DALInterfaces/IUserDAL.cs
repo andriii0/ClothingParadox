@@ -14,7 +14,7 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         public int? DeleteUser(User user);
         public User GetUserInfo(int id);
         public User GetUserInfoByEmail(string email);
-        public bool CheckPassword(User user, int password);
+        public bool CheckPassword(User user, string password);
         public List<User> GetAllUsers();
     }
 }

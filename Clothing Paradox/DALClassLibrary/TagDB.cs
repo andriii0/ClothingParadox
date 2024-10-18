@@ -26,7 +26,7 @@ namespace DALClassLibrary
         {
             throw new NotImplementedException();
         }
-        public void AddProductTag(int productId, int tagId)
+        public void AddTagToProduct(int productId, int tagId)
         {
             try
             {

@@ -16,7 +16,7 @@ namespace BLLClassLibrary.Entities
         [DataType(DataType.EmailAddress)]
         public string Email { get; private set; }
         public string? Address { get; private set; }
-        public string Password { get; private set; }
+        public string Password { get; private set; } //to be hashed
             
         public User(int id, string name, DateOnly? dateOfBirth, string phoneNumber, string email, string? address, string password)
         {

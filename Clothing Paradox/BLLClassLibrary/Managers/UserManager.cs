@@ -41,22 +41,16 @@ namespace BLLClassLibrary.Managers
         public bool CheckPassword(string email, string password)
         {
             User user = GetUserInfoByEmail(email);
-            if (user == null || user.Email != email)
+
+            if (user == null)
             {
                 return false;
             }
 
-
-            // to be hashed later on
-            if (user.Password == password)
-            {
-                return true; 
-            }
-            else
-            {
-                return false; 
-            }
+            //to be hashed later on
+            return userDAL.CheckPassword(user, password);
         }
+
 
         public List<User> GetAllUsers()
         {

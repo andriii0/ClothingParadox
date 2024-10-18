@@ -30,5 +30,10 @@ namespace BLLClassLibrary.Managers
         {
             tagDAL.DeleteTag(tag);
         }
+
+        public void AddTagToProduct(int productId, int tagId)
+        {
+            tagDAL.AddTagToProduct(productId, tagId);
+        }
     }
 }
