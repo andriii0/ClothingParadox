@@ -42,7 +42,7 @@ namespace DALClassLibrary
             }
             catch (SqlException ex)
             {
-                // Логирование ошибки
+                throw new Exception("Something went wrong...", ex);
             }
             finally
             {
