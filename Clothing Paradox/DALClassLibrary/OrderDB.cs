@@ -10,9 +10,9 @@ namespace DALClassLibrary
     public class OrderDB : MainDB, IOrderDAL
     {
         private const string ADD_ORDER = @"
-            INSERT INTO Orders (CustomerId, Date, OrderStatus) 
+            INSERT INTO Orders (CustomerId, OrderDate, OrderStatus) 
             OUTPUT INSERTED.OrderId 
-            VALUES (@CustomerId, @Date, @OrderStatus);
+            VALUES (@CustomerId, @OrderDate, @OrderStatus);
         ";
 
         private const string ADD_ORDER_PRODUCT = @"
@@ -22,7 +22,7 @@ namespace DALClassLibrary
 
         private const string UPDATE_ORDER = @"
             UPDATE Orders 
-            SET Date = @Date, OrderStatus = @OrderStatus 
+            SET OrderDate = @OrderDate, OrderStatus = @OrderStatus 
             WHERE OrderId = @OrderId;
         ";
 
@@ -47,8 +47,8 @@ namespace DALClassLibrary
                 using (SqlCommand cmd = GetCommand(ADD_ORDER))
                 {
                     OpenConnection();
-                    cmd.Parameters.AddWithValue("@CustomerId", customer.Id); 
-                    cmd.Parameters.AddWithValue("@Date", order.date);
+                    cmd.Parameters.AddWithValue("@CustomerId", customer.Id);
+                    cmd.Parameters.AddWithValue("@OrderDate", order.date);
                     cmd.Parameters.AddWithValue("@OrderStatus", order.orderStatus.ToString());
 
                     int orderId = (int)cmd.ExecuteScalar();
@@ -82,7 +82,7 @@ namespace DALClassLibrary
                 {
                     OpenConnection();
                     cmd.Parameters.AddWithValue("@OrderId", order.orderId);
-                    cmd.Parameters.AddWithValue("@Date", order.date);
+                    cmd.Parameters.AddWithValue("@OrderDate", order.date);
                     cmd.Parameters.AddWithValue("@OrderStatus", order.orderStatus.ToString());
                     cmd.ExecuteNonQuery();
                 }
@@ -133,7 +133,7 @@ namespace DALClassLibrary
                     {
                         if (reader.Read())
                         {
-                            DateTime date = (DateTime)reader["Date"];
+                            DateTime date = (DateTime)reader["OrderDate"];
                             OrderStatus status = (OrderStatus)Enum.Parse(typeof(OrderStatus), reader["OrderStatus"].ToString());
 
                             List<Product> products = GetOrderProducts(id);
