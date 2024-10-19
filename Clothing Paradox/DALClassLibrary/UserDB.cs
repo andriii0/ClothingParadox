@@ -227,10 +227,11 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Id", user.Id);
 
                     object result = cmd.ExecuteScalar();
-                    if (result != null && result == password)
+                    if (result != null && result.ToString() == password)
                     {
                         isPasswordCorrect = true;
                     }
+
                 }
             }
             catch (SqlException ex)
