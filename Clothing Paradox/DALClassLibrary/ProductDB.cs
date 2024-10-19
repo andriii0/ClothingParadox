@@ -154,19 +154,28 @@ namespace DAL
                             string brand = reader["Brand"].ToString();
                             string madeOf = reader["MadeOf"].ToString();
                             string originCountry = reader["OriginCountry"].ToString();
-                            int size = (int)reader["Size"];
+                            Size size = (Size)(int)reader["Size"];
                             int amountInStock = (int)reader["AmountInStock"];
 
                             bool isVintage = reader["IsVintage"] != DBNull.Value && (bool)reader["IsVintage"];
+
                             if (isVintage)
                             {
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), reader["Condition"].ToString());
-                                product = new VintageProduct(condition, id, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), imageId);
+                                product = new VintageProduct(condition, id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>(), imageId);
                             }
                             else
                             {
-                                DateOnly releaseDate = DateOnly.Parse(reader["ReleaseDate"].ToString());
-                                product = new NewProduct(releaseDate, id, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), imageId);
+                                DateTime? releaseDate = null;
+                                if (reader["ReleaseDate"] != DBNull.Value)
+                                {
+                                    releaseDate = reader.GetDateTime(reader.GetOrdinal("ReleaseDate"));
+                                }
+
+                                product = new NewProduct(
+                                    releaseDate.HasValue ? DateOnly.FromDateTime(releaseDate.Value) : default(DateOnly),
+                                    id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>(), imageId
+                                );
                             }
                         }
                     }
@@ -183,6 +192,7 @@ namespace DAL
 
             return product;
         }
+
 
         public List<Tag> GetProductTags(int id)
         {
