@@ -252,12 +252,14 @@ namespace DAL
                             }
                             else
                             {
-                                DateOnly? releaseDate = null;
-                                if (reader["ReleaseDate"] != DBNull.Value && !string.IsNullOrEmpty(reader["ReleaseDate"].ToString()))
+                                DateTime? releaseDate = null;
+                                if (reader["ReleaseDate"] != DBNull.Value)
                                 {
-                                    releaseDate = DateOnly.Parse(reader["ReleaseDate"].ToString());
+                                    releaseDate = reader.GetDateTime(reader.GetOrdinal("ReleaseDate"));
                                 }
-                                product = new NewProduct(releaseDate ?? default(DateOnly), id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>(), imageId);
+
+                                product = new NewProduct(releaseDate.HasValue ? DateOnly.FromDateTime(releaseDate.Value) : default(DateOnly),
+                                                         id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>(), imageId);
                             }
 
                             products.Add(product);
