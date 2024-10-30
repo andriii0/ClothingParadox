@@ -28,7 +28,7 @@ namespace Desktop_App.UCforms
             {
                 if (employee.Role == Role.Admin)
                 {
-                    RoleLabel.Content = "Owner";
+                    RoleLabel.Content = "Admin";
                 }
                 else
                 {
