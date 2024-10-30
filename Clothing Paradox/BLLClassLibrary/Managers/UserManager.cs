@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using BLLClassLibrary.Entities;
@@ -17,9 +18,10 @@ namespace BLLClassLibrary.Managers
             this.userDAL = userDAL;
         }
 
-        public void AddUser(User user, int password)
+        public int? AddUser(User user, string password)
         {
-            userDAL.AddUser(user, password);
+            user.PasswordHash = HashPassword(password);
+            return userDAL.AddUser(user);
         }
         public void UpdateUser(User user)
         {
@@ -38,19 +40,28 @@ namespace BLLClassLibrary.Managers
             return userDAL.GetUserInfoByEmail(email);
         }
 
+
         public bool CheckPassword(string email, string password)
         {
             User user = GetUserInfoByEmail(email);
-
             if (user == null)
             {
                 return false;
             }
 
-            //to be hashed later on
-            return userDAL.CheckPassword(user, password);
+            string hashedPassword = HashPassword(password);
+            return user.PasswordHash == hashedPassword;
         }
 
+        private string HashPassword(string password)
+        {
+            using (var sha256 = SHA256.Create())
+            {
+                var bytes = Encoding.UTF8.GetBytes(password);
+                var hash = sha256.ComputeHash(bytes);
+                return Convert.ToBase64String(hash);
+            }
+        }
 
         public List<User> GetAllUsers()
         {

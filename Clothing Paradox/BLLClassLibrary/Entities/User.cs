@@ -16,9 +16,10 @@ namespace BLLClassLibrary.Entities
         [DataType(DataType.EmailAddress)]
         public string Email { get; private set; }
         public string? Address { get; private set; }
-        public string Password { get; private set; } //to be hashed
-            
-        public User(int id, string name, DateOnly? dateOfBirth, string phoneNumber, string email, string? address, string password)
+        public string PasswordHash { get; set; } //saving hashed password so set is public 
+
+
+        public User(int id, string name, DateOnly? dateOfBirth, string phoneNumber, string email, string? address, string passwordHash)
         {
             this.Id = id;
             this.Name = name;
@@ -26,7 +27,7 @@ namespace BLLClassLibrary.Entities
             this.PhoneNumber = phoneNumber;
             this.Email = email;
             this.Address = address;
-            this.Password = password;
+            this.PasswordHash = passwordHash;
         }
     }
 }

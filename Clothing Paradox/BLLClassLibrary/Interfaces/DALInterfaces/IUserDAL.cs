@@ -9,12 +9,11 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
 {
     public interface IUserDAL
     {
-        public int? AddUser(User user, int password);
-        public int? UpdateUser(User user);
-        public int? DeleteUser(User user);
-        public User GetUserInfo(int id);
-        public User GetUserInfoByEmail(string email);
-        public bool CheckPassword(User user, string password);
-        public List<User> GetAllUsers();
+        int? AddUser(User user);
+        int? UpdateUser(User user);
+        int? DeleteUser(User user);
+        User GetUserInfo(int id);
+        User GetUserInfoByEmail(string email);
+        List<User> GetAllUsers();
     }
 }

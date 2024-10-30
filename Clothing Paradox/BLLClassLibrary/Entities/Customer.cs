@@ -11,7 +11,7 @@ namespace BLLClassLibrary.Entities
     {
         private List<Order> orders;
         public Customer(int id, string name, DateOnly? dateOfBirth, string phoneNumber, string email, string address,
-            string password) : base(id, name, dateOfBirth, phoneNumber, email, address, password)
+            string passwordHash) : base(id, name, dateOfBirth, phoneNumber, email, address, passwordHash)
         {
             orders = orders ?? new List<Order>();
         }

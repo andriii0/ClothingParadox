@@ -8,7 +8,6 @@ namespace BLLClassLibrary.Enums
 {
     public enum Role
     {
-        Customer,
         SalesManager,
         Admin
     }

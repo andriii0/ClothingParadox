@@ -32,7 +32,6 @@ namespace Desktop_App
                 MessageBox.Show("User not found");
                 return;
             }
-
             if (!userManager.CheckPassword(user.Email, password))
             {
                 MessageBox.Show("Incorrect credentials");
