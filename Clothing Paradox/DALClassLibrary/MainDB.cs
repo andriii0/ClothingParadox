@@ -10,7 +10,7 @@ namespace DALClassLibrary
 {
     public abstract class MainDB
     {
-        private const string CONNECTION_STRING = "Server=mssqlstud.fhict.local;Database=dbi531789_clothingpx;User Id=dbi531789_clothingpx;Password=1234;";
+        private const string CONNECTION_STRING = "Server=mssqlstud.fhict.local;Database=dbi531789_clothingpx;User Id=dbi531789_clothingpx;Password=1234;MultipleActiveResultSets=True;";
         private static SqlConnection? sqlConnection;
 
         public MainDB()
@@ -20,8 +20,13 @@ namespace DALClassLibrary
 
         protected void OpenConnection()
         {
-            MainDB.sqlConnection.Open();
+            if (sqlConnection.State != System.Data.ConnectionState.Open)
+            {
+                MainDB.sqlConnection.Open();
+            }
         }
+
+
 
         protected void CloseConnection()
         {

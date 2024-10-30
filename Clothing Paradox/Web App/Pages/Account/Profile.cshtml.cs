@@ -24,9 +24,17 @@ namespace Web_App.Pages.Account
 
         public void OnGet()
         {
-            var email = User.Identity.Name; 
+            var email = User.Identity.Name;
             CurrentUser = userManager.GetUserInfoByEmail(email);
-            UserRole = CurrentUser is Employee employee ? employee.Role.ToString() : Role.Customer.ToString();
+
+            if (CurrentUser is Employee employee)
+            {
+                UserRole = employee.Role.ToString();
+            }
+            else
+            {
+                UserRole = "Customer"; 
+            }
         }
         public async Task<IActionResult> OnPostLogout()
         {
