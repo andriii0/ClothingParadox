@@ -1,14 +1,19 @@
 using System.Security.Claims;
+using BLLClassLibrary.Entities;
 using BLLClassLibrary.Managers;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Web_App.DAL;
 
 namespace Web_App.Pages.Account
 {
     public class LoginModel : PageModel
     {
+        [BindProperty]
+        public LoginFormModel LoginFormModel { get; set; }
+
         private UserManager userManager;
 
         public LoginModel(UserManager userManager)
@@ -22,22 +27,24 @@ namespace Web_App.Pages.Account
 
         public IActionResult OnPost(string email, string password)
         {
-            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+            if (!ModelState.IsValid)
             {
                 ModelState.AddModelError(string.Empty, "Email and password are required.");
                 return Page();
             }
 
 
-            if (!userManager.CheckPassword(email, password))
+            if (!userManager.CheckPassword(LoginFormModel.Email, LoginFormModel.Password))
             {
                 ModelState.AddModelError(string.Empty, "Invalid password or User does not exist.");
                 return Page();
             }
 
+            User user = this.userManager.GetUserInfoByEmail(LoginFormModel.Email);
+
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.Name, email)
+                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString())
             };
 
             var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
