@@ -19,6 +19,7 @@ builder.Services.AddScoped<ProductManager>();
 builder.Services.AddScoped<IUserDAL, UserDB>();
 builder.Services.AddScoped<UserManager>();
 
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())

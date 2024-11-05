@@ -18,17 +18,14 @@
     }
     
     <form method="post">
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input type="text" class="form-control" id="email" name="email" required />
+        <div class="login-form form-group">
+            <label asp-for="LoginFormModel.Email">Type email</label>
+            <input asp-for="LoginFormModel.Email" required class="form-control" id="email" placeholder="Email">
+
+            <label asp-for="LoginFormModel.Password">Type password</label>
+            <input asp-for="LoginFormModel.Password" required class="form-control" id="password" placeholder="Password">
         </div>
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" class="form-control" id="password" name="password" required />
-        </div>
-        <div>
-            <button type="submit" class="btn btn-primary btn-block">Login</button>
-        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
     </form>
     <div class="text-center mt-3">
         <a href="/Account/Register">Don't have an account? Register here.</a>
