@@ -12,6 +12,7 @@ namespace DALClassLibrary
     {
         private const string CONNECTION_STRING = "Server=mssqlstud.fhict.local;Database=dbi531789_clothingpx;User Id=dbi531789_clothingpx;Password=1234;MultipleActiveResultSets=True;Connection Timeout=5;";
         private static SqlConnection? sqlConnection;
+        private static int openedConnections = 0;
 
         public MainDB()
         {
@@ -22,10 +23,9 @@ namespace DALClassLibrary
         {
             try
             {
-                if (sqlConnection.State != System.Data.ConnectionState.Open)
-                {
-                    sqlConnection.Open();
-                }
+                MainDB.openedConnections++;
+                if (MainDB.openedConnections == 1)
+                    MainDB.sqlConnection.Open();
             }
             catch (SqlException ex)
             {
@@ -45,15 +45,12 @@ namespace DALClassLibrary
             }
         }
 
-
-
         protected void CloseConnection()
-        { 
-            // can be closed only if the connection was opened. Made to prevent errors
-            if (sqlConnection.State == System.Data.ConnectionState.Open)
-            {
-                sqlConnection.Close();
-            }
+        {
+            if (MainDB.openedConnections > 0)
+                MainDB.openedConnections--;
+            if (MainDB.openedConnections == 0)
+                MainDB.sqlConnection.Close();
         }
 
         protected SqlCommand GetCommand(string sqlQuerry)
