@@ -44,7 +44,7 @@
             NameLabel.Content = "Andrii\\ Matviienko";
             NameLabel.Font = new Font("Segoe UI", 18F);
             NameLabel.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            NameLabel.Location = new Point(4, 20);
+            NameLabel.Location = new Point(14, 20);
             NameLabel.Margin = new Padding(4, 3, 4, 3);
             NameLabel.Name = "NameLabel";
             NameLabel.Size = new Size(203, 38);
@@ -56,10 +56,10 @@
             AddressLabel.Content = "`t\\ college\\ 13";
             AddressLabel.Font = new Font("Segoe UI", 18F);
             AddressLabel.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            AddressLabel.Location = new Point(391, 20);
+            AddressLabel.Location = new Point(411, 20);
             AddressLabel.Margin = new Padding(4, 3, 4, 3);
             AddressLabel.Name = "AddressLabel";
-            AddressLabel.Size = new Size(205, 38);
+            AddressLabel.Size = new Size(185, 38);
             AddressLabel.TabIndex = 1;
             // 
             // RoleLabel
@@ -68,7 +68,7 @@
             RoleLabel.Content = "Sales\\ Manager";
             RoleLabel.Font = new Font("Segoe UI", 18F);
             RoleLabel.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            RoleLabel.Location = new Point(604, 20);
+            RoleLabel.Location = new Point(591, 20);
             RoleLabel.Margin = new Padding(4, 3, 4, 3);
             RoleLabel.Name = "RoleLabel";
             RoleLabel.Size = new Size(170, 38);
@@ -89,7 +89,7 @@
             cuiBorder1.PanelColor = Color.FromArgb(247, 247, 247);
             cuiBorder1.PanelOutlineColor = Color.White;
             cuiBorder1.Rounding = new Padding(8);
-            cuiBorder1.Size = new Size(879, 76);
+            cuiBorder1.Size = new Size(858, 76);
             cuiBorder1.TabIndex = 5;
             // 
             // PhoneNumberLabel
@@ -98,7 +98,7 @@
             PhoneNumberLabel.Content = "\\+31687224488";
             PhoneNumberLabel.Font = new Font("Segoe UI", 18F);
             PhoneNumberLabel.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            PhoneNumberLabel.Location = new Point(215, 20);
+            PhoneNumberLabel.Location = new Point(225, 20);
             PhoneNumberLabel.Margin = new Padding(4, 3, 4, 3);
             PhoneNumberLabel.Name = "PhoneNumberLabel";
             PhoneNumberLabel.Size = new Size(178, 38);
@@ -112,7 +112,7 @@
             InfoButton.Content = null;
             InfoButton.CornerRadius = 8;
             InfoButton.ImageTint = Color.White;
-            InfoButton.Location = new Point(767, 0);
+            InfoButton.Location = new Point(754, 0);
             InfoButton.Margin = new Padding(4, 3, 4, 3);
             InfoButton.Name = "InfoButton";
             InfoButton.Size = new Size(108, 67);
@@ -139,7 +139,7 @@
             BackColor = Color.FromArgb(232, 232, 232);
             Controls.Add(cuiBorder1);
             Name = "Users";
-            Size = new Size(879, 76);
+            Size = new Size(858, 76);
             cuiBorder1.ResumeLayout(false);
             ResumeLayout(false);
         }

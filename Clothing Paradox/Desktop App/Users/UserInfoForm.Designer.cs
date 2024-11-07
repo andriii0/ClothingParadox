@@ -56,6 +56,7 @@
             BtnClose = new Button();
             MinimizeBtn = new Button();
             BtnMaximize = new Button();
+            RestrictionLbl = new CuoreUI.Controls.cuiLabel();
             cuiBorder1.SuspendLayout();
             cuiBorder2.SuspendLayout();
             cuiBorder3.SuspendLayout();
@@ -360,11 +361,11 @@
             RoleLbl.Content = "Role\\ :\\ Customer";
             RoleLbl.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             RoleLbl.ForeColor = Color.FromArgb(60, 60, 60);
-            RoleLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Center;
+            RoleLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
             RoleLbl.Location = new Point(28, 96);
             RoleLbl.Margin = new Padding(4, 3, 4, 3);
             RoleLbl.Name = "RoleLbl";
-            RoleLbl.Size = new Size(189, 31);
+            RoleLbl.Size = new Size(308, 31);
             RoleLbl.TabIndex = 7;
             // 
             // TopBarPanel
@@ -434,12 +435,26 @@
             BtnMaximize.Text = "🗖";
             BtnMaximize.UseVisualStyleBackColor = false;
             // 
+            // RestrictionLbl
+            // 
+            RestrictionLbl.BackColor = Color.Transparent;
+            RestrictionLbl.Content = "Since\\ you\\ are\\ not\\ admin,\\ you\\ can\\ not\\ edit\\ data";
+            RestrictionLbl.Font = new Font("Segoe UI Black", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            RestrictionLbl.ForeColor = Color.FromArgb(235, 87, 87);
+            RestrictionLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
+            RestrictionLbl.Location = new Point(400, 338);
+            RestrictionLbl.Margin = new Padding(4, 3, 4, 3);
+            RestrictionLbl.Name = "RestrictionLbl";
+            RestrictionLbl.Size = new Size(509, 31);
+            RestrictionLbl.TabIndex = 9;
+            // 
             // UserInfoForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
+            Controls.Add(RestrictionLbl);
             Controls.Add(TopBarPanel);
             Controls.Add(RoleLbl);
             Controls.Add(cuiBorder8);
@@ -504,5 +519,6 @@
         private Button BtnClose;
         private Button MinimizeBtn;
         private Button BtnMaximize;
+        private CuoreUI.Controls.cuiLabel RestrictionLbl;
     }
 }

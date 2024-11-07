@@ -83,7 +83,7 @@
             AddressLabel.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
             AddressLabel.ForeColor = Color.Black;
             AddressLabel.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            AddressLabel.Location = new Point(421, 126);
+            AddressLabel.Location = new Point(417, 126);
             AddressLabel.Margin = new Padding(4, 3, 4, 3);
             AddressLabel.Name = "AddressLabel";
             AddressLabel.Size = new Size(179, 38);

@@ -10,7 +10,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Managers;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 
 namespace Desktop_App.Users
@@ -35,18 +34,23 @@ namespace Desktop_App.Users
         private void LoadUsers()
         {
             List<User> users = userManager.GetAllUsers();
-
             UsersPanel.Controls.Clear();
 
+            int yOffset = 0;
             foreach (User user in users)
             {
                 Users userControl = new Users(user);
                 userControl.SetUserData(user);
                 userControl.UserClicked += OnUserClicked;
 
+                // Устанавливаем положение каждого элемента по вертикали с отступом
+                userControl.Location = new Point(0, yOffset);
+                yOffset += userControl.Height + 10; // 10 - отступ между элементами
+
                 UsersPanel.Controls.Add(userControl);
             }
         }
+
 
         private void SearchBtn_Load(object sender, EventArgs e)
         {

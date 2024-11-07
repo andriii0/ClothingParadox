@@ -28,6 +28,7 @@ namespace Desktop_App.Users
 
             this.user = user;
             this.userManager = userManager;
+            RestrictionLbl.Visible = false;
         }
 
         private void UserInfoForm_Load(object sender, EventArgs e)
@@ -40,6 +41,7 @@ namespace Desktop_App.Users
             if (user.Role == Role.Admin)
             {
                 RoleLbl.Content = $"Role : Admin";
+                RestrictionLbl.Visible = false;
 
             }
             else if (user.Role == Role.SalesManager) 
@@ -49,6 +51,8 @@ namespace Desktop_App.Users
                 EmailTxtBox.ReadOnly = true;
                 PhoneTxtBox.ReadOnly = true;
                 AddressTxtBox.ReadOnly = true;
+
+                RestrictionLbl.Visible = true;
             }
             else
             {
