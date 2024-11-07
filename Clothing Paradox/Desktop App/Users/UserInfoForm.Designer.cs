@@ -447,6 +447,7 @@
             RestrictionLbl.Name = "RestrictionLbl";
             RestrictionLbl.Size = new Size(509, 31);
             RestrictionLbl.TabIndex = 9;
+            RestrictionLbl.Visible = false;
             // 
             // UserInfoForm
             // 
