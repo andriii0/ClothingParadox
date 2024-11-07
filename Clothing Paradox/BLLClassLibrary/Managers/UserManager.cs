@@ -18,7 +18,7 @@ namespace BLLClassLibrary.Managers
             this.userDAL = userDAL;
         }
 
-        public int? AddUser(User user, string password)
+        public int? AddUser(User user, string? password)
         {
             user.PasswordHash = HashPassword(password);
             return userDAL.AddUser(user);

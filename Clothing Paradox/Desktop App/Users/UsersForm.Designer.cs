@@ -32,7 +32,7 @@
             PhoneNumberLabel = new CuoreUI.Controls.cuiLabel();
             RoleLabel = new CuoreUI.Controls.cuiLabel();
             AddressLabel = new CuoreUI.Controls.cuiLabel();
-            flowLayoutPanel = new CuoreUI.Controls.cuiBorder();
+            UsersPanel = new CuoreUI.Controls.cuiBorder();
             cuiBorder1 = new CuoreUI.Controls.cuiBorder();
             SearchTxtBox = new TextBox();
             cuiBorder2 = new CuoreUI.Controls.cuiBorder();
@@ -89,16 +89,16 @@
             AddressLabel.Size = new Size(179, 38);
             AddressLabel.TabIndex = 4;
             // 
-            // flowLayoutPanel
+            // UsersPanel
             // 
-            flowLayoutPanel.Location = new Point(-4, 170);
-            flowLayoutPanel.Name = "flowLayoutPanel";
-            flowLayoutPanel.OutlineThickness = 1F;
-            flowLayoutPanel.PanelColor = Color.FromArgb(228, 228, 228);
-            flowLayoutPanel.PanelOutlineColor = Color.FromArgb(228, 228, 228);
-            flowLayoutPanel.Rounding = new Padding(8);
-            flowLayoutPanel.Size = new Size(914, 498);
-            flowLayoutPanel.TabIndex = 7;
+            UsersPanel.Location = new Point(-4, 170);
+            UsersPanel.Name = "UsersPanel";
+            UsersPanel.OutlineThickness = 1F;
+            UsersPanel.PanelColor = Color.FromArgb(228, 228, 228);
+            UsersPanel.PanelOutlineColor = Color.FromArgb(228, 228, 228);
+            UsersPanel.Rounding = new Padding(8);
+            UsersPanel.Size = new Size(914, 498);
+            UsersPanel.TabIndex = 7;
             // 
             // cuiBorder1
             // 
@@ -159,7 +159,7 @@
             ClientSize = new Size(909, 667);
             Controls.Add(cuiBorder2);
             Controls.Add(cuiBorder1);
-            Controls.Add(flowLayoutPanel);
+            Controls.Add(UsersPanel);
             Controls.Add(PhoneNumberLabel);
             Controls.Add(RoleLabel);
             Controls.Add(AddressLabel);
@@ -179,7 +179,7 @@
         private CuoreUI.Controls.cuiLabel PhoneNumberLabel;
         private CuoreUI.Controls.cuiLabel RoleLabel;
         private CuoreUI.Controls.cuiLabel AddressLabel;
-        private CuoreUI.Controls.cuiBorder flowLayoutPanel;
+        private CuoreUI.Controls.cuiBorder UsersPanel;
         private CuoreUI.Controls.cuiBorder cuiBorder1;
         private TextBox SearchTxtBox;
         private CuoreUI.Controls.cuiBorder cuiBorder2;

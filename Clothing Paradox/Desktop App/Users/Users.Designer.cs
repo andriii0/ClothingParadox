@@ -44,7 +44,7 @@
             NameLabel.Content = "Andrii\\ Matviienko";
             NameLabel.Font = new Font("Segoe UI", 18F);
             NameLabel.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            NameLabel.Location = new Point(13, 20);
+            NameLabel.Location = new Point(4, 20);
             NameLabel.Margin = new Padding(4, 3, 4, 3);
             NameLabel.Name = "NameLabel";
             NameLabel.Size = new Size(203, 38);
@@ -56,22 +56,22 @@
             AddressLabel.Content = "`t\\ college\\ 13";
             AddressLabel.Font = new Font("Segoe UI", 18F);
             AddressLabel.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            AddressLabel.Location = new Point(424, 20);
+            AddressLabel.Location = new Point(391, 20);
             AddressLabel.Margin = new Padding(4, 3, 4, 3);
             AddressLabel.Name = "AddressLabel";
-            AddressLabel.Size = new Size(147, 38);
+            AddressLabel.Size = new Size(205, 38);
             AddressLabel.TabIndex = 1;
             // 
             // RoleLabel
             // 
             RoleLabel.BackColor = Color.Transparent;
-            RoleLabel.Content = "Customer";
+            RoleLabel.Content = "Sales\\ Manager";
             RoleLabel.Font = new Font("Segoe UI", 18F);
             RoleLabel.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            RoleLabel.Location = new Point(623, 20);
+            RoleLabel.Location = new Point(604, 20);
             RoleLabel.Margin = new Padding(4, 3, 4, 3);
             RoleLabel.Name = "RoleLabel";
-            RoleLabel.Size = new Size(120, 38);
+            RoleLabel.Size = new Size(170, 38);
             RoleLabel.TabIndex = 2;
             // 
             // cuiBorder1
@@ -98,7 +98,7 @@
             PhoneNumberLabel.Content = "\\+31687224488";
             PhoneNumberLabel.Font = new Font("Segoe UI", 18F);
             PhoneNumberLabel.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            PhoneNumberLabel.Location = new Point(224, 20);
+            PhoneNumberLabel.Location = new Point(215, 20);
             PhoneNumberLabel.Margin = new Padding(4, 3, 4, 3);
             PhoneNumberLabel.Name = "PhoneNumberLabel";
             PhoneNumberLabel.Size = new Size(178, 38);

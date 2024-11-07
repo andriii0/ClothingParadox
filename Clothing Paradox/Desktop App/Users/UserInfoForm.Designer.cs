@@ -52,6 +52,10 @@
             cuiBorder8 = new CuoreUI.Controls.cuiBorder();
             PhoneTxtBox = new TextBox();
             RoleLbl = new CuoreUI.Controls.cuiLabel();
+            TopBarPanel = new CuoreUI.Controls.cuiBorder();
+            BtnClose = new Button();
+            MinimizeBtn = new Button();
+            BtnMaximize = new Button();
             cuiBorder1.SuspendLayout();
             cuiBorder2.SuspendLayout();
             cuiBorder3.SuspendLayout();
@@ -60,12 +64,13 @@
             cuiBorder6.SuspendLayout();
             cuiBorder7.SuspendLayout();
             cuiBorder8.SuspendLayout();
+            TopBarPanel.SuspendLayout();
             SuspendLayout();
             // 
             // cuiSeparator1
             // 
             cuiSeparator1.ForeColor = Color.FromArgb(34, 34, 34);
-            cuiSeparator1.Location = new Point(-10, 283);
+            cuiSeparator1.Location = new Point(-13, 355);
             cuiSeparator1.Margin = new Padding(4, 3, 4, 3);
             cuiSeparator1.Name = "cuiSeparator1";
             cuiSeparator1.SeparatorMargin = 8;
@@ -77,7 +82,7 @@
             // cuiSeparator2
             // 
             cuiSeparator2.ForeColor = Color.FromArgb(34, 34, 34);
-            cuiSeparator2.Location = new Point(-10, 371);
+            cuiSeparator2.Location = new Point(-13, 443);
             cuiSeparator2.Margin = new Padding(4, 3, 4, 3);
             cuiSeparator2.Name = "cuiSeparator2";
             cuiSeparator2.SeparatorMargin = 8;
@@ -90,7 +95,7 @@
             // 
             cuiBorder1.Controls.Add(OrdersLbl);
             cuiBorder1.Controls.Add(cuiLabel1);
-            cuiBorder1.Location = new Point(31, 313);
+            cuiBorder1.Location = new Point(28, 385);
             cuiBorder1.Name = "cuiBorder1";
             cuiBorder1.OutlineThickness = 1F;
             cuiBorder1.PanelColor = Color.FromArgb(235, 87, 87);
@@ -129,7 +134,7 @@
             // 
             cuiBorder2.Controls.Add(CommentsLbl);
             cuiBorder2.Controls.Add(cuiLabel3);
-            cuiBorder2.Location = new Point(257, 313);
+            cuiBorder2.Location = new Point(254, 385);
             cuiBorder2.Name = "cuiBorder2";
             cuiBorder2.OutlineThickness = 1F;
             cuiBorder2.PanelColor = Color.FromArgb(87, 188, 144);
@@ -168,7 +173,7 @@
             // 
             cuiBorder3.Controls.Add(WishlistItemsLbl);
             cuiBorder3.Controls.Add(cuiLabel5);
-            cuiBorder3.Location = new Point(479, 313);
+            cuiBorder3.Location = new Point(476, 385);
             cuiBorder3.Name = "cuiBorder3";
             cuiBorder3.OutlineThickness = 1F;
             cuiBorder3.PanelColor = Color.FromArgb(60, 60, 60);
@@ -207,7 +212,7 @@
             // 
             cuiBorder4.Controls.Add(LikesGivenLbl);
             cuiBorder4.Controls.Add(cuiLabel7);
-            cuiBorder4.Location = new Point(693, 313);
+            cuiBorder4.Location = new Point(690, 385);
             cuiBorder4.Name = "cuiBorder4";
             cuiBorder4.OutlineThickness = 1F;
             cuiBorder4.PanelColor = Color.FromArgb(87, 140, 235);
@@ -245,7 +250,7 @@
             // cuiBorder5
             // 
             cuiBorder5.Controls.Add(NameTxtBox);
-            cuiBorder5.Location = new Point(31, 101);
+            cuiBorder5.Location = new Point(28, 173);
             cuiBorder5.Name = "cuiBorder5";
             cuiBorder5.OutlineThickness = 1F;
             cuiBorder5.PanelColor = Color.FromArgb(247, 247, 247);
@@ -271,7 +276,7 @@
             PictureBox.Content = Properties.Resources.icons8_face_50;
             PictureBox.CornerRadius = 8;
             PictureBox.ImageTint = Color.White;
-            PictureBox.Location = new Point(429, 12);
+            PictureBox.Location = new Point(426, 84);
             PictureBox.Margin = new Padding(4, 3, 4, 3);
             PictureBox.Name = "PictureBox";
             PictureBox.Size = new Size(71, 71);
@@ -280,7 +285,7 @@
             // cuiBorder6
             // 
             cuiBorder6.Controls.Add(EmailTxtBox);
-            cuiBorder6.Location = new Point(31, 175);
+            cuiBorder6.Location = new Point(28, 247);
             cuiBorder6.Name = "cuiBorder6";
             cuiBorder6.OutlineThickness = 1F;
             cuiBorder6.PanelColor = Color.FromArgb(247, 247, 247);
@@ -316,7 +321,7 @@
             // cuiBorder7
             // 
             cuiBorder7.Controls.Add(AddressTxtBox);
-            cuiBorder7.Location = new Point(528, 101);
+            cuiBorder7.Location = new Point(525, 173);
             cuiBorder7.Name = "cuiBorder7";
             cuiBorder7.OutlineThickness = 1F;
             cuiBorder7.PanelColor = Color.FromArgb(247, 247, 247);
@@ -328,7 +333,7 @@
             // cuiBorder8
             // 
             cuiBorder8.Controls.Add(PhoneTxtBox);
-            cuiBorder8.Location = new Point(528, 175);
+            cuiBorder8.Location = new Point(525, 247);
             cuiBorder8.Name = "cuiBorder8";
             cuiBorder8.OutlineThickness = 1F;
             cuiBorder8.PanelColor = Color.FromArgb(247, 247, 247);
@@ -356,11 +361,78 @@
             RoleLbl.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             RoleLbl.ForeColor = Color.FromArgb(60, 60, 60);
             RoleLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Center;
-            RoleLbl.Location = new Point(31, 24);
+            RoleLbl.Location = new Point(28, 96);
             RoleLbl.Margin = new Padding(4, 3, 4, 3);
             RoleLbl.Name = "RoleLbl";
             RoleLbl.Size = new Size(189, 31);
             RoleLbl.TabIndex = 7;
+            // 
+            // TopBarPanel
+            // 
+            TopBarPanel.BackColor = Color.FromArgb(41, 41, 41);
+            TopBarPanel.Controls.Add(BtnClose);
+            TopBarPanel.Controls.Add(MinimizeBtn);
+            TopBarPanel.Controls.Add(BtnMaximize);
+            TopBarPanel.Dock = DockStyle.Top;
+            TopBarPanel.Location = new Point(0, 0);
+            TopBarPanel.Name = "TopBarPanel";
+            TopBarPanel.OutlineThickness = 1F;
+            TopBarPanel.PanelColor = Color.FromArgb(228, 228, 228);
+            TopBarPanel.PanelOutlineColor = Color.FromArgb(228, 228, 228);
+            TopBarPanel.Rounding = new Padding(0, 15, 0, 0);
+            TopBarPanel.Size = new Size(909, 45);
+            TopBarPanel.TabIndex = 8;
+            // 
+            // BtnClose
+            // 
+            BtnClose.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            BtnClose.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            BtnClose.BackColor = Color.Transparent;
+            BtnClose.FlatAppearance.BorderSize = 0;
+            BtnClose.FlatStyle = FlatStyle.Flat;
+            BtnClose.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
+            BtnClose.ForeColor = Color.Black;
+            BtnClose.Location = new Point(1428, 4);
+            BtnClose.Margin = new Padding(3, 4, 3, 4);
+            BtnClose.Name = "BtnClose";
+            BtnClose.Size = new Size(42, 33);
+            BtnClose.TabIndex = 2;
+            BtnClose.Text = "X";
+            BtnClose.UseVisualStyleBackColor = false;
+            // 
+            // MinimizeBtn
+            // 
+            MinimizeBtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            MinimizeBtn.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            MinimizeBtn.BackColor = Color.Transparent;
+            MinimizeBtn.FlatAppearance.BorderSize = 0;
+            MinimizeBtn.FlatStyle = FlatStyle.Flat;
+            MinimizeBtn.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
+            MinimizeBtn.ForeColor = Color.Black;
+            MinimizeBtn.Location = new Point(1332, 4);
+            MinimizeBtn.Margin = new Padding(3, 4, 3, 4);
+            MinimizeBtn.Name = "MinimizeBtn";
+            MinimizeBtn.Size = new Size(42, 33);
+            MinimizeBtn.TabIndex = 0;
+            MinimizeBtn.Text = "_";
+            MinimizeBtn.UseVisualStyleBackColor = false;
+            // 
+            // BtnMaximize
+            // 
+            BtnMaximize.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            BtnMaximize.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            BtnMaximize.BackColor = Color.Transparent;
+            BtnMaximize.FlatAppearance.BorderSize = 0;
+            BtnMaximize.FlatStyle = FlatStyle.Flat;
+            BtnMaximize.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
+            BtnMaximize.ForeColor = Color.Black;
+            BtnMaximize.Location = new Point(1380, 4);
+            BtnMaximize.Margin = new Padding(3, 4, 3, 4);
+            BtnMaximize.Name = "BtnMaximize";
+            BtnMaximize.Size = new Size(42, 33);
+            BtnMaximize.TabIndex = 1;
+            BtnMaximize.Text = "🗖";
+            BtnMaximize.UseVisualStyleBackColor = false;
             // 
             // UserInfoForm
             // 
@@ -368,6 +440,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
+            Controls.Add(TopBarPanel);
             Controls.Add(RoleLbl);
             Controls.Add(cuiBorder8);
             Controls.Add(cuiBorder7);
@@ -397,6 +470,7 @@
             cuiBorder7.PerformLayout();
             cuiBorder8.ResumeLayout(false);
             cuiBorder8.PerformLayout();
+            TopBarPanel.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -426,5 +500,9 @@
         private CuoreUI.Controls.cuiBorder cuiBorder8;
         private TextBox PhoneTxtBox;
         private CuoreUI.Controls.cuiLabel RoleLbl;
+        private CuoreUI.Controls.cuiBorder TopBarPanel;
+        private Button BtnClose;
+        private Button MinimizeBtn;
+        private Button BtnMaximize;
     }
 }

@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
+using Microsoft.VisualBasic;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 
@@ -34,16 +35,27 @@ namespace Desktop_App.Users
             NameTxtBox.Text = user.Name;
             EmailTxtBox.Text = user.Email;
             PhoneTxtBox.Text = user.PhoneNumber;
+            AddressTxtBox.Text  = user.Address;
 
-                if (user.Role == Role.Admin)
-                {
-                    RoleLbl.Content = $"Role : Admin";
-                }
-                else
-                {
-                    RoleLbl.Content = $"Role : Sales Manager";
-                }
+            if (user.Role == Role.Admin)
+            {
+                RoleLbl.Content = $"Role : Admin";
+
+            }
+            else if (user.Role == Role.SalesManager) 
+            {
+                RoleLbl.Content = $"Role : Sales Manager";
+                NameTxtBox.ReadOnly = true;
+                EmailTxtBox.ReadOnly = true;
+                PhoneTxtBox.ReadOnly = true;
+                AddressTxtBox.ReadOnly = true;
+            }
+            else
+            {
+                MessageBox.Show("How the hell u got here???");
+            }
         }
+
     }
 
 }

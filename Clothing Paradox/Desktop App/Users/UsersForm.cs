@@ -29,13 +29,14 @@ namespace Desktop_App.Users
             this.currentUser = user;
             this.userManager = userManager;
             LoadUsers();
+            UsersPanel.AutoScroll = true;
         }
 
         private void LoadUsers()
         {
             List<User> users = userManager.GetAllUsers();
 
-            flowLayoutPanel.Controls.Clear();
+            UsersPanel.Controls.Clear();
 
             foreach (User user in users)
             {
@@ -43,7 +44,7 @@ namespace Desktop_App.Users
                 userControl.SetUserData(user);
                 userControl.UserClicked += OnUserClicked;
 
-                flowLayoutPanel.Controls.Add(userControl);
+                UsersPanel.Controls.Add(userControl);
             }
         }
 

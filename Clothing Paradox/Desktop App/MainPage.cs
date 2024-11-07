@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using BLLClassLibrary.Entities;
+using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
 using Desktop_App.Dashboards;
 using Desktop_App.Users;
@@ -35,6 +36,7 @@ namespace Desktop_App
             MainPanel.Left = BtnUsers.Left;
             this.currentUser = currentUser;
             this.userManager = userManager;
+
         }
 
 

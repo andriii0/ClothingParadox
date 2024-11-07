@@ -28,7 +28,7 @@ namespace DAL
 
                     cmd.Parameters.AddWithValue("@Id", user.Id);
                     cmd.Parameters.AddWithValue("@Name", user.Name);
-                    cmd.Parameters.AddWithValue("@DateOfBirth", (object)user.DateOfBirth ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@DateOfBirth", user.DateOfBirth.HasValue ? (object)user.DateOfBirth.Value.ToDateTime(TimeOnly.MinValue) : DBNull.Value);
                     cmd.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
                     cmd.Parameters.AddWithValue("@Email", user.Email);
                     cmd.Parameters.AddWithValue("@Address", (object)user.Address ?? DBNull.Value);
@@ -56,7 +56,7 @@ namespace DAL
 
                     cmd.Parameters.AddWithValue("@Id", user.Id);
                     cmd.Parameters.AddWithValue("@Name", user.Name);
-                    cmd.Parameters.AddWithValue("@DateOfBirth", (object)user.DateOfBirth ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@DateOfBirth", user.DateOfBirth.HasValue ? (object)user.DateOfBirth.Value.ToDateTime(TimeOnly.MinValue) : DBNull.Value);
                     cmd.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
                     cmd.Parameters.AddWithValue("@Email", user.Email);
                     cmd.Parameters.AddWithValue("@Address", (object)user.Address ?? DBNull.Value);
