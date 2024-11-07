@@ -44,7 +44,7 @@
             NameLabel.Content = "Andrii\\ Matviienko";
             NameLabel.Font = new Font("Segoe UI", 18F);
             NameLabel.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            NameLabel.Location = new Point(4, 20);
+            NameLabel.Location = new Point(13, 20);
             NameLabel.Margin = new Padding(4, 3, 4, 3);
             NameLabel.Name = "NameLabel";
             NameLabel.Size = new Size(203, 38);

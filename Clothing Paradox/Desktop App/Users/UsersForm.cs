@@ -10,11 +10,10 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Managers;
-using Desktop_App.UCforms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 
-namespace Desktop_App
+namespace Desktop_App.Users
 {
     public partial class UsersForm : Form
     {
@@ -22,13 +21,13 @@ namespace Desktop_App
         private User currentUser;
         private UserManager userManager;
 
-
+        public event Action<User> UserSelected;
 
         public UsersForm(User user, UserManager userManager)
         {
             InitializeComponent();
             this.currentUser = user;
-            this.userManager = userManager; 
+            this.userManager = userManager;
             LoadUsers();
         }
 
@@ -40,14 +39,23 @@ namespace Desktop_App
 
             foreach (User user in users)
             {
-                Users userControl = new Users();
+                Users userControl = new Users(user);
                 userControl.SetUserData(user);
+                userControl.UserClicked += OnUserClicked;
 
-                flowLayoutPanel.Controls.Add(userControl); 
+                flowLayoutPanel.Controls.Add(userControl);
             }
         }
 
+        private void SearchBtn_Load(object sender, EventArgs e)
+        {
 
+        }
+
+        private void OnUserClicked(User user)
+        {
+            UserSelected?.Invoke(user);
+        }
     }
 
 }
