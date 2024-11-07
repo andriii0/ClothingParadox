@@ -19,7 +19,7 @@ namespace Desktop_App.Dashboards
     {
         public DashboardForm()
         {
-
+            InitializeComponent();
         }
 
 

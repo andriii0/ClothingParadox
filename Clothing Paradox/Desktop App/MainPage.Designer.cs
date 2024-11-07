@@ -117,7 +117,7 @@
             BtnUsers.TextAlign = ContentAlignment.MiddleLeft;
             BtnUsers.TextImageRelation = TextImageRelation.ImageBeforeText;
             BtnUsers.UseVisualStyleBackColor = true;
-            BtnUsers.Click += BtnEmployees_Click_1;
+            BtnUsers.Click += BtnUsers_Click;
             // 
             // ProfilePanel
             // 

@@ -118,10 +118,10 @@
             SearchTxtBox.BorderStyle = BorderStyle.None;
             SearchTxtBox.Font = new Font("Segoe UI", 18F);
             SearchTxtBox.ForeColor = Color.Black;
-            SearchTxtBox.Location = new Point(3, 5);
+            SearchTxtBox.Location = new Point(12, 5);
             SearchTxtBox.Name = "SearchTxtBox";
             SearchTxtBox.PlaceholderText = "Search...";
-            SearchTxtBox.Size = new Size(382, 32);
+            SearchTxtBox.Size = new Size(373, 32);
             SearchTxtBox.TabIndex = 0;
             // 
             // cuiBorder2

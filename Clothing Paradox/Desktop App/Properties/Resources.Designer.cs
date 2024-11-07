@@ -133,6 +133,16 @@ namespace Desktop_App.Properties {
         /// <summary>
         ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap icons8_face_50 {
+            get {
+                object obj = ResourceManager.GetObject("icons8-face-50", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap icons8_more_info_48 {
             get {
                 object obj = ResourceManager.GetObject("icons8-more-info-48", resourceCulture);

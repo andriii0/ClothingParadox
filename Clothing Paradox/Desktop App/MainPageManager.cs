@@ -35,10 +35,9 @@ namespace Desktop_App
 
                 if (activeButton != null && activeButton != button)
                 {
-                    activeButton.BackColor = Color.FromArgb(47, 36, 58);
+                    activeButton.ForeColor = Color.FromArgb(40, 47, 57);
                 }
 
-                button.BackColor = Color.FromArgb(46, 51, 73);
                 activeButton = button; 
             }
         }

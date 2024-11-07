@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Managers;
+using Desktop_App.Dashboards;
 using Desktop_App.Users;
 
 
@@ -93,8 +94,7 @@ namespace Desktop_App
             WelcomeLbl.Text = $"Welcome, {currentUser.Name}";
             DashboardBtn_Click(sender, e);
         }
-
-        private void BtnEmployees_Click_1(object sender, EventArgs e)
+        private void BtnUsers_Click(object sender, EventArgs e)
         {
             UsersForm usersForm = new UsersForm(currentUser, userManager);
 
@@ -103,8 +103,6 @@ namespace Desktop_App
             buttonDesigner.ButtonDesign(usersForm, PnlNav, BtnUsers);
         }
 
-
-
         private void BtnProducts_Click(object sender, EventArgs e)
         {
 
@@ -112,7 +110,9 @@ namespace Desktop_App
 
         private void DashboardBtn_Click(object sender, EventArgs e)
         {
+            DashboardForm dashboardForm = new DashboardForm();
 
+            buttonDesigner.ButtonDesign(dashboardForm, PnlNav, BtnUsers);
         }
 
 
@@ -128,7 +128,9 @@ namespace Desktop_App
 
         private void OnUserSelected(User selectedUser)
         {
-            MessageBox.Show($"Выбран пользователь: {selectedUser.Name}");
+            UserInfoForm userInfoForm = new UserInfoForm(selectedUser, userManager);
+
+            buttonDesigner.ButtonDesign(userInfoForm, PnlNav, BtnUsers);
         }
     }
 }
