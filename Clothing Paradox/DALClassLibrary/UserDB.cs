@@ -10,16 +10,12 @@ namespace DAL
 {
     public class UserDB : MainDB, IUserDAL
     {
-        private const string CREATE_USER = "INSERT INTO Users (Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password) OUTPUT INSERTED.Id VALUES (@Id, @Name, @DateOfBirth, @PhoneNumber, @Email, @Address, @Password);";
-        private const string READ_USER = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password FROM Users WHERE Id = @Id;";
-        private const string UPDATE_USER = "UPDATE Users SET Name = @Name, DateOfBirth = @DateOfBirth, PhoneNumber = @PhoneNumber, Email = @Email, Address = @Address WHERE Id = @Id;";
+        private const string CREATE_USER = "INSERT INTO Users (Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role) OUTPUT INSERTED.Id VALUES (@Id, @Name, @DateOfBirth, @PhoneNumber, @Email, @Address, @Password, @Role);";
+        private const string READ_USER = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role FROM Users WHERE Id = @Id;";
+        private const string UPDATE_USER = "UPDATE Users SET Name = @Name, DateOfBirth = @DateOfBirth, PhoneNumber = @PhoneNumber, Email = @Email, Address = @Address, Role = @Role WHERE Id = @Id;";
         private const string DELETE_USER = "DELETE FROM Users WHERE Id = @Id;";
-        private const string READ_USER_BY_EMAIL = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password FROM Users WHERE Email = @Email;";
-        private const string GET_ALL_USERS = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password FROM Users;";
-        private const string ADD_EMPLOYEE_ROLE = "INSERT INTO Employees (Id, Role) VALUES (@Id, @Role);";
-        private const string GET_EMPLOYEE_ROLE = "SELECT Role FROM Employees WHERE Id = @Id;";
-        private const string UPDATE_EMPLOYEE_ROLE = "IF EXISTS (SELECT 1 FROM Employees WHERE Id = @Id) UPDATE Employees SET Role = @Role WHERE Id = @Id ELSE INSERT INTO Employees (Id, Role) VALUES (@Id, @Role);";
-        private const string DELETE_EMPLOYEE_ROLE = "DELETE FROM Employees WHERE Id = @Id;";
+        private const string READ_USER_BY_EMAIL = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role FROM Users WHERE Email = @Email;";
+        private const string GET_ALL_USERS = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role FROM Users;";
 
         public int? AddUser(User user)
         {
@@ -37,13 +33,9 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Email", user.Email);
                     cmd.Parameters.AddWithValue("@Address", (object)user.Address ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@Password", user.PasswordHash);
+                    cmd.Parameters.AddWithValue("@Role", user.Role.ToString());
 
                     newUserId = (int?)cmd.ExecuteScalar();
-                }
-
-                if (user is Employee employee)
-                {
-                    AddEmployeeRole(newUserId.Value, employee.Role);
                 }
             }
             finally
@@ -52,8 +44,6 @@ namespace DAL
             }
             return newUserId;
         }
-
-
 
         public int? UpdateUser(User user)
         {
@@ -70,18 +60,10 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
                     cmd.Parameters.AddWithValue("@Email", user.Email);
                     cmd.Parameters.AddWithValue("@Address", (object)user.Address ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Role", user.Role.ToString());
 
                     int rowsAffected = cmd.ExecuteNonQuery();
                     updatedUserId = rowsAffected > 0 ? user.Id : (int?)null;
-                }
-
-                if (user is Employee employee)
-                {
-                    UpdateEmployeeRole(employee.Id, employee.Role);
-                }
-                else
-                {
-                    DeleteEmployeeRole(user.Id);
                 }
             }
             finally
@@ -179,7 +161,6 @@ namespace DAL
                         {
                             users.Add(CreateUserFromReader(reader));
                         }
-
                     }
                 }
             }
@@ -199,61 +180,9 @@ namespace DAL
             string email = reader["Email"].ToString();
             string address = reader["Address"] != DBNull.Value ? reader["Address"].ToString() : null;
             string passwordHash = reader["Password"].ToString();
+            Role role = (Role)Enum.Parse(typeof(Role), reader["Role"].ToString());
 
-            Role? role = GetEmployeeRole(id);
-
-            return role.HasValue
-                ? new Employee(id, name, dateOfBirth, phoneNumber, email, address, passwordHash, role.Value)
-                : new Customer(id, name, dateOfBirth, phoneNumber, email, address, passwordHash);
+            return new User(id, name, dateOfBirth, phoneNumber, email, address, passwordHash, null, role);
         }
-
-        //employees role methods
-        private Role? GetEmployeeRole(int userId)
-        {
-            Role? role = null;
-            using (SqlCommand cmd = GetCommand(GET_EMPLOYEE_ROLE))
-            {
-                OpenConnection();
-                cmd.Parameters.AddWithValue("@Id", userId);
-
-                object result = cmd.ExecuteScalar();
-                role = result != null ? (Role)Enum.Parse(typeof(Role), result.ToString()) : (Role?)null;
-            }
-            return role;
-        }
-
-        public void AddEmployeeRole(int userId, Role role)
-        {
-            using (SqlCommand cmd = GetCommand(ADD_EMPLOYEE_ROLE))
-            {
-                OpenConnection();
-                cmd.Parameters.AddWithValue("@Id", userId);
-                cmd.Parameters.AddWithValue("@Role", role.ToString());
-                cmd.ExecuteNonQuery();
-            }
-        }
-
-        public void UpdateEmployeeRole(int userId, Role role)
-        {
-            using (SqlCommand cmd = GetCommand(UPDATE_EMPLOYEE_ROLE))
-            {
-                OpenConnection();
-                cmd.Parameters.AddWithValue("@Id", userId);
-                cmd.Parameters.AddWithValue("@Role", role.ToString());
-                cmd.ExecuteNonQuery();
-            }
-        }
-
-        public void DeleteEmployeeRole(int userId)
-        {
-
-            using (SqlCommand cmd = GetCommand(DELETE_EMPLOYEE_ROLE))
-            {
-                OpenConnection();
-                cmd.Parameters.AddWithValue("@Id", userId);
-                cmd.ExecuteNonQuery();
-            }
-        }
-
     }
 }

@@ -16,9 +16,9 @@ namespace BLLClassLibrary.Managers
             this.orderDAL = orderDAL;
         }
 
-        public void AddOrder(Order order, Customer customer)
+        public void AddOrder(Order order, User user)
         {
-            orderDAL.AddOrder(order, customer);
+            orderDAL.AddOrder(order, user);
         }
         public void UpdateOrder(Order order)
         {

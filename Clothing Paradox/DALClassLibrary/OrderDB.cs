@@ -40,14 +40,14 @@ namespace DALClassLibrary
             WHERE op.OrderId = @OrderId;
         ";
 
-        public void AddOrder(Order order, Customer customer)
+        public void AddOrder(Order order, User user)
         {
             try
             {
                 using (SqlCommand cmd = GetCommand(ADD_ORDER))
                 {
                     OpenConnection();
-                    cmd.Parameters.AddWithValue("@CustomerId", customer.Id);
+                    cmd.Parameters.AddWithValue("@CustomerId", user.Id);
                     cmd.Parameters.AddWithValue("@OrderDate", order.date);
                     cmd.Parameters.AddWithValue("@OrderStatus", order.orderStatus.ToString());
 

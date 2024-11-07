@@ -38,22 +38,20 @@ namespace Desktop_App
                 return;
             }
 
-            if (user is Employee employee)
+            if (user.Role == Role.Admin)
             {
-                if (employee.Role == Role.Admin)
-                {
-                    MainPage mainForm = new MainPage(employee, userManager);
-                    mainForm.Show();
-                    this.Hide();
-                }
-                else if (employee.Role == Role.SalesManager)
-                {
-                    MainPage mainForm = new MainPage(employee, userManager);
-                    mainForm.Show();
-                    this.Hide();
-                }
+                MainPage mainForm = new MainPage(user, userManager);
+                mainForm.Show();
+                this.Hide();
             }
-            else if (user is Customer customer)
+            else if (user.Role == Role.SalesManager)
+            {
+                MainPage mainForm = new MainPage(user, userManager);
+                mainForm.Show();
+                this.Hide();
+            }
+            
+            else if (user.Role == Role.Customer)
             {
                 MessageBox.Show("You are not admin, so therefore you can not login into this application");
             }

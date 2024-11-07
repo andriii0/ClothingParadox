@@ -30,16 +30,14 @@ namespace Desktop_App.Users
             NameLabel.Content = user.Name;
             AddressLabel.Content = user.Address;
             PhoneNumberLabel.Content = user.PhoneNumber;
-            if (user is Employee employee)
+            if (user.Role == Role.Admin)
             {
-                if (employee.Role == Role.Admin)
-                {
-                    RoleLabel.Content = "Admin";
-                }
-                else
-                {
-                    RoleLabel.Content = "Sales Manager";
-                }
+                RoleLabel.Content = "Admin";
+            }
+
+            else if (user.Role == Role.SalesManager)
+            {
+                RoleLabel.Content = "Sales Manager";
             }
             else
             {

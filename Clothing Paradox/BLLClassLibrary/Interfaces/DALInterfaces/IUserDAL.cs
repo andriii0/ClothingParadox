@@ -16,11 +16,6 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         User GetUserInfo(int id);
         User GetUserInfoByEmail(string email);
         List<User> GetAllUsers();
-
-        // Employee roles methods 
-        void AddEmployeeRole(int userId, Role role);
-        void UpdateEmployeeRole(int userId, Role role);
-        void DeleteEmployeeRole(int userId);
     }
 
 }

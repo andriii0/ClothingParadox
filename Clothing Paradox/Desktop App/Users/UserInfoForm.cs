@@ -35,9 +35,7 @@ namespace Desktop_App.Users
             EmailTxtBox.Text = user.Email;
             PhoneTxtBox.Text = user.PhoneNumber;
 
-            if (user is Employee)
-            {
-                if (user.Role.Admin)
+                if (user.Role == Role.Admin)
                 {
                     RoleLbl.Content = $"Role : Admin";
                 }
@@ -45,7 +43,6 @@ namespace Desktop_App.Users
                 {
                     RoleLbl.Content = $"Role : Sales Manager";
                 }
-            }
         }
     }
 
