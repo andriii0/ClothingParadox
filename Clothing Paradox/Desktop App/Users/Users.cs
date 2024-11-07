@@ -9,14 +9,20 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Enums;
+using Microsoft.VisualBasic.ApplicationServices;
+using User = BLLClassLibrary.Entities.User;
 
-namespace Desktop_App.UCforms
+namespace Desktop_App.Users
 {
     public partial class Users : UserControl
     {
-        public Users()
+        public event Action<User> UserClicked;
+        private User user;
+
+        public Users(User user)
         {
             InitializeComponent();
+            this.user = user;
         }
 
         public void SetUserData(User user)
@@ -39,6 +45,11 @@ namespace Desktop_App.UCforms
             {
                 RoleLabel.Content = "Customer";
             }
+        }
+
+        private void InfoButton_Click(object sender, EventArgs e)
+        {
+            UserClicked?.Invoke(user);
         }
     }
 }

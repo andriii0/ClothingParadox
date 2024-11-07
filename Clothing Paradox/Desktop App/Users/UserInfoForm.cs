@@ -8,18 +8,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Desktop_App.UCforms
+namespace Desktop_App.Users
 {
-    public partial class LoginForm : UserControl
+    public partial class UserInfoForm : Form
     {
-        public LoginForm()
+        public UserInfoForm()
         {
             InitializeComponent();
-        }
-
-        private void SubmitButton_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

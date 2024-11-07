@@ -10,6 +10,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Managers;
+using Desktop_App.Users;
+
 
 namespace Desktop_App
 {
@@ -30,7 +32,6 @@ namespace Desktop_App
             MainPanel.Height = BtnUsers.Height;
             MainPanel.Top = BtnUsers.Top;
             MainPanel.Left = BtnUsers.Left;
-            LiveTimeTimer.Start();
             this.currentUser = currentUser;
             this.userManager = userManager;
         }
@@ -86,30 +87,48 @@ namespace Desktop_App
             lastLocation = e.Location;
         }
 
-        private void LiveTimeTimer_Tick(object sender, EventArgs e)
-        {
-            TimeLBL.Text = DateTime.Now.ToString("hh:mm:ss");
-        }
-
         private void MainPage_Load(object sender, EventArgs e)
         {
             buttonDesigner = new MainPageManager(currentUser, userManager);
             WelcomeLbl.Text = $"Welcome, {currentUser.Name}";
+            DashboardBtn_Click(sender, e);
         }
 
         private void BtnEmployees_Click_1(object sender, EventArgs e)
         {
-            buttonDesigner.ButtonDesign(new UsersForm(currentUser, userManager), PnlNav, BtnUsers);
+            UsersForm usersForm = new UsersForm(currentUser, userManager);
+
+            usersForm.UserSelected += OnUserSelected;
+
+            buttonDesigner.ButtonDesign(usersForm, PnlNav, BtnUsers);
         }
+
+
 
         private void BtnProducts_Click(object sender, EventArgs e)
         {
 
         }
 
+        private void DashboardBtn_Click(object sender, EventArgs e)
+        {
+
+        }
+
+
         private void MainPage_FormClosed(object sender, FormClosedEventArgs e)
         {
             Application.Exit();
+        }
+
+        private void MainPage_Resize(object sender, EventArgs e)
+        {
+            this.ControlBox = true;
+        }
+
+        private void OnUserSelected(User selectedUser)
+        {
+            MessageBox.Show($"Выбран пользователь: {selectedUser.Name}");
         }
     }
 }
