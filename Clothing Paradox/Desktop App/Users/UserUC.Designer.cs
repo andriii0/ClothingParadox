@@ -1,6 +1,6 @@
 ﻿namespace Desktop_App.Users
 {
-    partial class Users
+    partial class UserUC
     {
         /// <summary> 
         /// Обязательная переменная конструктора.

@@ -39,7 +39,7 @@ namespace Desktop_App.Users
             int yOffset = 0;
             foreach (User user in users)
             {
-                Users userControl = new Users(user);
+                UserUC userControl = new UserUC(user);
                 userControl.SetUserData(user);
                 userControl.UserClicked += OnUserClicked;
 

@@ -14,12 +14,12 @@ using User = BLLClassLibrary.Entities.User;
 
 namespace Desktop_App.Users
 {
-    public partial class Users : UserControl
+    public partial class UserUC : UserControl
     {
         public event Action<User> UserClicked;
         private User user;
 
-        public Users(User user)
+        public UserUC(User user)
         {
             InitializeComponent();
             this.user = user;
