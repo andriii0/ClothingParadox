@@ -76,6 +76,5 @@
 
         private CuoreUI.Controls.cuiLabel cuiLabel2;
         private CuoreUI.Controls.cuiLabel cuiLabel1;
-        private CuoreUI.Controls.Charts.cuiChartLine cuiChartLine1;
     }
 }

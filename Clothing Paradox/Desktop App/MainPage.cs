@@ -12,6 +12,7 @@ using BLLClassLibrary.Entities;
 using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
 using Desktop_App.Dashboards;
+using Desktop_App.Products;
 using Desktop_App.Users;
 
 
@@ -22,6 +23,7 @@ namespace Desktop_App
         private Point lastLocation;
         private User currentUser;
         private UserManager userManager;
+        private ProductManager productManager;
 
         private MainPageManager buttonDesigner;
         public event Action LoggedOut;
@@ -30,7 +32,7 @@ namespace Desktop_App
         private LoginForm loginForm;
         private UsersForm usersForm;
 
-        public MainPage(User currentUser, UserManager userManager, LoginForm loginForm)
+        public MainPage(User currentUser, UserManager userManager, LoginForm loginForm, ProductManager productManager)
         {
             InitializeComponent();
             MainPanel.Height = BtnUsers.Height;
@@ -38,6 +40,7 @@ namespace Desktop_App
             MainPanel.Left = BtnUsers.Left;
             this.currentUser = currentUser;
             this.userManager = userManager;
+            this.productManager = productManager;
 
             this.loginForm = loginForm;
         }
@@ -94,7 +97,7 @@ namespace Desktop_App
 
         private void MainPage_Load(object sender, EventArgs e)
         {
-            buttonDesigner = new MainPageManager(currentUser, userManager, loginForm);
+            buttonDesigner = new MainPageManager(currentUser, userManager, loginForm, productManager);
             WelcomeLbl.Text = $"Welcome, {currentUser.Name}";
             DashboardBtn_Click(sender, e);
         }
@@ -106,7 +109,9 @@ namespace Desktop_App
 
         private void BtnProducts_Click(object sender, EventArgs e)
         {
+            ProductsForm productsForm = new ProductsForm(productManager);
 
+            buttonDesigner.ButtonDesign(productsForm, PnlNav, BtnUsers);
         }
 
         private void DashboardBtn_Click(object sender, EventArgs e)

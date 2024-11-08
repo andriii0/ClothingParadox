@@ -16,8 +16,10 @@ namespace Desktop_App
             // see https://aka.ms/applicationconfiguration.
             IUserDAL userDal = new UserDB();
             UserManager userManager = new UserManager(userDal);
+            IProductDAL productDal = new ProductDB();
+            ProductManager productManager = new ProductManager(productDal);
             ApplicationConfiguration.Initialize();
-            Application.Run(new LoginForm(userManager));
+            Application.Run(new LoginForm(userManager, productManager));
         }
     }
 }

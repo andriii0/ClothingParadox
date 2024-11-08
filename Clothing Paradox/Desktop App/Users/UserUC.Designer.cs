@@ -88,7 +88,7 @@
             cuiBorder1.OutlineThickness = 1F;
             cuiBorder1.PanelColor = Color.FromArgb(247, 247, 247);
             cuiBorder1.PanelOutlineColor = Color.White;
-            cuiBorder1.Rounding = new Padding(8);
+            cuiBorder1.Rounding = new Padding(15);
             cuiBorder1.Size = new Size(858, 76);
             cuiBorder1.TabIndex = 5;
             // 
@@ -112,10 +112,10 @@
             InfoButton.Content = null;
             InfoButton.CornerRadius = 8;
             InfoButton.ImageTint = Color.White;
-            InfoButton.Location = new Point(754, 0);
+            InfoButton.Location = new Point(756, 3);
             InfoButton.Margin = new Padding(4, 3, 4, 3);
             InfoButton.Name = "InfoButton";
-            InfoButton.Size = new Size(108, 67);
+            InfoButton.Size = new Size(102, 64);
             InfoButton.TabIndex = 6;
             InfoButton.Click += InfoButton_Click;
             // 
@@ -123,22 +123,22 @@
             // 
             cuiSeparator1.BackColor = Color.Transparent;
             cuiSeparator1.ForeColor = Color.FromArgb(34, 34, 34);
-            cuiSeparator1.Location = new Point(-10, 64);
+            cuiSeparator1.Location = new Point(0, 64);
             cuiSeparator1.Margin = new Padding(4, 3, 4, 3);
             cuiSeparator1.Name = "cuiSeparator1";
             cuiSeparator1.SeparatorMargin = 8;
-            cuiSeparator1.Size = new Size(955, 12);
+            cuiSeparator1.Size = new Size(862, 12);
             cuiSeparator1.TabIndex = 5;
             cuiSeparator1.Thickness = 1F;
             cuiSeparator1.Vertical = false;
             // 
-            // Users
+            // UserUC
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(232, 232, 232);
             Controls.Add(cuiBorder1);
-            Name = "Users";
+            Name = "UserUC";
             Size = new Size(858, 76);
             cuiBorder1.ResumeLayout(false);
             ResumeLayout(false);

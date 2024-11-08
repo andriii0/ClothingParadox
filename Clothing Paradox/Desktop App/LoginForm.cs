@@ -7,12 +7,14 @@ namespace Desktop_App
     public partial class LoginForm : Form
     {
         private UserManager userManager;
+        private ProductManager productManager;
         private MainPage mainForm;
 
-        public LoginForm(UserManager userManager)
+        public LoginForm(UserManager userManager, ProductManager productManager)
         {
             InitializeComponent();
             this.userManager = userManager; 
+            this.productManager = productManager;
         }
 
         private void SubmitButton_Click(object sender, EventArgs e)
@@ -40,7 +42,7 @@ namespace Desktop_App
 
             if (user.Role == Role.Admin || user.Role == Role.SalesManager)
             {
-                mainForm = new MainPage(user, userManager, this);
+                mainForm = new MainPage(user, userManager, this, productManager);
                 mainForm.Show();
                 mainForm.LoggedOut += () => PasswordTxtBox.Clear();
                 this.Hide();
