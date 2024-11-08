@@ -13,12 +13,12 @@ using BLLClassLibrary.Managers;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 
-namespace Desktop_App.Users
+namespace Desktop_App.Templates
 {
     public partial class TemplateForm : Form
     {
 
-        public TemplateForm(User user, UserManager userManager)
+        public TemplateForm()
         {
             InitializeComponent();
 

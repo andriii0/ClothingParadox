@@ -43,9 +43,8 @@ namespace Desktop_App.Users
                 userControl.SetUserData(user);
                 userControl.UserClicked += OnUserClicked;
 
-                // Устанавливаем положение каждого элемента по вертикали с отступом
                 userControl.Location = new Point(0, yOffset);
-                yOffset += userControl.Height + 10; // 10 - отступ между элементами
+                yOffset += userControl.Height + 10; 
 
                 UsersPanel.Controls.Add(userControl);
             }

@@ -1,4 +1,4 @@
-﻿namespace Desktop_App.Users
+﻿namespace Desktop_App.Templates
 {
     partial class TemplateForm
     {

@@ -1,0 +1,206 @@
+﻿namespace Desktop_App.Products
+{
+    partial class ProductsForm
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            TopBarPanel = new CuoreUI.Controls.cuiBorder();
+            BtnClose = new Button();
+            MinimizeBtn = new Button();
+            BtnMaximize = new Button();
+            cuiBorder2 = new CuoreUI.Controls.cuiBorder();
+            SearchBtn = new CuoreUI.Controls.cuiPictureBox();
+            cuiBorder1 = new CuoreUI.Controls.cuiBorder();
+            SearchTxtBox = new TextBox();
+            ProductsPanel = new CuoreUI.Controls.cuiBorder();
+            TopBarPanel.SuspendLayout();
+            cuiBorder2.SuspendLayout();
+            cuiBorder1.SuspendLayout();
+            SuspendLayout();
+            // 
+            // TopBarPanel
+            // 
+            TopBarPanel.BackColor = Color.FromArgb(41, 41, 41);
+            TopBarPanel.Controls.Add(BtnClose);
+            TopBarPanel.Controls.Add(MinimizeBtn);
+            TopBarPanel.Controls.Add(BtnMaximize);
+            TopBarPanel.Dock = DockStyle.Top;
+            TopBarPanel.Location = new Point(0, 0);
+            TopBarPanel.Name = "TopBarPanel";
+            TopBarPanel.OutlineThickness = 1F;
+            TopBarPanel.PanelColor = Color.FromArgb(228, 228, 228);
+            TopBarPanel.PanelOutlineColor = Color.FromArgb(228, 228, 228);
+            TopBarPanel.Rounding = new Padding(0, 15, 0, 0);
+            TopBarPanel.Size = new Size(909, 45);
+            TopBarPanel.TabIndex = 3;
+            // 
+            // BtnClose
+            // 
+            BtnClose.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            BtnClose.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            BtnClose.BackColor = Color.Transparent;
+            BtnClose.FlatAppearance.BorderSize = 0;
+            BtnClose.FlatStyle = FlatStyle.Flat;
+            BtnClose.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
+            BtnClose.ForeColor = Color.Black;
+            BtnClose.Location = new Point(1428, 4);
+            BtnClose.Margin = new Padding(3, 4, 3, 4);
+            BtnClose.Name = "BtnClose";
+            BtnClose.Size = new Size(42, 33);
+            BtnClose.TabIndex = 2;
+            BtnClose.Text = "X";
+            BtnClose.UseVisualStyleBackColor = false;
+            // 
+            // MinimizeBtn
+            // 
+            MinimizeBtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            MinimizeBtn.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            MinimizeBtn.BackColor = Color.Transparent;
+            MinimizeBtn.FlatAppearance.BorderSize = 0;
+            MinimizeBtn.FlatStyle = FlatStyle.Flat;
+            MinimizeBtn.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
+            MinimizeBtn.ForeColor = Color.Black;
+            MinimizeBtn.Location = new Point(1332, 4);
+            MinimizeBtn.Margin = new Padding(3, 4, 3, 4);
+            MinimizeBtn.Name = "MinimizeBtn";
+            MinimizeBtn.Size = new Size(42, 33);
+            MinimizeBtn.TabIndex = 0;
+            MinimizeBtn.Text = "_";
+            MinimizeBtn.UseVisualStyleBackColor = false;
+            // 
+            // BtnMaximize
+            // 
+            BtnMaximize.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            BtnMaximize.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            BtnMaximize.BackColor = Color.Transparent;
+            BtnMaximize.FlatAppearance.BorderSize = 0;
+            BtnMaximize.FlatStyle = FlatStyle.Flat;
+            BtnMaximize.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
+            BtnMaximize.ForeColor = Color.Black;
+            BtnMaximize.Location = new Point(1380, 4);
+            BtnMaximize.Margin = new Padding(3, 4, 3, 4);
+            BtnMaximize.Name = "BtnMaximize";
+            BtnMaximize.Size = new Size(42, 33);
+            BtnMaximize.TabIndex = 1;
+            BtnMaximize.Text = "🗖";
+            BtnMaximize.UseVisualStyleBackColor = false;
+            // 
+            // cuiBorder2
+            // 
+            cuiBorder2.Controls.Add(SearchBtn);
+            cuiBorder2.Location = new Point(417, 51);
+            cuiBorder2.Name = "cuiBorder2";
+            cuiBorder2.OutlineThickness = 1F;
+            cuiBorder2.PanelColor = Color.FromArgb(247, 247, 247);
+            cuiBorder2.PanelOutlineColor = Color.FromArgb(247, 247, 247);
+            cuiBorder2.Rounding = new Padding(15);
+            cuiBorder2.Size = new Size(47, 40);
+            cuiBorder2.TabIndex = 12;
+            // 
+            // SearchBtn
+            // 
+            SearchBtn.BackColor = Color.Transparent;
+            SearchBtn.BackgroundImage = Properties.Resources.icons8_search_30__1_;
+            SearchBtn.BackgroundImageLayout = ImageLayout.Center;
+            SearchBtn.Content = null;
+            SearchBtn.CornerRadius = 8;
+            SearchBtn.ImageTint = Color.White;
+            SearchBtn.Location = new Point(4, 3);
+            SearchBtn.Margin = new Padding(4, 3, 4, 3);
+            SearchBtn.Name = "SearchBtn";
+            SearchBtn.Size = new Size(39, 34);
+            SearchBtn.TabIndex = 0;
+            // 
+            // cuiBorder1
+            // 
+            cuiBorder1.Controls.Add(SearchTxtBox);
+            cuiBorder1.Location = new Point(12, 51);
+            cuiBorder1.Name = "cuiBorder1";
+            cuiBorder1.OutlineThickness = 1F;
+            cuiBorder1.PanelColor = Color.FromArgb(247, 247, 247);
+            cuiBorder1.PanelOutlineColor = Color.FromArgb(247, 247, 247);
+            cuiBorder1.Rounding = new Padding(15);
+            cuiBorder1.Size = new Size(399, 40);
+            cuiBorder1.TabIndex = 11;
+            // 
+            // SearchTxtBox
+            // 
+            SearchTxtBox.BackColor = Color.FromArgb(247, 247, 247);
+            SearchTxtBox.BorderStyle = BorderStyle.None;
+            SearchTxtBox.Font = new Font("Segoe UI", 18F);
+            SearchTxtBox.ForeColor = Color.Black;
+            SearchTxtBox.Location = new Point(12, 5);
+            SearchTxtBox.Name = "SearchTxtBox";
+            SearchTxtBox.PlaceholderText = "Search...";
+            SearchTxtBox.Size = new Size(373, 32);
+            SearchTxtBox.TabIndex = 0;
+            // 
+            // ProductsPanel
+            // 
+            ProductsPanel.Location = new Point(-4, 118);
+            ProductsPanel.Name = "ProductsPanel";
+            ProductsPanel.OutlineThickness = 1F;
+            ProductsPanel.PanelColor = Color.FromArgb(228, 228, 228);
+            ProductsPanel.PanelOutlineColor = Color.FromArgb(228, 228, 228);
+            ProductsPanel.Rounding = new Padding(8);
+            ProductsPanel.Size = new Size(914, 550);
+            ProductsPanel.TabIndex = 10;
+            // 
+            // ProductsForm
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(228, 228, 228);
+            ClientSize = new Size(909, 667);
+            Controls.Add(cuiBorder2);
+            Controls.Add(cuiBorder1);
+            Controls.Add(ProductsPanel);
+            Controls.Add(TopBarPanel);
+            FormBorderStyle = FormBorderStyle.None;
+            Margin = new Padding(3, 2, 3, 2);
+            Name = "ProductsForm";
+            Text = "Employees";
+            TopBarPanel.ResumeLayout(false);
+            cuiBorder2.ResumeLayout(false);
+            cuiBorder1.ResumeLayout(false);
+            cuiBorder1.PerformLayout();
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private CuoreUI.Controls.cuiBorder TopBarPanel;
+        private Button BtnClose;
+        private Button MinimizeBtn;
+        private Button BtnMaximize;
+        private CuoreUI.Controls.cuiBorder cuiBorder2;
+        private CuoreUI.Controls.cuiPictureBox SearchBtn;
+        private CuoreUI.Controls.cuiBorder cuiBorder1;
+        private TextBox SearchTxtBox;
+        private CuoreUI.Controls.cuiBorder ProductsPanel;
+    }
+}
