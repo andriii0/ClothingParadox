@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             WholeSideBarPanel = new Panel();
+            panel1 = new Panel();
+            LogOutBtn = new Button();
             DashboardBtn = new Button();
             BtnProducts = new Button();
             PnlNav = new Panel();
@@ -42,6 +44,7 @@
             MainPanel = new CuoreUI.Controls.cuiBorder();
             TopBarPanel = new CuoreUI.Controls.cuiBorder();
             WholeSideBarPanel.SuspendLayout();
+            panel1.SuspendLayout();
             ProfilePanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             TopBarPanel.SuspendLayout();
@@ -50,6 +53,7 @@
             // WholeSideBarPanel
             // 
             WholeSideBarPanel.BackColor = Color.FromArgb(41, 41, 41);
+            WholeSideBarPanel.Controls.Add(panel1);
             WholeSideBarPanel.Controls.Add(DashboardBtn);
             WholeSideBarPanel.Controls.Add(BtnProducts);
             WholeSideBarPanel.Controls.Add(PnlNav);
@@ -58,19 +62,47 @@
             WholeSideBarPanel.Dock = DockStyle.Left;
             WholeSideBarPanel.Location = new Point(0, 0);
             WholeSideBarPanel.Name = "WholeSideBarPanel";
-            WholeSideBarPanel.Size = new Size(199, 769);
+            WholeSideBarPanel.Size = new Size(200, 769);
             WholeSideBarPanel.TabIndex = 0;
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(LogOutBtn);
+            panel1.Dock = DockStyle.Bottom;
+            panel1.Location = new Point(0, 712);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(200, 57);
+            panel1.TabIndex = 11;
+            // 
+            // LogOutBtn
+            // 
+            LogOutBtn.Dock = DockStyle.Top;
+            LogOutBtn.FlatAppearance.BorderSize = 0;
+            LogOutBtn.FlatStyle = FlatStyle.Flat;
+            LogOutBtn.Font = new Font("Century Gothic", 12F);
+            LogOutBtn.ForeColor = Color.White;
+            LogOutBtn.Image = Properties.Resources.icons8_logout_50;
+            LogOutBtn.Location = new Point(0, 0);
+            LogOutBtn.Name = "LogOutBtn";
+            LogOutBtn.Size = new Size(200, 54);
+            LogOutBtn.TabIndex = 11;
+            LogOutBtn.Text = "Log out";
+            LogOutBtn.TextAlign = ContentAlignment.MiddleLeft;
+            LogOutBtn.TextImageRelation = TextImageRelation.ImageBeforeText;
+            LogOutBtn.UseVisualStyleBackColor = true;
+            LogOutBtn.Click += LogOutBtn_Click;
             // 
             // DashboardBtn
             // 
             DashboardBtn.Dock = DockStyle.Top;
             DashboardBtn.FlatAppearance.BorderSize = 0;
             DashboardBtn.FlatStyle = FlatStyle.Flat;
+            DashboardBtn.Font = new Font("Century Gothic", 12F);
             DashboardBtn.ForeColor = Color.White;
             DashboardBtn.Image = Properties.Resources.icons8_dashboard_layout_48__1_;
             DashboardBtn.Location = new Point(0, 294);
             DashboardBtn.Name = "DashboardBtn";
-            DashboardBtn.Size = new Size(199, 57);
+            DashboardBtn.Size = new Size(200, 57);
             DashboardBtn.TabIndex = 10;
             DashboardBtn.Text = "Dashboard";
             DashboardBtn.TextAlign = ContentAlignment.MiddleLeft;
@@ -83,11 +115,12 @@
             BtnProducts.Dock = DockStyle.Top;
             BtnProducts.FlatAppearance.BorderSize = 0;
             BtnProducts.FlatStyle = FlatStyle.Flat;
+            BtnProducts.Font = new Font("Century Gothic", 12F);
             BtnProducts.ForeColor = Color.White;
             BtnProducts.Image = Properties.Resources.icons8_product_50;
             BtnProducts.Location = new Point(0, 234);
             BtnProducts.Name = "BtnProducts";
-            BtnProducts.Size = new Size(199, 60);
+            BtnProducts.Size = new Size(200, 60);
             BtnProducts.TabIndex = 9;
             BtnProducts.Text = "Products";
             BtnProducts.TextAlign = ContentAlignment.MiddleLeft;
@@ -107,11 +140,12 @@
             BtnUsers.Dock = DockStyle.Top;
             BtnUsers.FlatAppearance.BorderSize = 0;
             BtnUsers.FlatStyle = FlatStyle.Flat;
+            BtnUsers.Font = new Font("Century Gothic", 12F);
             BtnUsers.ForeColor = Color.White;
             BtnUsers.Image = Properties.Resources.icons8_employee_50__1_;
             BtnUsers.Location = new Point(0, 178);
             BtnUsers.Name = "BtnUsers";
-            BtnUsers.Size = new Size(199, 56);
+            BtnUsers.Size = new Size(200, 56);
             BtnUsers.TabIndex = 8;
             BtnUsers.Text = "Employees";
             BtnUsers.TextAlign = ContentAlignment.MiddleLeft;
@@ -127,7 +161,7 @@
             ProfilePanel.Dock = DockStyle.Top;
             ProfilePanel.Location = new Point(0, 0);
             ProfilePanel.Name = "ProfilePanel";
-            ProfilePanel.Size = new Size(199, 178);
+            ProfilePanel.Size = new Size(200, 178);
             ProfilePanel.TabIndex = 1;
             // 
             // pictureBox1
@@ -159,7 +193,7 @@
             MinimizeBtn.FlatStyle = FlatStyle.Flat;
             MinimizeBtn.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
             MinimizeBtn.ForeColor = Color.Black;
-            MinimizeBtn.Location = new Point(769, 4);
+            MinimizeBtn.Location = new Point(768, 4);
             MinimizeBtn.Margin = new Padding(3, 4, 3, 4);
             MinimizeBtn.Name = "MinimizeBtn";
             MinimizeBtn.Size = new Size(42, 33);
@@ -177,7 +211,7 @@
             BtnClose.FlatStyle = FlatStyle.Flat;
             BtnClose.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
             BtnClose.ForeColor = Color.Black;
-            BtnClose.Location = new Point(865, 4);
+            BtnClose.Location = new Point(864, 4);
             BtnClose.Margin = new Padding(3, 4, 3, 4);
             BtnClose.Name = "BtnClose";
             BtnClose.Size = new Size(42, 33);
@@ -195,7 +229,7 @@
             BtnMaximize.FlatStyle = FlatStyle.Flat;
             BtnMaximize.Font = new Font("Century Gothic", 9F, FontStyle.Bold);
             BtnMaximize.ForeColor = Color.Black;
-            BtnMaximize.Location = new Point(817, 4);
+            BtnMaximize.Location = new Point(816, 4);
             BtnMaximize.Margin = new Padding(3, 4, 3, 4);
             BtnMaximize.Name = "BtnMaximize";
             BtnMaximize.Size = new Size(42, 33);
@@ -208,13 +242,13 @@
             // 
             MainPanel.BackColor = Color.FromArgb(41, 41, 41);
             MainPanel.Dock = DockStyle.Fill;
-            MainPanel.Location = new Point(199, 0);
+            MainPanel.Location = new Point(200, 0);
             MainPanel.Name = "MainPanel";
             MainPanel.OutlineThickness = 1F;
             MainPanel.PanelColor = Color.FromArgb(228, 228, 228);
             MainPanel.PanelOutlineColor = Color.FromArgb(228, 228, 228);
             MainPanel.Rounding = new Padding(0, 0, 15, 0);
-            MainPanel.Size = new Size(914, 769);
+            MainPanel.Size = new Size(913, 769);
             MainPanel.TabIndex = 2;
             // 
             // TopBarPanel
@@ -224,13 +258,13 @@
             TopBarPanel.Controls.Add(MinimizeBtn);
             TopBarPanel.Controls.Add(BtnMaximize);
             TopBarPanel.Dock = DockStyle.Top;
-            TopBarPanel.Location = new Point(199, 0);
+            TopBarPanel.Location = new Point(200, 0);
             TopBarPanel.Name = "TopBarPanel";
             TopBarPanel.OutlineThickness = 1F;
             TopBarPanel.PanelColor = Color.FromArgb(228, 228, 228);
             TopBarPanel.PanelOutlineColor = Color.FromArgb(228, 228, 228);
             TopBarPanel.Rounding = new Padding(0, 15, 0, 0);
-            TopBarPanel.Size = new Size(914, 45);
+            TopBarPanel.Size = new Size(913, 45);
             TopBarPanel.TabIndex = 2;
             TopBarPanel.MouseDown += TopBarPanel_MouseDown;
             TopBarPanel.MouseMove += TopBarPanel_MouseMove;
@@ -249,10 +283,10 @@
             Name = "MainPage";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "MainPage";
-            FormClosed += MainPage_FormClosed;
             Load += MainPage_Load;
             Resize += MainPage_Resize;
             WholeSideBarPanel.ResumeLayout(false);
+            panel1.ResumeLayout(false);
             ProfilePanel.ResumeLayout(false);
             ProfilePanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
@@ -275,5 +309,7 @@
         private CuoreUI.Controls.cuiBorder MainPanel;
         private CuoreUI.Controls.cuiBorder TopBarPanel;
         private Button DashboardBtn;
+        private Panel panel1;
+        private Button LogOutBtn;
     }
 }

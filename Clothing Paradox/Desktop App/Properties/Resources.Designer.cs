@@ -83,6 +83,26 @@ namespace Desktop_App.Properties {
         /// <summary>
         ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap icons8_checked_50 {
+            get {
+                object obj = ResourceManager.GetObject("icons8-checked-50", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icons8_checked_501 {
+            get {
+                object obj = ResourceManager.GetObject("icons8-checked-501", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap icons8_dashboard_layout_24 {
             get {
                 object obj = ResourceManager.GetObject("icons8-dashboard-layout-24", resourceCulture);
@@ -136,6 +156,16 @@ namespace Desktop_App.Properties {
         internal static System.Drawing.Bitmap icons8_face_50 {
             get {
                 object obj = ResourceManager.GetObject("icons8-face-50", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icons8_logout_50 {
+            get {
+                object obj = ResourceManager.GetObject("icons8-logout-50", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -206,6 +236,26 @@ namespace Desktop_App.Properties {
         internal static System.Drawing.Bitmap icons8_search_64 {
             get {
                 object obj = ResourceManager.GetObject("icons8-search-64", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icons8_стрелка_назад_50 {
+            get {
+                object obj = ResourceManager.GetObject("icons8-стрелка-назад-50", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icons8_стрелка_назад_50__1_ {
+            get {
+                object obj = ResourceManager.GetObject("icons8-стрелка-назад-50 (1)", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

@@ -20,15 +20,28 @@ namespace Desktop_App.Users
     public partial class UserInfoForm : Form
     {
         private User user;
+        private User currentUser;
         private UserManager userManager;
+        private Role originalRole;
 
-        public UserInfoForm(User user, UserManager userManager)
+        public event Action GoToLoginPage;
+
+        public UserInfoForm(User user, UserManager userManager, User currentUser)
         {
             InitializeComponent();
 
             this.user = user;
+            this.currentUser = currentUser;
             this.userManager = userManager;
+            this.originalRole = user.Role;
+
             RestrictionLbl.Visible = false;
+            ApproveChangesBtn.Visible = false;
+
+            NameTxtBox.TextChanged += TextBox_TextChanged;
+            EmailTxtBox.TextChanged += TextBox_TextChanged;
+            PhoneTxtBox.TextChanged += TextBox_TextChanged;
+            AddressTxtBox.TextChanged += TextBox_TextChanged;
         }
 
         private void UserInfoForm_Load(object sender, EventArgs e)
@@ -36,17 +49,15 @@ namespace Desktop_App.Users
             NameTxtBox.Text = user.Name;
             EmailTxtBox.Text = user.Email;
             PhoneTxtBox.Text = user.PhoneNumber;
-            AddressTxtBox.Text  = user.Address;
+            AddressTxtBox.Text = user.Address;
 
-            if (user.Role == Role.Admin)
+            if (currentUser.Role == Role.Admin)
             {
-                RoleLbl.Content = $"Role : Admin";
                 RestrictionLbl.Visible = false;
 
             }
-            else if (user.Role == Role.SalesManager) 
+            else if (currentUser.Role == Role.SalesManager)
             {
-                RoleLbl.Content = $"Role : Sales Manager";
                 NameTxtBox.ReadOnly = true;
                 EmailTxtBox.ReadOnly = true;
                 PhoneTxtBox.ReadOnly = true;
@@ -58,8 +69,75 @@ namespace Desktop_App.Users
             {
                 MessageBox.Show("How the hell u got here???");
             }
+
+            RoleLbl.Content = $"Role : {user.Role.ToString()}";
+
+            OrdersLbl.Content = $"{user.orders.Count}";
         }
 
+        private void TextBox_TextChanged(object sender, EventArgs e)
+        {
+            CheckForChanges();
+        }
+
+        private void ApproveChangesBtn_Click(object sender, EventArgs e)
+        {
+            UpdateUser();
+        }
+
+        private void UpdateUser()
+        {
+            user.Name = NameTxtBox.Text;
+            user.Email = EmailTxtBox.Text;
+            user.PhoneNumber = PhoneTxtBox.Text;
+            user.Address = AddressTxtBox.Text;
+
+            userManager.UpdateUser(user);
+
+            MessageBox.Show("User information updated successfully.");
+
+            ApproveChangesBtn.Visible = false;
+            originalRole = user.Role;
+        }
+
+        private void RoleLbl_Click(object sender, EventArgs e)
+        {
+            //Admin can not change their own role
+            if (currentUser.Id == user.Id)
+            {
+                MessageBox.Show("You cannot change your own role.");
+                return;
+            }
+
+            if (currentUser.Role == Role.SalesManager)
+            {
+                MessageBox.Show("You do not have rights to change roles.");
+                return;
+            }
+
+            user.Role = (Role)(((int)user.Role + 1) % Enum.GetValues(typeof(Role)).Length);
+            UpdateRoleLabel();
+            CheckForChanges();
+        }
+        private void UpdateRoleLabel()
+        {
+            RoleLbl.Content = $"Role : {user.Role}";
+        }
+        private void CheckForChanges()
+        {
+            bool hasChanges = NameTxtBox.Text != user.Name ||
+                              EmailTxtBox.Text != user.Email ||
+                              PhoneTxtBox.Text != user.PhoneNumber ||
+                              AddressTxtBox.Text != user.Address ||
+                              user.Role != originalRole;
+
+            ApproveChangesBtn.Visible = hasChanges;
+        }
+
+        private void GoBackBtn_Click(object sender, EventArgs e)
+        {
+            GoToLoginPage?.Invoke();
+        }
     }
 
 }

@@ -15,10 +15,10 @@ namespace Desktop_App
 
         private User currentUser;
 
-        public MainPageManager(User currentUser, UserManager userManager)
+        public MainPageManager(User currentUser, UserManager userManager, LoginForm loginForm)
         {
             this.currentUser = currentUser;
-            MainPage = new MainPage(currentUser, userManager);
+            MainPage = new MainPage(currentUser, userManager, loginForm);
         }
 
 

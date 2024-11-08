@@ -57,6 +57,8 @@
             MinimizeBtn = new Button();
             BtnMaximize = new Button();
             RestrictionLbl = new CuoreUI.Controls.cuiLabel();
+            ApproveChangesBtn = new CuoreUI.Controls.cuiButton();
+            GoBackBtn = new CuoreUI.Controls.cuiPictureBox();
             cuiBorder1.SuspendLayout();
             cuiBorder2.SuspendLayout();
             cuiBorder3.SuspendLayout();
@@ -367,6 +369,7 @@
             RoleLbl.Name = "RoleLbl";
             RoleLbl.Size = new Size(308, 31);
             RoleLbl.TabIndex = 7;
+            RoleLbl.Click += RoleLbl_Click;
             // 
             // TopBarPanel
             // 
@@ -449,12 +452,59 @@
             RestrictionLbl.TabIndex = 9;
             RestrictionLbl.Visible = false;
             // 
+            // ApproveChangesBtn
+            // 
+            ApproveChangesBtn.CheckButton = false;
+            ApproveChangesBtn.Checked = false;
+            ApproveChangesBtn.CheckedBackground = Color.FromArgb(52, 153, 106);
+            ApproveChangesBtn.CheckedImageTint = Color.White;
+            ApproveChangesBtn.CheckedOutline = Color.FromArgb(52, 153, 106);
+            ApproveChangesBtn.Content = "Approve changes";
+            ApproveChangesBtn.Font = new Font("Segoe UI Black", 24F, FontStyle.Bold);
+            ApproveChangesBtn.ForeColor = Color.White;
+            ApproveChangesBtn.HoverBackground = Color.FromArgb(82, 183, 136);
+            ApproveChangesBtn.HoveredImageTint = Color.White;
+            ApproveChangesBtn.HoverOutline = Color.Empty;
+            ApproveChangesBtn.Image = Properties.Resources.icons8_checked_501;
+            ApproveChangesBtn.ImageAutoCenter = true;
+            ApproveChangesBtn.ImageExpand = new Point(0, 0);
+            ApproveChangesBtn.ImageOffset = new Point(0, 0);
+            ApproveChangesBtn.ImageTint = Color.White;
+            ApproveChangesBtn.Location = new Point(525, 319);
+            ApproveChangesBtn.Name = "ApproveChangesBtn";
+            ApproveChangesBtn.NormalBackground = Color.FromArgb(82, 183, 136);
+            ApproveChangesBtn.NormalOutline = Color.Empty;
+            ApproveChangesBtn.OutlineThickness = 1.6F;
+            ApproveChangesBtn.PressedBackground = Color.FromArgb(52, 153, 106);
+            ApproveChangesBtn.PressedImageTint = Color.White;
+            ApproveChangesBtn.PressedOutline = Color.Empty;
+            ApproveChangesBtn.Rounding = new Padding(8);
+            ApproveChangesBtn.Size = new Size(354, 50);
+            ApproveChangesBtn.TabIndex = 10;
+            ApproveChangesBtn.TextOffset = new Point(0, 0);
+            ApproveChangesBtn.Click += ApproveChangesBtn_Click;
+            // 
+            // GoBackBtn
+            // 
+            GoBackBtn.BackColor = Color.Transparent;
+            GoBackBtn.Content = Properties.Resources.icons8_стрелка_назад_50__1_;
+            GoBackBtn.CornerRadius = 8;
+            GoBackBtn.ImageTint = Color.White;
+            GoBackBtn.Location = new Point(13, 51);
+            GoBackBtn.Margin = new Padding(4, 3, 4, 3);
+            GoBackBtn.Name = "GoBackBtn";
+            GoBackBtn.Size = new Size(46, 39);
+            GoBackBtn.TabIndex = 11;
+            GoBackBtn.Click += GoBackBtn_Click;
+            // 
             // UserInfoForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
+            Controls.Add(GoBackBtn);
+            Controls.Add(ApproveChangesBtn);
             Controls.Add(RestrictionLbl);
             Controls.Add(TopBarPanel);
             Controls.Add(RoleLbl);
@@ -521,5 +571,7 @@
         private Button MinimizeBtn;
         private Button BtnMaximize;
         private CuoreUI.Controls.cuiLabel RestrictionLbl;
+        private CuoreUI.Controls.cuiButton ApproveChangesBtn;
+        private CuoreUI.Controls.cuiPictureBox GoBackBtn;
     }
 }

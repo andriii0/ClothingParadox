@@ -11,15 +11,16 @@ namespace BLLClassLibrary.Entities
 {
     public class User
     {
+        // set is public because user info is changeable (Desktop UserInfoForm)
         public int Id { get; set; }
-        public string Name { get; private set; }
-        public DateOnly? DateOfBirth { get; private set; }   //DateOnly
-        public string PhoneNumber { get; private set; }
-        public string Email { get; private set; }
-        public string? Address { get; private set; }
+        public string Name { get;  set; }
+        public DateOnly? DateOfBirth { get;  set; }   //DateOnly
+        public string PhoneNumber { get; set; }
+        public string Email { get; set; }
+        public string? Address { get; set; }
         public string PasswordHash { get; set; } //saving hashed password so set is public 
         public List<Order>? orders { get; private set; }
-        public Role Role { get; private set; }
+        public Role Role { get; set; }
 
 
         public User(int id, string name, DateOnly? dateOfBirth, string phoneNumber, string email, string? address, string passwordHash, List<Order>? orders, Role role)
@@ -31,7 +32,7 @@ namespace BLLClassLibrary.Entities
             this.Email = email;
             this.Address = address;
             this.PasswordHash = passwordHash;
-            orders = orders ?? new List<Order>();
+            this.orders = orders ?? new List<Order>();
             this.Role = role;
         }
     }

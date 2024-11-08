@@ -1,13 +1,13 @@
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
-using Size = System.Drawing.Size;
 
 namespace Desktop_App
 {
     public partial class LoginForm : Form
     {
         private UserManager userManager;
+        private MainPage mainForm;
 
         public LoginForm(UserManager userManager)
         {
@@ -38,16 +38,11 @@ namespace Desktop_App
                 return;
             }
 
-            if (user.Role == Role.Admin)
+            if (user.Role == Role.Admin || user.Role == Role.SalesManager)
             {
-                MainPage mainForm = new MainPage(user, userManager);
+                mainForm = new MainPage(user, userManager, this);
                 mainForm.Show();
-                this.Hide();
-            }
-            else if (user.Role == Role.SalesManager)
-            {
-                MainPage mainForm = new MainPage(user, userManager);
-                mainForm.Show();
+                mainForm.LoggedOut += () => PasswordTxtBox.Clear();
                 this.Hide();
             }
             

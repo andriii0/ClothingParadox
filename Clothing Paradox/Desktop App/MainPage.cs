@@ -19,16 +19,18 @@ namespace Desktop_App
 {
     public partial class MainPage : Form
     {
-        private bool mouseDown;
         private Point lastLocation;
         private User currentUser;
         private UserManager userManager;
 
         private MainPageManager buttonDesigner;
-        public event EventHandler MainLoggedOut;
-        public event EventHandler MainPageClosed;
+        public event Action LoggedOut;
 
-        public MainPage(User currentUser, UserManager userManager)
+        //pages with saved state
+        private LoginForm loginForm;
+        private UsersForm usersForm;
+
+        public MainPage(User currentUser, UserManager userManager, LoginForm loginForm)
         {
             InitializeComponent();
             MainPanel.Height = BtnUsers.Height;
@@ -37,6 +39,7 @@ namespace Desktop_App
             this.currentUser = currentUser;
             this.userManager = userManager;
 
+            this.loginForm = loginForm;
         }
 
 
@@ -64,8 +67,7 @@ namespace Desktop_App
 
         private void BtnClose_Click(object sender, EventArgs e)
         {
-            MainPageClosed?.Invoke(this, EventArgs.Empty);
-            this.Close();
+            Application.Exit();
 
         }
 
@@ -92,17 +94,14 @@ namespace Desktop_App
 
         private void MainPage_Load(object sender, EventArgs e)
         {
-            buttonDesigner = new MainPageManager(currentUser, userManager);
+            buttonDesigner = new MainPageManager(currentUser, userManager, loginForm);
             WelcomeLbl.Text = $"Welcome, {currentUser.Name}";
             DashboardBtn_Click(sender, e);
         }
         private void BtnUsers_Click(object sender, EventArgs e)
         {
-            UsersForm usersForm = new UsersForm(currentUser, userManager);
-
-            usersForm.UserSelected += OnUserSelected;
-
-            buttonDesigner.ButtonDesign(usersForm, PnlNav, BtnUsers);
+            usersForm = new UsersForm(currentUser, userManager);
+            OpenLoginPage();
         }
 
         private void BtnProducts_Click(object sender, EventArgs e)
@@ -117,12 +116,6 @@ namespace Desktop_App
             buttonDesigner.ButtonDesign(dashboardForm, PnlNav, BtnUsers);
         }
 
-
-        private void MainPage_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            Application.Exit();
-        }
-
         private void MainPage_Resize(object sender, EventArgs e)
         {
             this.ControlBox = true;
@@ -130,9 +123,24 @@ namespace Desktop_App
 
         private void OnUserSelected(User selectedUser)
         {
-            UserInfoForm userInfoForm = new UserInfoForm(selectedUser, userManager);
+            UserInfoForm userInfoForm = new UserInfoForm(selectedUser, userManager, currentUser);
+            userInfoForm.GoToLoginPage += OpenLoginPage;
 
             buttonDesigner.ButtonDesign(userInfoForm, PnlNav, BtnUsers);
+        }
+
+        private void OpenLoginPage()
+        {
+            usersForm.UserSelected += OnUserSelected;
+            buttonDesigner.ButtonDesign(usersForm, PnlNav, BtnUsers);
+        }
+
+        private void LogOutBtn_Click(object sender, EventArgs e)
+        {
+            this.Close();
+            loginForm.Show();
+            currentUser = null;
+            LoggedOut?.Invoke();
         }
     }
 }
