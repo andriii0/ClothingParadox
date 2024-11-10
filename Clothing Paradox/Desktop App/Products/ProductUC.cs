@@ -13,25 +13,33 @@ namespace Desktop_App.Products
 {
     public partial class ProductUC : UserControl
     {
-        public ProductUC()
+        private Product product;
+
+        public ProductUC(Product product)
         {
             InitializeComponent();
-            LoadGoogleDriveImage();
+            this.product = product;
+            LoadProductData();
         }
-        private void LoadGoogleDriveImage()
+
+        private void LoadProductData()
+        {
+            LoadGoogleDriveImage(product.imageId);
+        }
+
+        private void LoadGoogleDriveImage(string imageId)
         {
             pictureBox.SizeMode = PictureBoxSizeMode.CenterImage;
-            string googleDriveImageUrl = $"https://drive.google.com/uc?export=view&id=1RXRAsEYdeaHa3IkfW3PQry7w64B8ztuS\r\n";
+            string googleDriveImageUrl = $"https://drive.google.com/uc?export=view&id={imageId}";
 
             try
             {
-                pictureBox.LoadAsync(googleDriveImageUrl); 
+                pictureBox.LoadAsync(googleDriveImageUrl);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Could not load the image: " + ex.Message);
             }
         }
-
     }
 }

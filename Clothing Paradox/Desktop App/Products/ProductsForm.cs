@@ -18,13 +18,25 @@ namespace Desktop_App.Products
 {
     public partial class ProductsForm : Form
     {
+        private ProductManager productManager;
 
         public ProductsForm(ProductManager productManager)
         {
             InitializeComponent();
-            ProductUC productUc = new ProductUC();
-            ProductsPanel.Controls.Add(productUc);
+            this.productManager = productManager;
+
+            LoadProducts();
+        }
+
+        private void LoadProducts()
+        {
+            List<Product> products = productManager.GetAllProducts();
+
+            foreach (var product in products)
+            {
+                ProductUC productUc = new ProductUC(product);
+                ProductsPanel.Controls.Add(productUc);
+            }
         }
     }
-
 }

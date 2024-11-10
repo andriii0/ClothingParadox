@@ -16,11 +16,11 @@ namespace BLLClassLibrary.Entities
         public string OriginCountry { get; private set; }
         public Size Size {get; private set; }
         public int AmountInStock { get; private set; }
-        public List<Tag> Tags { get; private set; }
-        public int? imageId { get; private set; }
+        public List<Tag>? Tags { get; private set; }
+        public string? imageId { get; private set; }  
 
         public Product(int id, string name, string brand, string madeOf, string originCountry, Size size,
-            int amountInStock, List<Tag> tags, int? imageId)
+            int amountInStock, List<Tag>? tags, string? imageId)
         {
             this.Id = id;
             this.Name = name;

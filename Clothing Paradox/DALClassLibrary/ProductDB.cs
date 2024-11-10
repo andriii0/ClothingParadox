@@ -149,7 +149,7 @@ namespace DAL
                     {
                         if (reader.Read())
                         {
-                            int? imageId = reader["ImageId"] != DBNull.Value ? (int)reader["ImageId"] : (int?)null;
+                            string imageId = reader["ImageId"]?.ToString();
                             string name = reader["Name"].ToString();
                             string brand = reader["Brand"].ToString();
                             string madeOf = reader["MadeOf"].ToString();
@@ -192,8 +192,6 @@ namespace DAL
 
             return product;
         }
-
-
         public List<Tag> GetProductTags(int id)
         {
             List<Tag> tags = new List<Tag>();
@@ -219,7 +217,7 @@ namespace DAL
             }
             catch (SqlException ex)
             {
-                throw new Exception("Something went wrong...", ex);
+                throw new Exception("Error fetching product tags.", ex);
             }
             finally
             {
@@ -244,14 +242,13 @@ namespace DAL
                         while (reader.Read())
                         {
                             int id = (int)reader["Id"];
-                            int? imageId = reader["ImageId"] != DBNull.Value ? (int)reader["ImageId"] : (int?)null;
+                            string imageId = reader["ImageId"]?.ToString();
                             string name = reader["Name"].ToString();
                             string brand = reader["Brand"].ToString();
                             string madeOf = reader["MadeOf"].ToString();
                             string originCountry = reader["OriginCountry"].ToString();
                             Size size = (Size)(int)reader["Size"];
                             int amountInStock = (int)reader["AmountInStock"];
-
                             bool isVintage = reader["IsVintage"] != DBNull.Value && (bool)reader["IsVintage"];
                             Product product;
 
@@ -268,8 +265,10 @@ namespace DAL
                                     releaseDate = reader.GetDateTime(reader.GetOrdinal("ReleaseDate"));
                                 }
 
-                                product = new NewProduct(releaseDate.HasValue ? DateOnly.FromDateTime(releaseDate.Value) : default(DateOnly),
-                                                         id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>(), imageId);
+                                product = new NewProduct(
+                                    releaseDate.HasValue ? DateOnly.FromDateTime(releaseDate.Value) : default(DateOnly),
+                                    id, name, brand, madeOf, originCountry, size, amountInStock, new List<Tag>(), imageId
+                                );
                             }
 
                             products.Add(product);
@@ -279,7 +278,7 @@ namespace DAL
             }
             catch (SqlException ex)
             {
-                throw new Exception("Something went wrong...", ex);
+                throw new Exception("Error fetching all products.", ex);
             }
             finally
             {

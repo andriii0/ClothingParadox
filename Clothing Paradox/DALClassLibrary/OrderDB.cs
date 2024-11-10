@@ -175,7 +175,7 @@ namespace DALClassLibrary
                             string originCountry = reader["OriginCountry"].ToString();
                             int size = (int)reader["Size"];
                             int amountInStock = (int)reader["AmountInStock"];
-                            int? imageId = reader["ImageId"] != DBNull.Value ? (int?)reader["ImageId"] : null;
+                            string? imageId = reader["ImageId"] != DBNull.Value ? (string?)reader["ImageId"] : null;
 
                             bool isVintage = (bool)reader["IsVintage"];
                             Product product;
