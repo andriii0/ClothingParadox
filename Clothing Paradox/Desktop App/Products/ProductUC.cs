@@ -21,16 +21,20 @@ namespace Desktop_App.Products
             InitializeComponent();
             this.product = product;
             LoadProductData();
+
+            // Add click event handlers for the navigation buttons
+            PrevImg.Click += PrevImg_Click;
+            NextImg.Click += NextImg_Click;
         }
 
         private void LoadProductData()
         {
             if (product.Images != null && product.Images.Any())
             {
-                LoadGoogleDriveImage(product.Images.First());
+                // Load the first image initially
+                LoadGoogleDriveImage(product.Images[currentImageIndex]);
             }
         }
-
 
         private void LoadGoogleDriveImage(string imageId)
         {
@@ -46,6 +50,7 @@ namespace Desktop_App.Products
                 MessageBox.Show("Could not load the image: " + ex.Message);
             }
         }
+
         private void ShowNextImage()
         {
             if (product.Images == null || product.Images.Count == 0) return;
@@ -53,6 +58,7 @@ namespace Desktop_App.Products
             currentImageIndex = (currentImageIndex + 1) % product.Images.Count;
             LoadGoogleDriveImage(product.Images[currentImageIndex]);
         }
+
         private void ShowPreviousImage()
         {
             if (product.Images == null || product.Images.Count == 0) return;
@@ -63,12 +69,17 @@ namespace Desktop_App.Products
 
         private void PrevImg_Click(object sender, EventArgs e)
         {
-
+            ShowPreviousImage();
         }
 
         private void NextImg_Click(object sender, EventArgs e)
         {
+            ShowNextImage();
+        }
 
+        private void pictureBox_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show($"{product.Name}, {product.Size}");
         }
     }
 }

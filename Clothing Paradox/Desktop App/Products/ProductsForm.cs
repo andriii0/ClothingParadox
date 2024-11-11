@@ -31,12 +31,25 @@ namespace Desktop_App.Products
         private void LoadProducts()
         {
             List<Product> products = productManager.GetAllProducts();
+            ProductsPanel.Controls.Clear();
 
-            foreach (var product in products)
+            int xOffset = 0;
+            int yOffset = 0;
+            int margin = 10; 
+            int itemsPerRow = 2; 
+
+            for (int i = 0; i < products.Count && i < 4; i++)
             {
-                ProductUC productUc = new ProductUC(product);
+                ProductUC productUc = new ProductUC(products[i]);
+
+                int column = i % itemsPerRow;
+                int row = i / itemsPerRow;
+
+                productUc.Location = new Point(column * (productUc.Width + margin), row * (productUc.Height + margin));
+
                 ProductsPanel.Controls.Add(productUc);
             }
         }
+
     }
 }

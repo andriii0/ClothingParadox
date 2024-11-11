@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             Panel = new CuoreUI.Controls.cuiBorder();
-            pictureBox = new PictureBox();
-            PrevImg = new CuoreUI.Controls.cuiButton();
             NextImg = new CuoreUI.Controls.cuiButton();
+            PrevImg = new CuoreUI.Controls.cuiButton();
+            pictureBox = new PictureBox();
             Panel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox).BeginInit();
             SuspendLayout();
@@ -48,50 +48,8 @@
             Panel.PanelColor = Color.FromArgb(232, 232, 232);
             Panel.PanelOutlineColor = Color.FromArgb(232, 232, 232);
             Panel.Rounding = new Padding(20);
-            Panel.Size = new Size(434, 318);
+            Panel.Size = new Size(434, 281);
             Panel.TabIndex = 0;
-            // 
-            // pictureBox
-            // 
-            pictureBox.Image = Properties.Resources._1;
-            pictureBox.Location = new Point(3, 12);
-            pictureBox.Name = "pictureBox";
-            pictureBox.Size = new Size(428, 240);
-            pictureBox.SizeMode = PictureBoxSizeMode.CenterImage;
-            pictureBox.TabIndex = 0;
-            pictureBox.TabStop = false;
-            // 
-            // PrevImg
-            // 
-            PrevImg.CheckButton = false;
-            PrevImg.Checked = false;
-            PrevImg.CheckedBackground = Color.FromArgb(228, 228, 228);
-            PrevImg.CheckedImageTint = Color.FromArgb(228, 228, 228);
-            PrevImg.CheckedOutline = Color.FromArgb(228, 228, 228);
-            PrevImg.Content = "<";
-            PrevImg.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            PrevImg.ForeColor = Color.Black;
-            PrevImg.HoverBackground = Color.FromArgb(247, 247, 247);
-            PrevImg.HoveredImageTint = Color.White;
-            PrevImg.HoverOutline = Color.Empty;
-            PrevImg.Image = null;
-            PrevImg.ImageAutoCenter = true;
-            PrevImg.ImageExpand = new Point(0, 0);
-            PrevImg.ImageOffset = new Point(0, 0);
-            PrevImg.ImageTint = Color.White;
-            PrevImg.Location = new Point(156, 258);
-            PrevImg.Name = "PrevImg";
-            PrevImg.NormalBackground = Color.FromArgb(247, 247, 247);
-            PrevImg.NormalOutline = Color.Empty;
-            PrevImg.OutlineThickness = 1.6F;
-            PrevImg.PressedBackground = Color.FromArgb(41, 41, 41);
-            PrevImg.PressedImageTint = Color.White;
-            PrevImg.PressedOutline = Color.Empty;
-            PrevImg.Rounding = new Padding(20);
-            PrevImg.Size = new Size(59, 58);
-            PrevImg.TabIndex = 1;
-            PrevImg.TextOffset = new Point(0, 0);
-            PrevImg.Click += PrevImg_Click;
             // 
             // NextImg
             // 
@@ -111,7 +69,7 @@
             NextImg.ImageExpand = new Point(0, 0);
             NextImg.ImageOffset = new Point(0, 0);
             NextImg.ImageTint = Color.White;
-            NextImg.Location = new Point(221, 257);
+            NextImg.Location = new Point(221, 219);
             NextImg.Name = "NextImg";
             NextImg.NormalBackground = Color.FromArgb(247, 247, 247);
             NextImg.NormalOutline = Color.Empty;
@@ -125,6 +83,49 @@
             NextImg.TextOffset = new Point(0, 0);
             NextImg.Click += NextImg_Click;
             // 
+            // PrevImg
+            // 
+            PrevImg.CheckButton = false;
+            PrevImg.Checked = false;
+            PrevImg.CheckedBackground = Color.FromArgb(228, 228, 228);
+            PrevImg.CheckedImageTint = Color.FromArgb(228, 228, 228);
+            PrevImg.CheckedOutline = Color.FromArgb(228, 228, 228);
+            PrevImg.Content = "<";
+            PrevImg.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            PrevImg.ForeColor = Color.Black;
+            PrevImg.HoverBackground = Color.FromArgb(247, 247, 247);
+            PrevImg.HoveredImageTint = Color.White;
+            PrevImg.HoverOutline = Color.Empty;
+            PrevImg.Image = null;
+            PrevImg.ImageAutoCenter = true;
+            PrevImg.ImageExpand = new Point(0, 0);
+            PrevImg.ImageOffset = new Point(0, 0);
+            PrevImg.ImageTint = Color.White;
+            PrevImg.Location = new Point(156, 220);
+            PrevImg.Name = "PrevImg";
+            PrevImg.NormalBackground = Color.FromArgb(247, 247, 247);
+            PrevImg.NormalOutline = Color.Empty;
+            PrevImg.OutlineThickness = 1.6F;
+            PrevImg.PressedBackground = Color.FromArgb(41, 41, 41);
+            PrevImg.PressedImageTint = Color.White;
+            PrevImg.PressedOutline = Color.Empty;
+            PrevImg.Rounding = new Padding(20);
+            PrevImg.Size = new Size(59, 58);
+            PrevImg.TabIndex = 1;
+            PrevImg.TextOffset = new Point(0, 0);
+            PrevImg.Click += PrevImg_Click;
+            // 
+            // pictureBox
+            // 
+            pictureBox.Image = Properties.Resources._1;
+            pictureBox.Location = new Point(3, 12);
+            pictureBox.Name = "pictureBox";
+            pictureBox.Size = new Size(428, 205);
+            pictureBox.SizeMode = PictureBoxSizeMode.CenterImage;
+            pictureBox.TabIndex = 0;
+            pictureBox.TabStop = false;
+            pictureBox.Click += pictureBox_Click;
+            // 
             // ProductUC
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -132,7 +133,7 @@
             BackColor = Color.Transparent;
             Controls.Add(Panel);
             Name = "ProductUC";
-            Size = new Size(434, 318);
+            Size = new Size(434, 281);
             Panel.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox).EndInit();
             ResumeLayout(false);

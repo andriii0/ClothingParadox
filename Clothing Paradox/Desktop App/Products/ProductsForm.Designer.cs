@@ -161,13 +161,13 @@
             // 
             // ProductsPanel
             // 
-            ProductsPanel.Location = new Point(-4, 118);
+            ProductsPanel.Location = new Point(-4, 94);
             ProductsPanel.Name = "ProductsPanel";
             ProductsPanel.OutlineThickness = 1F;
             ProductsPanel.PanelColor = Color.FromArgb(228, 228, 228);
             ProductsPanel.PanelOutlineColor = Color.FromArgb(228, 228, 228);
             ProductsPanel.Rounding = new Padding(8);
-            ProductsPanel.Size = new Size(914, 550);
+            ProductsPanel.Size = new Size(914, 576);
             ProductsPanel.TabIndex = 10;
             // 
             // ProductsForm
