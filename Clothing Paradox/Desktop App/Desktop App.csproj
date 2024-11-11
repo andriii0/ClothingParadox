@@ -33,6 +33,9 @@
     <Compile Update="Templates\TemplateForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Users\UserCreateForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Users\UserInfoForm.cs">
       <SubType>Form</SubType>
     </Compile>

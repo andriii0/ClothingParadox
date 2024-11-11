@@ -37,8 +37,11 @@
             SearchTxtBox = new TextBox();
             cuiBorder2 = new CuoreUI.Controls.cuiBorder();
             SearchBtn = new CuoreUI.Controls.cuiPictureBox();
+            cuiBorder3 = new CuoreUI.Controls.cuiBorder();
+            AddUserBtn = new CuoreUI.Controls.cuiPictureBox();
             cuiBorder1.SuspendLayout();
             cuiBorder2.SuspendLayout();
+            cuiBorder3.SuspendLayout();
             SuspendLayout();
             // 
             // NameLabel
@@ -151,12 +154,40 @@
             SearchBtn.TabIndex = 0;
             SearchBtn.Load += SearchBtn_Load;
             // 
+            // cuiBorder3
+            // 
+            cuiBorder3.Controls.Add(AddUserBtn);
+            cuiBorder3.Location = new Point(850, 51);
+            cuiBorder3.Name = "cuiBorder3";
+            cuiBorder3.OutlineThickness = 1F;
+            cuiBorder3.PanelColor = Color.FromArgb(247, 247, 247);
+            cuiBorder3.PanelOutlineColor = Color.FromArgb(247, 247, 247);
+            cuiBorder3.Rounding = new Padding(15);
+            cuiBorder3.Size = new Size(47, 40);
+            cuiBorder3.TabIndex = 10;
+            // 
+            // AddUserBtn
+            // 
+            AddUserBtn.BackColor = Color.Transparent;
+            AddUserBtn.BackgroundImage = Properties.Resources.icons8_плюс_30;
+            AddUserBtn.BackgroundImageLayout = ImageLayout.Center;
+            AddUserBtn.Content = null;
+            AddUserBtn.CornerRadius = 8;
+            AddUserBtn.ImageTint = Color.White;
+            AddUserBtn.Location = new Point(4, 3);
+            AddUserBtn.Margin = new Padding(4, 3, 4, 3);
+            AddUserBtn.Name = "AddUserBtn";
+            AddUserBtn.Size = new Size(39, 34);
+            AddUserBtn.TabIndex = 0;
+            AddUserBtn.Click += AddUserBtn_Click;
+            // 
             // UsersForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
+            Controls.Add(cuiBorder3);
             Controls.Add(cuiBorder2);
             Controls.Add(cuiBorder1);
             Controls.Add(UsersPanel);
@@ -168,9 +199,11 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "UsersForm";
             Text = "Employees";
+            Load += UsersForm_Load;
             cuiBorder1.ResumeLayout(false);
             cuiBorder1.PerformLayout();
             cuiBorder2.ResumeLayout(false);
+            cuiBorder3.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -184,5 +217,7 @@
         private TextBox SearchTxtBox;
         private CuoreUI.Controls.cuiBorder cuiBorder2;
         private CuoreUI.Controls.cuiPictureBox SearchBtn;
+        private CuoreUI.Controls.cuiBorder cuiBorder3;
+        private CuoreUI.Controls.cuiPictureBox AddUserBtn;
     }
 }

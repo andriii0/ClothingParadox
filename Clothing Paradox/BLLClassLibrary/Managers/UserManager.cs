@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using BLLClassLibrary.Entities;
+using System.Text.RegularExpressions;
 
 namespace BLLClassLibrary.Managers
 {
@@ -67,6 +68,13 @@ namespace BLLClassLibrary.Managers
         {
             return userDAL.GetAllUsers();
         }
+
+        public bool ValidateEmail(string email)
+        {
+            var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+            return Regex.IsMatch(email, emailPattern);
+        }
+
 
     }
 }

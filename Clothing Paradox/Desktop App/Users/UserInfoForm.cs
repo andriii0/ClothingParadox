@@ -13,6 +13,7 @@ using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
 using Microsoft.VisualBasic;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
+using static CuoreUI.Drawing.EasingFunctions;
 
 
 namespace Desktop_App.Users
@@ -24,7 +25,8 @@ namespace Desktop_App.Users
         private UserManager userManager;
         private Role originalRole;
 
-        public event Action GoToLoginPage;
+        public event Action GoBack;
+        public event Action UserDeleted;
 
         public UserInfoForm(User user, UserManager userManager, User currentUser)
         {
@@ -37,6 +39,7 @@ namespace Desktop_App.Users
 
             RestrictionLbl.Visible = false;
             ApproveChangesBtn.Visible = false;
+            DeleteUserBtn.Visible = false;
 
             NameTxtBox.TextChanged += TextBox_TextChanged;
             EmailTxtBox.TextChanged += TextBox_TextChanged;
@@ -54,7 +57,7 @@ namespace Desktop_App.Users
             if (currentUser.Role == Role.Admin)
             {
                 RestrictionLbl.Visible = false;
-
+                DeleteUserBtn.Visible = true;
             }
             else if (currentUser.Role == Role.SalesManager)
             {
@@ -136,7 +139,14 @@ namespace Desktop_App.Users
 
         private void GoBackBtn_Click(object sender, EventArgs e)
         {
-            GoToLoginPage?.Invoke();
+            GoBack?.Invoke();
+        }
+
+        private void DeleteUserBtn_Click(object sender, EventArgs e)
+        {
+            userManager.DeleteUser(user);
+            MessageBox.Show("User was succesfully deleted!");
+            UserDeleted?.Invoke();
         }
     }
 

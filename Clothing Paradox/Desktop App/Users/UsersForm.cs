@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using BLLClassLibrary.Entities;
+using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
 
 
@@ -21,6 +22,7 @@ namespace Desktop_App.Users
         private UserManager userManager;
 
         public event Action<User> UserSelected;
+        public event Action CreateUser;
 
         public UsersForm(User user, UserManager userManager)
         {
@@ -31,7 +33,7 @@ namespace Desktop_App.Users
             UsersPanel.AutoScroll = true;
         }
 
-        private void LoadUsers()
+        public void LoadUsers()
         {
             List<User> users = userManager.GetAllUsers();
             UsersPanel.Controls.Clear();
@@ -44,7 +46,7 @@ namespace Desktop_App.Users
                 userControl.UserClicked += OnUserClicked;
 
                 userControl.Location = new Point(0, yOffset);
-                yOffset += userControl.Height + 10; 
+                yOffset += userControl.Height + 10;
 
                 UsersPanel.Controls.Add(userControl);
             }
@@ -59,6 +61,16 @@ namespace Desktop_App.Users
         private void OnUserClicked(User user)
         {
             UserSelected?.Invoke(user);
+        }
+
+        private void UsersForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void AddUserBtn_Click(object sender, EventArgs e)
+        {
+            CreateUser?.Invoke();
         }
     }
 

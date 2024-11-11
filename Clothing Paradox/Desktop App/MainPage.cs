@@ -104,7 +104,7 @@ namespace Desktop_App
         private void BtnUsers_Click(object sender, EventArgs e)
         {
             usersForm = new UsersForm(currentUser, userManager);
-            OpenLoginPage();
+            GoBackFromUserInfo();
         }
 
         private void BtnProducts_Click(object sender, EventArgs e)
@@ -129,15 +129,37 @@ namespace Desktop_App
         private void OnUserSelected(User selectedUser)
         {
             UserInfoForm userInfoForm = new UserInfoForm(selectedUser, userManager, currentUser);
-            userInfoForm.GoToLoginPage += OpenLoginPage;
+            userInfoForm.GoBack += GoBackFromUserInfo;
+            userInfoForm.UserDeleted += UserDeleted;
 
             buttonDesigner.ButtonDesign(userInfoForm, PnlNav, BtnUsers);
         }
 
-        private void OpenLoginPage()
+        private void UserDeleted()
+        {
+            usersForm.LoadUsers();
+            GoBackFromUserInfo();
+        }
+        private void GoBackFromUserInfo()
         {
             usersForm.UserSelected += OnUserSelected;
+            usersForm.CreateUser += CreateUser;
             buttonDesigner.ButtonDesign(usersForm, PnlNav, BtnUsers);
+        }
+
+        private void CreateUser()
+        {
+            if (currentUser.Role == Role.Admin)
+            {
+                UserCreateForm userCreateForm = new UserCreateForm(userManager);
+                userCreateForm.GoBack += GoBackFromUserInfo;
+
+                buttonDesigner.ButtonDesign(userCreateForm, PnlNav, BtnUsers);
+            }
+            else
+            {
+                MessageBox.Show("You don`t have rights to create users!");
+            }
         }
 
         private void LogOutBtn_Click(object sender, EventArgs e)

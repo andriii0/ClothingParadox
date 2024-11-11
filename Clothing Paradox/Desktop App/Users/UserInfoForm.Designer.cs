@@ -59,6 +59,8 @@
             RestrictionLbl = new CuoreUI.Controls.cuiLabel();
             ApproveChangesBtn = new CuoreUI.Controls.cuiButton();
             GoBackBtn = new CuoreUI.Controls.cuiPictureBox();
+            cuiBorder9 = new CuoreUI.Controls.cuiBorder();
+            DeleteUserBtn = new CuoreUI.Controls.cuiPictureBox();
             cuiBorder1.SuspendLayout();
             cuiBorder2.SuspendLayout();
             cuiBorder3.SuspendLayout();
@@ -68,6 +70,7 @@
             cuiBorder7.SuspendLayout();
             cuiBorder8.SuspendLayout();
             TopBarPanel.SuspendLayout();
+            cuiBorder9.SuspendLayout();
             SuspendLayout();
             // 
             // cuiSeparator1
@@ -497,12 +500,40 @@
             GoBackBtn.TabIndex = 11;
             GoBackBtn.Click += GoBackBtn_Click;
             // 
+            // cuiBorder9
+            // 
+            cuiBorder9.Controls.Add(DeleteUserBtn);
+            cuiBorder9.Location = new Point(814, 65);
+            cuiBorder9.Name = "cuiBorder9";
+            cuiBorder9.OutlineThickness = 1F;
+            cuiBorder9.PanelColor = Color.FromArgb(235, 87, 87);
+            cuiBorder9.PanelOutlineColor = Color.FromArgb(235, 87, 87);
+            cuiBorder9.Rounding = new Padding(15);
+            cuiBorder9.Size = new Size(65, 62);
+            cuiBorder9.TabIndex = 12;
+            // 
+            // DeleteUserBtn
+            // 
+            DeleteUserBtn.BackColor = Color.Transparent;
+            DeleteUserBtn.BackgroundImage = Properties.Resources.icons8_мусор_50;
+            DeleteUserBtn.BackgroundImageLayout = ImageLayout.Center;
+            DeleteUserBtn.Content = null;
+            DeleteUserBtn.CornerRadius = 8;
+            DeleteUserBtn.ImageTint = Color.White;
+            DeleteUserBtn.Location = new Point(4, 3);
+            DeleteUserBtn.Margin = new Padding(4, 3, 4, 3);
+            DeleteUserBtn.Name = "DeleteUserBtn";
+            DeleteUserBtn.Size = new Size(57, 59);
+            DeleteUserBtn.TabIndex = 0;
+            DeleteUserBtn.Click += DeleteUserBtn_Click;
+            // 
             // UserInfoForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
+            Controls.Add(cuiBorder9);
             Controls.Add(GoBackBtn);
             Controls.Add(ApproveChangesBtn);
             Controls.Add(RestrictionLbl);
@@ -537,6 +568,7 @@
             cuiBorder8.ResumeLayout(false);
             cuiBorder8.PerformLayout();
             TopBarPanel.ResumeLayout(false);
+            cuiBorder9.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -573,5 +605,7 @@
         private CuoreUI.Controls.cuiLabel RestrictionLbl;
         private CuoreUI.Controls.cuiButton ApproveChangesBtn;
         private CuoreUI.Controls.cuiPictureBox GoBackBtn;
+        private CuoreUI.Controls.cuiBorder cuiBorder9;
+        private CuoreUI.Controls.cuiPictureBox DeleteUserBtn;
     }
 }

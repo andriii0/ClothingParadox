@@ -1,0 +1,118 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using BLLClassLibrary.Entities;
+using BLLClassLibrary.Enums;
+using BLLClassLibrary.Managers;
+using Microsoft.VisualBasic.ApplicationServices;
+using User = BLLClassLibrary.Entities.User;
+
+namespace Desktop_App.Users
+{
+    public partial class UserCreateForm : Form
+    {
+        private UserManager userManager;
+        private Role currentRole = Role.Customer;
+        public event Action GoBack;
+
+        public UserCreateForm(UserManager userManager)
+        {
+            InitializeComponent();
+            this.userManager = userManager;
+
+            NameTxtBox.TextChanged += TextBox_TextChanged;
+            EmailTxtBox.TextChanged += TextBox_TextChanged;
+            PhoneTxtBox.TextChanged += TextBox_TextChanged;
+            AddressTxtBox.TextChanged += TextBox_TextChanged;
+            PasswordTxtBox.TextChanged += TextBox_TextChanged;
+            DateOfBirthPicker.ValueChanged += DateOfBirthPicker_ValueChanged;
+
+            ApproveChangesBtn.Visible = false;
+        }
+
+        private void UserCreateForm_Load(object sender, EventArgs e)
+        {
+            NameTxtBox.Clear();
+            EmailTxtBox.Clear();
+            PhoneTxtBox.Clear();
+            AddressTxtBox.Clear();
+            PasswordTxtBox.Clear();
+            DateOfBirthPicker.Value = DateTime.Today;
+        }
+
+        private void TextBox_TextChanged(object sender, EventArgs e)
+        {
+            CheckForChanges();
+        }
+
+        private void DateOfBirthPicker_ValueChanged(object sender, EventArgs e)
+        {
+            CheckForChanges();
+        }
+
+        private void ApproveChangesBtn_Click(object sender, EventArgs e)
+        {
+            CreateUser();
+        }
+
+        private void CreateUser()
+        {
+            if (!userManager.ValidateEmail(EmailTxtBox.Text))
+            {
+                MessageBox.Show("Please enter a valid email address.");
+                return;
+            }
+
+            if (PasswordTxtBox.Text.Length < 4)
+            {
+                MessageBox.Show("Password must be at least 4 characters long.");
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(NameTxtBox.Text) ||
+                string.IsNullOrWhiteSpace(EmailTxtBox.Text) ||
+                string.IsNullOrWhiteSpace(PasswordTxtBox.Text))
+            {
+                MessageBox.Show("Please fill in all required fields, including a password.");
+                return;
+            }
+
+            var newUser = new User(
+                id: 0, 
+                name: NameTxtBox.Text,
+                dateOfBirth: DateOnly.FromDateTime(DateOfBirthPicker.Value),
+                phoneNumber: PhoneTxtBox.Text,
+                email: EmailTxtBox.Text,
+                address: AddressTxtBox.Text,
+                passwordHash: "", // Password is hashed in userManager.AddUser method
+                orders: null,
+                role: Role.Customer // by default
+            );
+
+            int? userId = userManager.AddUser(newUser, PasswordTxtBox.Text);
+
+            if (userId != null)
+            {
+                MessageBox.Show("New user created successfully.");
+                GoBack.Invoke();
+            }
+            else
+            {
+                MessageBox.Show("Failed to create user.");
+            }
+        }
+        private void CheckForChanges()
+        {
+            bool hasChanges = !string.IsNullOrWhiteSpace(NameTxtBox.Text) &&
+                              !string.IsNullOrWhiteSpace(EmailTxtBox.Text) &&
+                              !string.IsNullOrWhiteSpace(PasswordTxtBox.Text);
+
+            ApproveChangesBtn.Visible = hasChanges;
+        }
+
+        private void GoBackBtn_Click(object sender, EventArgs e)
+        {
+            GoBack.Invoke();
+        }
+    }
+}
