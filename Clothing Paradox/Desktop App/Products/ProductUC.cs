@@ -28,7 +28,7 @@ namespace Desktop_App.Products
             if (product.Images != null && product.Images.Any())
             {
                 LoadGoogleDriveImage(product.Images.First());
-            }   
+            }
         }
 
 
@@ -59,6 +59,11 @@ namespace Desktop_App.Products
 
             currentImageIndex = (currentImageIndex - 1 + product.Images.Count) % product.Images.Count;
             LoadGoogleDriveImage(product.Images[currentImageIndex]);
+        }
+
+        private void PrevImg_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
