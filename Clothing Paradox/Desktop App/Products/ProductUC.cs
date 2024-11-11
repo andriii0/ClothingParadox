@@ -65,5 +65,10 @@ namespace Desktop_App.Products
         {
 
         }
+
+        private void NextImg_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -123,6 +123,7 @@
             NextImg.Size = new Size(59, 58);
             NextImg.TabIndex = 2;
             NextImg.TextOffset = new Point(0, 0);
+            NextImg.Click += NextImg_Click;
             // 
             // ProductUC
             // 
