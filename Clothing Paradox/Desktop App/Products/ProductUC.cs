@@ -14,6 +14,7 @@ namespace Desktop_App.Products
     public partial class ProductUC : UserControl
     {
         private Product product;
+        private int currentImageIndex = 0;
 
         public ProductUC(Product product)
         {
@@ -24,8 +25,12 @@ namespace Desktop_App.Products
 
         private void LoadProductData()
         {
-            LoadGoogleDriveImage(product.imageId);
+            if (product.Images != null && product.Images.Any())
+            {
+                LoadGoogleDriveImage(product.Images.First());
+            }   
         }
+
 
         private void LoadGoogleDriveImage(string imageId)
         {
@@ -40,6 +45,20 @@ namespace Desktop_App.Products
             {
                 MessageBox.Show("Could not load the image: " + ex.Message);
             }
+        }
+        private void ShowNextImage()
+        {
+            if (product.Images == null || product.Images.Count == 0) return;
+
+            currentImageIndex = (currentImageIndex + 1) % product.Images.Count;
+            LoadGoogleDriveImage(product.Images[currentImageIndex]);
+        }
+        private void ShowPreviousImage()
+        {
+            if (product.Images == null || product.Images.Count == 0) return;
+
+            currentImageIndex = (currentImageIndex - 1 + product.Images.Count) % product.Images.Count;
+            LoadGoogleDriveImage(product.Images[currentImageIndex]);
         }
     }
 }

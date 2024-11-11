@@ -183,12 +183,12 @@ namespace DALClassLibrary
                             if (isVintage)
                             {
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), reader["Condition"].ToString());
-                                product = new VintageProduct(condition, productId, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), imageId);
+                                product = new VintageProduct(condition, productId, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), new List<string>());
                             }
                             else
                             {
                                 DateOnly releaseDate = reader["ReleaseDate"] != DBNull.Value ? DateOnly.Parse(reader["ReleaseDate"].ToString()) : default(DateOnly);
-                                product = new NewProduct(releaseDate, productId, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), imageId);
+                                product = new NewProduct(releaseDate, productId, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), new List<string>());
                             }
 
                             products.Add(product);
