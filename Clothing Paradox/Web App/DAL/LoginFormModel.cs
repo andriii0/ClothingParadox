@@ -4,9 +4,9 @@ namespace Web_App.DAL
 {
     public class LoginFormModel
     {
-        [Required, EmailAddress]
+        [Required, EmailAddress] 
         public string Email { get; set; }
-        [Required, MinLength(4)]
+        [Required, MinLength(4), DataType(DataType.Password)]
         public string Password { get; set; }
 
         public LoginFormModel()

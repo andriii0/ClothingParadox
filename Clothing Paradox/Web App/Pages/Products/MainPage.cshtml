@@ -45,11 +45,11 @@
                     <td>
                         @if (product is BLLClassLibrary.Entities.VintageProduct vintageProduct)
                         {
-                            <span>Condition: @vintageProduct.condition</span>
+                            <span>Condition: @vintageProduct.Condition</span>
                         }
                         else if (product is BLLClassLibrary.Entities.NewProduct newProduct)
                         {
-                            <span>Release Date: @newProduct.releaseDate.ToString("yyyy-MM-dd")</span>
+                            <span>Release Date: @newProduct.ReleaseDate.ToString("yyyy-MM-dd")</span>
                         }
                     </td>
                 </tr>

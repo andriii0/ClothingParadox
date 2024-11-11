@@ -9,12 +9,13 @@ namespace BLLClassLibrary.Entities
 {
     public class VintageProduct : Product
     {
-        public Condition condition { get; set; }
+        public Condition Condition { get; private set; }
 
-        public VintageProduct(Condition condition, int id, string name, string brand, string madeOf, string originCountry, Size size,
-            int amountinStock, List<Tag> tags, string? imageId) : base(id, name, brand, madeOf, originCountry, size, amountinStock, tags, imageId)
+        public VintageProduct(Condition condition, int id, string name, string brand, string madeOf, string originCountry,
+            Size size, int amountInStock, List<Tag> tags, List<string>? images)
+            : base(id, name, brand, madeOf, originCountry, size, amountInStock, tags, images)
         {
-            this.condition = condition;
+            this.Condition = condition;
         }
     }
 }

@@ -7,15 +7,15 @@ using System.Threading.Tasks;
 
 namespace BLLClassLibrary.Entities
 {
-    public class NewProduct: Product
+    public class NewProduct : Product
     {
-        public DateOnly releaseDate { get; private set; }
+        public DateOnly ReleaseDate { get; private set; }
 
         public NewProduct(DateOnly releaseDate, int id, string name, string brand, string madeOf, string originCountry,
-            Size size,
-            int amountinStock, List<Tag> tags, string? imageId) : base(id, name, brand, madeOf, originCountry, size, amountinStock, tags, imageId)
+            Size size, int amountInStock, List<Tag> tags, List<string>? images)
+            : base(id, name, brand, madeOf, originCountry, size, amountInStock, tags, images)
         {
-            this.releaseDate = releaseDate;
+            this.ReleaseDate = releaseDate;
         }
     }
 }

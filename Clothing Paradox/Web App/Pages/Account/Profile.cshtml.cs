@@ -27,9 +27,9 @@ namespace Web_App.Pages.Account
             var email = User.Identity.Name;
             CurrentUser = userManager.GetUserInfoByEmail(email);
 
-            if (CurrentUser is Employee employee)
+            if (CurrentUser.Role == Role.Admin || CurrentUser.Role == Role.SalesManager)
             {
-                UserRole = employee.Role.ToString();
+                UserRole = CurrentUser.Role.ToString();
             }
             else
             {
