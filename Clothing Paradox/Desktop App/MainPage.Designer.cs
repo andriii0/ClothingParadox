@@ -147,7 +147,7 @@
             BtnUsers.Name = "BtnUsers";
             BtnUsers.Size = new Size(200, 56);
             BtnUsers.TabIndex = 8;
-            BtnUsers.Text = "Employees";
+            BtnUsers.Text = "Users";
             BtnUsers.TextAlign = ContentAlignment.MiddleLeft;
             BtnUsers.TextImageRelation = TextImageRelation.ImageBeforeText;
             BtnUsers.UseVisualStyleBackColor = true;

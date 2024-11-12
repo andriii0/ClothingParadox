@@ -33,11 +33,27 @@ namespace Desktop_App.Users
             UsersPanel.AutoScroll = true;
         }
 
-        public void LoadUsers()
+        public void LoadUsers(string searchText = "")
         {
-            List<User> users = userManager.GetAllUsers();
-            UsersPanel.Controls.Clear();
+            List<User> users;
 
+            if (string.IsNullOrWhiteSpace(searchText))
+            {
+                users = userManager.GetAllUsers();
+            }
+            else //search
+            {
+                users = userManager.GetAllUsers()
+                    .Where(u => u.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                                u.Email.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                                u.PhoneNumber.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                                (u.Address != null && u.Address.Contains(searchText, StringComparison.OrdinalIgnoreCase)) ||
+                                u.Role.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+            NothingFoundLbl.Visible = users.Count == 0;
+
+            UsersPanel.Controls.Clear();
             int yOffset = 0;
             foreach (User user in users)
             {
@@ -50,12 +66,6 @@ namespace Desktop_App.Users
 
                 UsersPanel.Controls.Add(userControl);
             }
-        }
-
-
-        private void SearchBtn_Load(object sender, EventArgs e)
-        {
-
         }
 
         private void OnUserClicked(User user)
@@ -71,6 +81,12 @@ namespace Desktop_App.Users
         private void AddUserBtn_Click(object sender, EventArgs e)
         {
             CreateUser?.Invoke();
+        }
+
+        private void SearchBtn_Click(object sender, EventArgs e)
+        {
+            string searchText = SearchTxtBox.Text.Trim();
+            LoadUsers(searchText);
         }
     }
 

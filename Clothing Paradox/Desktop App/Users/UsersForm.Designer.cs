@@ -33,6 +33,7 @@
             RoleLabel = new CuoreUI.Controls.cuiLabel();
             AddressLabel = new CuoreUI.Controls.cuiLabel();
             UsersPanel = new CuoreUI.Controls.cuiBorder();
+            NothingFoundLbl = new CuoreUI.Controls.cuiLabel();
             cuiBorder1 = new CuoreUI.Controls.cuiBorder();
             SearchTxtBox = new TextBox();
             cuiBorder2 = new CuoreUI.Controls.cuiBorder();
@@ -103,6 +104,20 @@
             UsersPanel.Size = new Size(914, 498);
             UsersPanel.TabIndex = 7;
             // 
+            // NothingFoundLbl
+            // 
+            NothingFoundLbl.BackColor = Color.Transparent;
+            NothingFoundLbl.Content = "Unfortunately,\\ \\ nothing\\ meeting\\ your\\ search\\ was\\ found";
+            NothingFoundLbl.Font = new Font("Segoe UI Black", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            NothingFoundLbl.ForeColor = Color.FromArgb(235, 87, 87);
+            NothingFoundLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
+            NothingFoundLbl.Location = new Point(12, 97);
+            NothingFoundLbl.Margin = new Padding(4, 3, 4, 3);
+            NothingFoundLbl.Name = "NothingFoundLbl";
+            NothingFoundLbl.Size = new Size(604, 31);
+            NothingFoundLbl.TabIndex = 10;
+            NothingFoundLbl.Visible = false;
+            // 
             // cuiBorder1
             // 
             cuiBorder1.Controls.Add(SearchTxtBox);
@@ -152,7 +167,7 @@
             SearchBtn.Name = "SearchBtn";
             SearchBtn.Size = new Size(39, 34);
             SearchBtn.TabIndex = 0;
-            SearchBtn.Load += SearchBtn_Load;
+            SearchBtn.Click += SearchBtn_Click;
             // 
             // cuiBorder3
             // 
@@ -187,6 +202,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
+            Controls.Add(NothingFoundLbl);
             Controls.Add(cuiBorder3);
             Controls.Add(cuiBorder2);
             Controls.Add(cuiBorder1);
@@ -219,5 +235,6 @@
         private CuoreUI.Controls.cuiPictureBox SearchBtn;
         private CuoreUI.Controls.cuiBorder cuiBorder3;
         private CuoreUI.Controls.cuiPictureBox AddUserBtn;
+        private CuoreUI.Controls.cuiLabel NothingFoundLbl;
     }
 }
