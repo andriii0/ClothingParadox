@@ -21,29 +21,26 @@ namespace Desktop_App.Products
             InitializeComponent();
             this.product = product;
             LoadProductData();
-
-            // Add click event handlers for the navigation buttons
-            PrevImg.Click += PrevImg_Click;
-            NextImg.Click += NextImg_Click;
         }
 
         private void LoadProductData()
         {
-            if (product.Images != null && product.Images.Any())
+            if (product.Images != null && product.Images.Count > 0)
             {
-                // Load the first image initially
-                LoadGoogleDriveImage(product.Images[currentImageIndex]);
+                LoadImage(product.Images[currentImageIndex]);
+            }
+            else
+            {
+                MessageBox.Show("No images available for this product.");
             }
         }
 
-        private void LoadGoogleDriveImage(string imageId)
+        private void LoadImage(string imageUrl)
         {
-            pictureBox.SizeMode = PictureBoxSizeMode.CenterImage;
-            string googleDriveImageUrl = $"https://drive.google.com/uc?export=view&id={imageId}";
-
+            pictureBox.SizeMode = PictureBoxSizeMode.Zoom;
             try
             {
-                pictureBox.LoadAsync(googleDriveImageUrl);
+                pictureBox.LoadAsync(imageUrl);
             }
             catch (Exception ex)
             {
@@ -51,35 +48,25 @@ namespace Desktop_App.Products
             }
         }
 
-        private void ShowNextImage()
-        {
-            if (product.Images == null || product.Images.Count == 0) return;
-
-            currentImageIndex = (currentImageIndex + 1) % product.Images.Count;
-            LoadGoogleDriveImage(product.Images[currentImageIndex]);
-        }
-
-        private void ShowPreviousImage()
+        private void PrevImg_Click(object sender, EventArgs e)
         {
             if (product.Images == null || product.Images.Count == 0) return;
 
             currentImageIndex = (currentImageIndex - 1 + product.Images.Count) % product.Images.Count;
-            LoadGoogleDriveImage(product.Images[currentImageIndex]);
-        }
-
-        private void PrevImg_Click(object sender, EventArgs e)
-        {
-            ShowPreviousImage();
+            LoadImage(product.Images[currentImageIndex]);
         }
 
         private void NextImg_Click(object sender, EventArgs e)
         {
-            ShowNextImage();
+            if (product.Images == null || product.Images.Count == 0) return;
+
+            currentImageIndex = (currentImageIndex + 1) % product.Images.Count;
+            LoadImage(product.Images[currentImageIndex]);
         }
 
         private void pictureBox_Click(object sender, EventArgs e)
         {
-            MessageBox.Show($"{product.Name}, {product.Size}");
+            MessageBox.Show($"{product.Name}, Size: {product.Size}");
         }
     }
 }

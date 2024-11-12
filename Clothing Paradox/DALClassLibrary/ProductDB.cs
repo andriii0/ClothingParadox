@@ -247,6 +247,7 @@ namespace DAL
             }
         }
 
+        //to be removed later on
         public List<Tag> GetProductTags(int id)
         {
             List<Tag> tags = new List<Tag>();
