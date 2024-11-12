@@ -40,6 +40,8 @@ namespace Desktop_App.Users
             RestrictionLbl.Visible = false;
             ApproveChangesBtn.Visible = false;
             DeleteUserBtn.Visible = false;
+            DeleteBorder.Visible = false;
+
 
             NameTxtBox.TextChanged += TextBox_TextChanged;
             EmailTxtBox.TextChanged += TextBox_TextChanged;
@@ -58,6 +60,7 @@ namespace Desktop_App.Users
             {
                 RestrictionLbl.Visible = false;
                 DeleteUserBtn.Visible = true;
+                DeleteBorder.Visible = true;
             }
             else if (currentUser.Role == Role.SalesManager)
             {

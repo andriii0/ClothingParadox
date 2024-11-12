@@ -59,7 +59,7 @@
             RestrictionLbl = new CuoreUI.Controls.cuiLabel();
             ApproveChangesBtn = new CuoreUI.Controls.cuiButton();
             GoBackBtn = new CuoreUI.Controls.cuiPictureBox();
-            cuiBorder9 = new CuoreUI.Controls.cuiBorder();
+            DeleteBorder = new CuoreUI.Controls.cuiBorder();
             DeleteUserBtn = new CuoreUI.Controls.cuiPictureBox();
             cuiBorder1.SuspendLayout();
             cuiBorder2.SuspendLayout();
@@ -70,7 +70,7 @@
             cuiBorder7.SuspendLayout();
             cuiBorder8.SuspendLayout();
             TopBarPanel.SuspendLayout();
-            cuiBorder9.SuspendLayout();
+            DeleteBorder.SuspendLayout();
             SuspendLayout();
             // 
             // cuiSeparator1
@@ -500,17 +500,17 @@
             GoBackBtn.TabIndex = 11;
             GoBackBtn.Click += GoBackBtn_Click;
             // 
-            // cuiBorder9
+            // DeleteBorder
             // 
-            cuiBorder9.Controls.Add(DeleteUserBtn);
-            cuiBorder9.Location = new Point(814, 65);
-            cuiBorder9.Name = "cuiBorder9";
-            cuiBorder9.OutlineThickness = 1F;
-            cuiBorder9.PanelColor = Color.FromArgb(235, 87, 87);
-            cuiBorder9.PanelOutlineColor = Color.FromArgb(235, 87, 87);
-            cuiBorder9.Rounding = new Padding(15);
-            cuiBorder9.Size = new Size(65, 62);
-            cuiBorder9.TabIndex = 12;
+            DeleteBorder.Controls.Add(DeleteUserBtn);
+            DeleteBorder.Location = new Point(814, 65);
+            DeleteBorder.Name = "DeleteBorder";
+            DeleteBorder.OutlineThickness = 1F;
+            DeleteBorder.PanelColor = Color.FromArgb(235, 87, 87);
+            DeleteBorder.PanelOutlineColor = Color.FromArgb(235, 87, 87);
+            DeleteBorder.Rounding = new Padding(15);
+            DeleteBorder.Size = new Size(65, 62);
+            DeleteBorder.TabIndex = 12;
             // 
             // DeleteUserBtn
             // 
@@ -533,7 +533,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
-            Controls.Add(cuiBorder9);
+            Controls.Add(DeleteBorder);
             Controls.Add(GoBackBtn);
             Controls.Add(ApproveChangesBtn);
             Controls.Add(RestrictionLbl);
@@ -568,7 +568,7 @@
             cuiBorder8.ResumeLayout(false);
             cuiBorder8.PerformLayout();
             TopBarPanel.ResumeLayout(false);
-            cuiBorder9.ResumeLayout(false);
+            DeleteBorder.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -605,7 +605,7 @@
         private CuoreUI.Controls.cuiLabel RestrictionLbl;
         private CuoreUI.Controls.cuiButton ApproveChangesBtn;
         private CuoreUI.Controls.cuiPictureBox GoBackBtn;
-        private CuoreUI.Controls.cuiBorder cuiBorder9;
+        private CuoreUI.Controls.cuiBorder DeleteBorder;
         private CuoreUI.Controls.cuiPictureBox DeleteUserBtn;
     }
 }
