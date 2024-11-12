@@ -152,7 +152,7 @@ namespace Desktop_App
             if (currentUser.Role == Role.Admin)
             {
                 UserCreateForm userCreateForm = new UserCreateForm(userManager);
-                userCreateForm.GoBack += GoBackFromUserInfo;
+                userCreateForm.GoBack += UserDeleted; // Basically has the same functionality I need even tho we are not actually deleting user but rather creating it.
 
                 buttonDesigner.ButtonDesign(userCreateForm, PnlNav, BtnUsers);
             }

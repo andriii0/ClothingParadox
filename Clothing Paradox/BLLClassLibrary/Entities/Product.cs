@@ -9,6 +9,7 @@ namespace BLLClassLibrary.Entities
         public int Id { get; private set; }
         public string Name { get; private set; }
         public string Brand { get; private set; }
+        //public string Description { get; private set; } to be implemented
         public string MadeOf { get; private set; }
         public string OriginCountry { get; private set; }
         public Size Size { get; private set; }

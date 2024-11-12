@@ -19,7 +19,7 @@ namespace BLLClassLibrary.Managers
             this.userDAL = userDAL;
         }
 
-        public int? AddUser(User user, string? password)
+        public bool AddUser(User user, string? password)
         {
             user.PasswordHash = HashPassword(password);
             return userDAL.AddUser(user);
@@ -40,7 +40,6 @@ namespace BLLClassLibrary.Managers
         {
             return userDAL.GetUserInfoByEmail(email);
         }
-
 
         public bool CheckPassword(string email, string password)
         {
@@ -74,7 +73,5 @@ namespace BLLClassLibrary.Managers
             var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
             return Regex.IsMatch(email, emailPattern);
         }
-
-
     }
 }

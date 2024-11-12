@@ -56,25 +56,25 @@ namespace Desktop_App.Users
             CreateUser();
         }
 
-        private void CreateUser()
+        private bool CreateUser()
         {
             if (!userManager.ValidateEmail(EmailTxtBox.Text))
             {
                 MessageBox.Show("Please enter a valid email address.");
-                return;
+                return false;
             }
 
             if (PasswordTxtBox.Text.Length < 4)
             {
                 MessageBox.Show("Password must be at least 4 characters long.");
-                return;
+                return false;
             }
             if (string.IsNullOrWhiteSpace(NameTxtBox.Text) ||
                 string.IsNullOrWhiteSpace(EmailTxtBox.Text) ||
                 string.IsNullOrWhiteSpace(PasswordTxtBox.Text))
             {
                 MessageBox.Show("Please fill in all required fields, including a password.");
-                return;
+                return false;
             }
 
             var newUser = new User(
@@ -89,16 +89,18 @@ namespace Desktop_App.Users
                 role: Role.Customer // by default
             );
 
-            int? userId = userManager.AddUser(newUser, PasswordTxtBox.Text);
+            bool isUserCreated = userManager.AddUser(newUser, PasswordTxtBox.Text);
 
-            if (userId != null)
+            if (isUserCreated)
             {
                 MessageBox.Show("New user created successfully.");
                 GoBack.Invoke();
+                return true;
             }
             else
             {
                 MessageBox.Show("Failed to create user.");
+                return false;
             }
         }
         private void CheckForChanges()

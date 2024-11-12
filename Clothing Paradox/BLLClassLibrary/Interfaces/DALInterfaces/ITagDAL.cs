@@ -13,5 +13,7 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         public void UpdateTag(Tag tag);
         public void DeleteTag(Tag tag);
         public void AddTagToProduct(int productId, int tagId);
+        public List<Tag> GetProductTags(int id);
+
     }
 }

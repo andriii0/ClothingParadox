@@ -16,7 +16,6 @@ namespace DAL
         private const string READ_PRODUCT = "SELECT * FROM Products WHERE Id = @Id;";
         private const string GET_PRODUCT_IMAGES = "SELECT * FROM ProductImages WHERE ProductId = @ProductId;";
         private const string ADD_PRODUCT_IMAGE = "INSERT INTO ProductImages (ProductId, ImageUrl) VALUES (@ProductId, @ImageUrl);";
-        private const string GET_PRODUCT_TAGS = "SELECT Tags.* FROM Tags INNER JOIN ProductTags ON Tags.Id = ProductTags.TagId WHERE ProductTags.ProductId = @ProductId;";
         private const string GET_ALL_PRODUCTS = "SELECT * FROM Products;";
 
         public int? AddProduct(Product product)
@@ -192,97 +191,6 @@ namespace DAL
 
             return product;
         }
-
-        public List<string> GetProductImages(int productId)
-        {
-            List<string> images = new List<string>();
-
-            try
-            {
-                using (SqlCommand cmd = GetCommand(GET_PRODUCT_IMAGES))
-                {
-                    OpenConnection();
-                    cmd.Parameters.AddWithValue("@ProductId", productId);
-
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            images.Add(reader["ImageUrl"].ToString());
-                        }
-                    }
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw new Exception("Error fetching product images.", ex);
-            }
-            finally
-            {
-                CloseConnection();
-            }
-
-            return images;
-        }
-
-        public void AddProductImage(int productId, string imageUrl)
-        {
-            try
-            {
-                using (SqlCommand cmd = GetCommand(ADD_PRODUCT_IMAGE))
-                {
-                    OpenConnection();
-                    cmd.Parameters.AddWithValue("@ProductId", productId);
-                    cmd.Parameters.AddWithValue("@ImageUrl", imageUrl);
-                    cmd.ExecuteNonQuery();
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw new Exception("Error adding product image.", ex);
-            }
-            finally
-            {
-                CloseConnection();
-            }
-        }
-
-        //to be removed later on
-        public List<Tag> GetProductTags(int id)
-        {
-            List<Tag> tags = new List<Tag>();
-
-            try
-            {
-                using (SqlCommand cmd = GetCommand(GET_PRODUCT_TAGS))
-                {
-                    OpenConnection();
-                    cmd.Parameters.AddWithValue("@ProductId", id);
-
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            int tagId = (int)reader["Id"];
-                            string tagName = reader["Name"].ToString();
-
-                            tags.Add(new Tag(tagId, tagName));
-                        }
-                    }
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw new Exception("Error fetching product tags.", ex);
-            }
-            finally
-            {
-                CloseConnection();
-            }
-
-            return tags;
-        }
-
         public List<Product> GetAllProducts()
         {
             List<Product> products = new List<Product>();
@@ -342,5 +250,61 @@ namespace DAL
 
             return products;
         }
+
+        //Images part
+        public List<string> GetProductImages(int productId)
+        {
+            List<string> images = new List<string>();
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(GET_PRODUCT_IMAGES))
+                {
+                    OpenConnection();
+                    cmd.Parameters.AddWithValue("@ProductId", productId);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            images.Add(reader["ImageUrl"].ToString());
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error fetching product images.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return images;
+        }
+
+        public void AddProductImage(int productId, string imageUrl)
+        {
+            try
+            {
+                using (SqlCommand cmd = GetCommand(ADD_PRODUCT_IMAGE))
+                {
+                    OpenConnection();
+                    cmd.Parameters.AddWithValue("@ProductId", productId);
+                    cmd.Parameters.AddWithValue("@ImageUrl", imageUrl);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error adding product image.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+        }
+
     }
 }

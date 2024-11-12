@@ -37,10 +37,6 @@ namespace BLLClassLibrary.Managers
             return productDAL.GetProductInfo(id);
         }
 
-        public List<Tag> GetProductTags(int id)
-        {
-            return productDAL.GetProductTags(id);
-        }
 
         public List<Product> GetAllProducts()
         {

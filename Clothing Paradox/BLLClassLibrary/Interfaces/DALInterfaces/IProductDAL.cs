@@ -13,7 +13,6 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         public int? UpdateProduct(Product product);
         public void DeleteProduct(Product product);
         public Product GetProductInfo(int id);
-        public List<Tag> GetProductTags(int id);
         public List<Product> GetAllProducts();
 
     }

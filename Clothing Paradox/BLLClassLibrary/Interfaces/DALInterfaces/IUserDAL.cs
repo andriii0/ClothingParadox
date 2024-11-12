@@ -10,9 +10,9 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
 {
     public interface IUserDAL
     {
-        int? AddUser(User user);
-        int? UpdateUser(User user);
-        int? DeleteUser(User user);
+        bool AddUser(User user);
+        bool UpdateUser(User user);
+        bool DeleteUser(User user);
         User GetUserInfo(int id);
         User GetUserInfoByEmail(string email);
         List<User> GetAllUsers();

@@ -17,9 +17,9 @@ namespace DAL
         private const string READ_USER_BY_EMAIL = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role FROM Users WHERE Email = @Email;";
         private const string GET_ALL_USERS = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role FROM Users;";
 
-        public int? AddUser(User user)
+        public bool AddUser(User user)
         {
-            int? newUserId = null;
+            bool success = false;
             try
             {
                 using (SqlCommand cmd = GetCommand(CREATE_USER))
@@ -34,19 +34,20 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Password", user.PasswordHash);
                     cmd.Parameters.AddWithValue("@Role", user.Role.ToString());
 
-                    newUserId = (int?)cmd.ExecuteScalar();
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    success = rowsAffected > 0;
                 }
             }
             finally
             {
                 CloseConnection();
             }
-            return newUserId;
+            return success;
         }
 
-        public int? UpdateUser(User user)
+        public bool UpdateUser(User user)
         {
-            int? updatedUserId = null;
+            bool success = false;
             try
             {
                 using (SqlCommand cmd = GetCommand(UPDATE_USER))
@@ -62,19 +63,19 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Role", user.Role.ToString());
 
                     int rowsAffected = cmd.ExecuteNonQuery();
-                    updatedUserId = rowsAffected > 0 ? user.Id : (int?)null;
+                    success = rowsAffected > 0;
                 }
             }
             finally
             {
                 CloseConnection();
             }
-            return updatedUserId;
+            return success;
         }
 
-        public int? DeleteUser(User user)
+        public bool DeleteUser(User user)
         {
-            int? deletedUserId = null;
+            bool success = false;
             try
             {
                 using (SqlCommand cmd = GetCommand(DELETE_USER))
@@ -83,14 +84,14 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Id", user.Id);
 
                     int rowsAffected = cmd.ExecuteNonQuery();
-                    deletedUserId = rowsAffected > 0 ? user.Id : (int?)null;
+                    success = rowsAffected > 0;
                 }
             }
             finally
             {
                 CloseConnection();
             }
-            return deletedUserId;
+            return success;
         }
 
         public User GetUserInfo(int id)
