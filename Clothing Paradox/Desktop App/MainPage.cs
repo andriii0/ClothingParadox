@@ -24,6 +24,7 @@ namespace Desktop_App
         private User currentUser;
         private UserManager userManager;
         private ProductManager productManager;
+        private TagManager tagManager;
 
         private MainPageManager buttonDesigner;
         public event Action LoggedOut;
@@ -32,7 +33,7 @@ namespace Desktop_App
         private LoginForm loginForm;
         private UsersForm usersForm;
 
-        public MainPage(User currentUser, UserManager userManager, LoginForm loginForm, ProductManager productManager)
+        public MainPage(User currentUser, UserManager userManager, LoginForm loginForm, ProductManager productManager, TagManager tagManager)
         {
             InitializeComponent();
             MainPanel.Height = BtnUsers.Height;
@@ -41,6 +42,7 @@ namespace Desktop_App
             this.currentUser = currentUser;
             this.userManager = userManager;
             this.productManager = productManager;
+            this.tagManager = tagManager;
 
             this.loginForm = loginForm;
         }
@@ -109,7 +111,7 @@ namespace Desktop_App
 
         private void BtnProducts_Click(object sender, EventArgs e)
         {
-            ProductsForm productsForm = new ProductsForm(productManager);
+            ProductsForm productsForm = new ProductsForm(productManager, tagManager);
 
             buttonDesigner.ButtonDesign(productsForm, PnlNav, BtnUsers);
         }

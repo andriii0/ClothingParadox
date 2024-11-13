@@ -8,13 +8,16 @@ namespace Desktop_App
     {
         private UserManager userManager;
         private ProductManager productManager;
+        private TagManager tagManager;
+
         private MainPage mainForm;
 
-        public LoginForm(UserManager userManager, ProductManager productManager)
+        public LoginForm(UserManager userManager, ProductManager productManager, TagManager tagManager)
         {
             InitializeComponent();
             this.userManager = userManager; 
             this.productManager = productManager;
+            this.tagManager = tagManager;
         }
 
         private void SubmitButton_Click(object sender, EventArgs e)
@@ -42,7 +45,7 @@ namespace Desktop_App
 
             if (user.Role == Role.Admin || user.Role == Role.SalesManager)
             {
-                mainForm = new MainPage(user, userManager, this, productManager);
+                mainForm = new MainPage(user, userManager, this, productManager, tagManager);
                 mainForm.Show();
                 mainForm.LoggedOut += () => PasswordTxtBox.Clear();
                 this.Hide();

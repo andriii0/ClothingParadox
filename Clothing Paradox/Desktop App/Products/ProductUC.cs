@@ -16,7 +16,7 @@ namespace Desktop_App.Products
         private Product product;
         private int currentImageIndex = 0;
 
-        public ProductUC(Product product)
+        public ProductUC(Product product, ProductManager productManager, TagManager tagManager)
         {
             InitializeComponent();
             this.product = product;

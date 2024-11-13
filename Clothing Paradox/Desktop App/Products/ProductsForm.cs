@@ -19,11 +19,13 @@ namespace Desktop_App.Products
     public partial class ProductsForm : Form
     {
         private ProductManager productManager;
+        private TagManager tagManager;
 
-        public ProductsForm(ProductManager productManager)
+        public ProductsForm(ProductManager productManager, TagManager tagManager)
         {
             InitializeComponent();
             this.productManager = productManager;
+            this.tagManager = tagManager;
 
             LoadProducts();
         }
@@ -40,7 +42,7 @@ namespace Desktop_App.Products
 
             for (int i = 0; i < products.Count && i < 4; i++)
             {
-                ProductUC productUc = new ProductUC(products[i]);
+                ProductUC productUc = new ProductUC(products[i], productManager, tagManager);
 
                 int column = i % itemsPerRow;
                 int row = i / itemsPerRow;

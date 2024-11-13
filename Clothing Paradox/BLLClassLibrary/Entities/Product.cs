@@ -9,7 +9,7 @@ namespace BLLClassLibrary.Entities
         public int Id { get; private set; }
         public string Name { get; private set; }
         public string Brand { get; private set; }
-        //public string Description { get; private set; } to be implemented
+        public string Description { get; private set; }
         public string MadeOf { get; private set; }
         public string OriginCountry { get; private set; }
         public Size Size { get; private set; }
@@ -17,12 +17,13 @@ namespace BLLClassLibrary.Entities
         public List<Tag>? Tags { get; private set; }
         public List<string>? Images { get; set; }
 
-        public Product(int id, string name, string brand, string madeOf, string originCountry, Size size,
+        public Product(int id, string name, string brand, string description, string madeOf, string originCountry, Size size,
             int amountInStock, List<Tag>? tags, List<string>? images)
         {
             this.Id = id;
             this.Name = name;
             this.Brand = brand;
+            this.Description = description;
             this.MadeOf = madeOf;
             this.OriginCountry = originCountry;
             this.Size = size;

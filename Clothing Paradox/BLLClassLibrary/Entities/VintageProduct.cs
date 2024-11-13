@@ -11,9 +11,9 @@ namespace BLLClassLibrary.Entities
     {
         public Condition Condition { get; private set; }
 
-        public VintageProduct(Condition condition, int id, string name, string brand, string madeOf, string originCountry,
+        public VintageProduct(Condition condition, int id, string name, string brand, string description, string madeOf, string originCountry,
             Size size, int amountInStock, List<Tag> tags, List<string>? images)
-            : base(id, name, brand, madeOf, originCountry, size, amountInStock, tags, images)
+            : base(id, name, brand, description, madeOf, originCountry, size, amountInStock, tags, images)
         {
             this.Condition = condition;
         }

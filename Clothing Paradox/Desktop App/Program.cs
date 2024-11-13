@@ -1,6 +1,7 @@
 using BLLClassLibrary.Interfaces.DALInterfaces;
 using BLLClassLibrary.Managers;
 using DAL;
+using DALClassLibrary;
 
 namespace Desktop_App
 {
@@ -18,8 +19,11 @@ namespace Desktop_App
             UserManager userManager = new UserManager(userDal);
             IProductDAL productDal = new ProductDB();
             ProductManager productManager = new ProductManager(productDal);
+            ITagDAL tagDal = new TagDB();
+            TagManager tagManager = new TagManager(tagDal);
+
             ApplicationConfiguration.Initialize();
-            Application.Run(new LoginForm(userManager, productManager));
+            Application.Run(new LoginForm(userManager, productManager, tagManager));
         }
     }
 }
