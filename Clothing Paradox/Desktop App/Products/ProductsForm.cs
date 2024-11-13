@@ -21,6 +21,8 @@ namespace Desktop_App.Products
         private ProductManager productManager;
         private TagManager tagManager;
 
+        public event Action<Product> ProductSelected;
+
         public ProductsForm(ProductManager productManager, TagManager tagManager)
         {
             InitializeComponent();
@@ -42,7 +44,10 @@ namespace Desktop_App.Products
 
             for (int i = 0; i < products.Count && i < 4; i++)
             {
+                Product product = products[i];
                 ProductUC productUc = new ProductUC(products[i], productManager, tagManager);
+
+                productUc.ProductClicked += OnProductClicked;
 
                 int column = i % itemsPerRow;
                 int row = i / itemsPerRow;
@@ -51,6 +56,11 @@ namespace Desktop_App.Products
 
                 ProductsPanel.Controls.Add(productUc);
             }
+        }
+
+        private void OnProductClicked(Product product)
+        {
+            ProductSelected?.Invoke(product);
         }
 
     }

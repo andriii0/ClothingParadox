@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using BLLClassLibrary.Entities;
+using BLLClassLibrary.Managers;
 
 namespace Desktop_App.Products
 {
@@ -15,6 +16,8 @@ namespace Desktop_App.Products
     {
         private Product product;
         private int currentImageIndex = 0;
+
+        public event Action<Product> ProductClicked;
 
         public ProductUC(Product product, ProductManager productManager, TagManager tagManager)
         {
@@ -66,7 +69,8 @@ namespace Desktop_App.Products
 
         private void pictureBox_Click(object sender, EventArgs e)
         {
-            MessageBox.Show($"{product.Name}, Size: {product.Size}");
+            ProductClicked?.Invoke(product);
+
         }
     }
 }

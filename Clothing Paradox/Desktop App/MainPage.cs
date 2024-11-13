@@ -99,7 +99,7 @@ namespace Desktop_App
 
         private void MainPage_Load(object sender, EventArgs e)
         {
-            buttonDesigner = new MainPageManager(currentUser, userManager, loginForm, productManager);
+            buttonDesigner = new MainPageManager(currentUser, userManager, loginForm, productManager, tagManager);
             WelcomeLbl.Text = $"Welcome, {currentUser.Name}";
             DashboardBtn_Click(sender, e);
         }
@@ -112,6 +112,7 @@ namespace Desktop_App
         private void BtnProducts_Click(object sender, EventArgs e)
         {
             ProductsForm productsForm = new ProductsForm(productManager, tagManager);
+            productsForm.ProductSelected += OnProductSelected;
 
             buttonDesigner.ButtonDesign(productsForm, PnlNav, BtnUsers);
         }
@@ -126,6 +127,13 @@ namespace Desktop_App
         private void MainPage_Resize(object sender, EventArgs e)
         {
             this.ControlBox = true;
+        }
+
+        private void OnProductSelected(Product selectedProduct)
+        {
+            ProductInfoForm productInfoForm = new ProductInfoForm(selectedProduct, productManager, tagManager);
+
+            buttonDesigner.ButtonDesign(productInfoForm, PnlNav, BtnUsers);
         }
 
         private void OnUserSelected(User selectedUser)
