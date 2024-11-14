@@ -1,5 +1,6 @@
 ﻿using BLLClassLibrary.Enums;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,13 +10,12 @@ namespace BLLClassLibrary.Entities
 {
     public class NewProduct : Product
     {
-        public DateOnly ReleaseDate { get; private set; }
-
-        public NewProduct(DateOnly releaseDate, int id, string name, string brand, string description, string madeOf, string originCountry,
-            Size size, int amountInStock, List<Tag> tags, List<string>? images)
-            : base(id, name, brand, description, madeOf, originCountry, size, amountInStock, tags, images)
+        public string? collectionName { get; private set; }
+        public NewProduct(string? collectionName, int id, string name, string brand, string description, string madeOf, string originCountry,
+            Size size, int amountInStock, List<Tag> tags, List<string>? images, DateOnly? releaseDate)
+            : base(id, name, brand, description, madeOf, originCountry, size, amountInStock, tags, images, releaseDate)
         {
-            this.ReleaseDate = releaseDate;
+            this.collectionName = collectionName;
         }
     }
 }

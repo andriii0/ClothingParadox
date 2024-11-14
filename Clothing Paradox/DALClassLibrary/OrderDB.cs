@@ -9,6 +9,8 @@ namespace DALClassLibrary
 {
     public class OrderDB : MainDB, IOrderDAL
     {
+        private IProductDAL productDal;
+
         private const string ADD_ORDER = @"
             INSERT INTO Orders (CustomerId, OrderDate, OrderStatus) 
             OUTPUT INSERTED.OrderId 
@@ -39,6 +41,11 @@ namespace DALClassLibrary
             INNER JOIN OrderProducts op ON p.Id = op.ProductId
             WHERE op.OrderId = @OrderId;
         ";
+
+        public OrderDB(IProductDAL productDal)
+        {
+            this.productDal = productDal;
+        }
 
         public void AddOrder(Order order, User user)
         {
@@ -171,6 +178,7 @@ namespace DALClassLibrary
                             int productId = (int)reader["Id"];
                             string name = reader["Name"].ToString();
                             string brand = reader["Brand"].ToString();
+                            string description = reader["Description"].ToString();
                             string madeOf = reader["MadeOf"].ToString();
                             string originCountry = reader["OriginCountry"].ToString();
                             int size = (int)reader["Size"];
@@ -178,17 +186,20 @@ namespace DALClassLibrary
                             string? imageId = reader["ImageId"] != DBNull.Value ? (string?)reader["ImageId"] : null;
 
                             bool isVintage = (bool)reader["IsVintage"];
+
+                            List<string> images = productDal.GetProductImages(productId);  
+
                             Product product;
 
                             if (isVintage)
                             {
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), reader["Condition"].ToString());
-                                product = new VintageProduct(condition, productId, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), new List<string>());
+                                product = new VintageProduct(condition, productId, name, brand, description, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), images, null);
                             }
                             else
                             {
                                 DateOnly releaseDate = reader["ReleaseDate"] != DBNull.Value ? DateOnly.Parse(reader["ReleaseDate"].ToString()) : default(DateOnly);
-                                product = new NewProduct(releaseDate, productId, name, brand, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), new List<string>());
+                                product = new NewProduct(null, productId, name, brand, description, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), images, releaseDate);
                             }
 
                             products.Add(product);
@@ -203,5 +214,6 @@ namespace DALClassLibrary
 
             return products;
         }
+
     }
 }

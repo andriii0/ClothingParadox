@@ -52,7 +52,7 @@ namespace Desktop_App.Products
             if (product is NewProduct newProduct)
             {
                 ReleaseDatePicker.Visible = true;
-                ReleaseDatePicker.Value = newProduct.ReleaseDate.ToDateTime(new TimeOnly(0, 0));
+                ReleaseDatePicker.Value = newProduct.ReleaseDate?.ToDateTime(new TimeOnly(0, 0)) ?? DateTime.Now;
                 ConditionComboBox.Visible = false;
             }
             else if (product is VintageProduct vintageProduct)
@@ -109,7 +109,7 @@ namespace Desktop_App.Products
             if (product is NewProduct)
             {
                 updatedProduct = new NewProduct(
-                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value),
+                    collectionName: null, //TODO later on
                     id: product.Id,
                     name: NameTxtBox.Text,
                     brand: BrandTxtBox.Text,
@@ -119,8 +119,10 @@ namespace Desktop_App.Products
                     size: (Size)SizeComboBox.SelectedItem,
                     amountInStock: product.AmountInStock,
                     tags: product.Tags,
-                    images: product.Images
+                    images: product.Images,
+                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
                 );
+
             }
             else if (product is VintageProduct)
             {
@@ -135,7 +137,8 @@ namespace Desktop_App.Products
                     size: (Size)SizeComboBox.SelectedItem,
                     amountInStock: product.AmountInStock,
                     tags: product.Tags,
-                    images: product.Images
+                    images: product.Images,
+                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
                 );
             }
             else
