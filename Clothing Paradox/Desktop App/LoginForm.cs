@@ -11,6 +11,7 @@ namespace Desktop_App
         private TagManager tagManager;
 
         private MainPage mainForm;
+        private bool DebugMode = true;
 
         public LoginForm(UserManager userManager, ProductManager productManager, TagManager tagManager)
         {
@@ -18,6 +19,12 @@ namespace Desktop_App
             this.userManager = userManager; 
             this.productManager = productManager;
             this.tagManager = tagManager;
+
+            if (DebugMode == true)
+            {
+                LoginTxtBox.Text = "test1";
+                PasswordTxtBox.Text = "test1";
+            }
         }
 
         private void SubmitButton_Click(object sender, EventArgs e)

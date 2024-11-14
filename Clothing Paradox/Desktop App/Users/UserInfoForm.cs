@@ -1,4 +1,4 @@
-﻿                                                                                                                                     using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -25,7 +25,7 @@ namespace Desktop_App.Users
         private UserManager userManager;
         private Role originalRole;
 
-        public event Action GoBack;
+        public event Action GoBackToUsers;
         public event Action UserDeleted;
 
         public UserInfoForm(User user, UserManager userManager, User currentUser)
@@ -142,7 +142,7 @@ namespace Desktop_App.Users
 
         private void GoBackBtn_Click(object sender, EventArgs e)
         {
-            GoBack?.Invoke();
+            GoBackToUsers?.Invoke();
         }
 
         private void DeleteUserBtn_Click(object sender, EventArgs e)

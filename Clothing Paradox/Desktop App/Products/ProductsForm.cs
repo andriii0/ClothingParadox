@@ -28,7 +28,6 @@ namespace Desktop_App.Products
             InitializeComponent();
             this.productManager = productManager;
             this.tagManager = tagManager;
-
             LoadProducts();
         }
 
@@ -39,8 +38,8 @@ namespace Desktop_App.Products
 
             int xOffset = 0;
             int yOffset = 0;
-            int margin = 10; 
-            int itemsPerRow = 2; 
+            int margin = 10;
+            int itemsPerRow = 2;
 
             for (int i = 0; i < products.Count && i < 4; i++)
             {
@@ -63,5 +62,8 @@ namespace Desktop_App.Products
             ProductSelected?.Invoke(product);
         }
 
+        private void ProductsForm_Load(object sender, EventArgs e)
+        {
+        }
     }
 }

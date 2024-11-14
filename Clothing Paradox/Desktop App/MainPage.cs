@@ -32,7 +32,8 @@ namespace Desktop_App
         //pages with saved state
         private LoginForm loginForm;
         private UsersForm usersForm;
-
+        private ProductsForm productsForm;
+        
         public MainPage(User currentUser, UserManager userManager, LoginForm loginForm, ProductManager productManager, TagManager tagManager)
         {
             InitializeComponent();
@@ -111,10 +112,7 @@ namespace Desktop_App
 
         private void BtnProducts_Click(object sender, EventArgs e)
         {
-            ProductsForm productsForm = new ProductsForm(productManager, tagManager);
-            productsForm.ProductSelected += OnProductSelected;
-
-            buttonDesigner.ButtonDesign(productsForm, PnlNav, BtnUsers);
+            GoBackFromProductInfo();
         }
 
         private void DashboardBtn_Click(object sender, EventArgs e)
@@ -132,6 +130,7 @@ namespace Desktop_App
         private void OnProductSelected(Product selectedProduct)
         {
             ProductInfoForm productInfoForm = new ProductInfoForm(selectedProduct, productManager, tagManager);
+            productInfoForm.GoBackToProducts += GoBackFromProductInfo;
 
             buttonDesigner.ButtonDesign(productInfoForm, PnlNav, BtnUsers);
         }
@@ -139,7 +138,7 @@ namespace Desktop_App
         private void OnUserSelected(User selectedUser)
         {
             UserInfoForm userInfoForm = new UserInfoForm(selectedUser, userManager, currentUser);
-            userInfoForm.GoBack += GoBackFromUserInfo;
+            userInfoForm.GoBackToUsers += GoBackFromUserInfo;
             userInfoForm.UserDeleted += UserDeleted;
 
             buttonDesigner.ButtonDesign(userInfoForm, PnlNav, BtnUsers);
@@ -156,6 +155,17 @@ namespace Desktop_App
             usersForm.CreateUser += CreateUser;
             buttonDesigner.ButtonDesign(usersForm, PnlNav, BtnUsers);
         }
+
+        private void GoBackFromProductInfo()
+        {
+            if (productsForm == null)
+            {
+                productsForm = new ProductsForm(productManager, tagManager);
+                productsForm.ProductSelected += OnProductSelected;
+            }
+            buttonDesigner.ButtonDesign(productsForm, PnlNav, BtnUsers);
+        }
+
 
         private void CreateUser()
         {

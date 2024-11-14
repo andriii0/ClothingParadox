@@ -183,23 +183,24 @@ namespace DALClassLibrary
                             string originCountry = reader["OriginCountry"].ToString();
                             int size = (int)reader["Size"];
                             int amountInStock = (int)reader["AmountInStock"];
+                            decimal price = (decimal)reader["Price"];  // Retrieve price from the database
                             string? imageId = reader["ImageId"] != DBNull.Value ? (string?)reader["ImageId"] : null;
 
                             bool isVintage = (bool)reader["IsVintage"];
 
-                            List<string> images = productDal.GetProductImages(productId);  
+                            List<string> images = productDal.GetProductImages(productId);
 
                             Product product;
 
                             if (isVintage)
                             {
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), reader["Condition"].ToString());
-                                product = new VintageProduct(condition, productId, name, brand, description, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), images, null);
+                                product = new VintageProduct(condition, productId, name, brand, description, madeOf, originCountry, (Size)size, amountInStock, price, new List<Tag>(), images, null);
                             }
                             else
                             {
                                 DateOnly releaseDate = reader["ReleaseDate"] != DBNull.Value ? DateOnly.Parse(reader["ReleaseDate"].ToString()) : default(DateOnly);
-                                product = new NewProduct(null, productId, name, brand, description, madeOf, originCountry, (Size)size, amountInStock, new List<Tag>(), images, releaseDate);
+                                product = new NewProduct(null, productId, name, brand, description, madeOf, originCountry, (Size)size, amountInStock, price, new List<Tag>(), images, releaseDate);
                             }
 
                             products.Add(product);
@@ -214,6 +215,7 @@ namespace DALClassLibrary
 
             return products;
         }
+
 
     }
 }

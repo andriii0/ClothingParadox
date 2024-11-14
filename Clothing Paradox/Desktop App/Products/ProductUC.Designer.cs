@@ -41,14 +41,13 @@
             Panel.Controls.Add(NextImg);
             Panel.Controls.Add(PrevImg);
             Panel.Controls.Add(pictureBox);
-            Panel.Dock = DockStyle.Fill;
             Panel.Location = new Point(0, 0);
             Panel.Name = "Panel";
             Panel.OutlineThickness = 1F;
             Panel.PanelColor = Color.FromArgb(232, 232, 232);
             Panel.PanelOutlineColor = Color.FromArgb(232, 232, 232);
             Panel.Rounding = new Padding(20);
-            Panel.Size = new Size(434, 281);
+            Panel.Size = new Size(434, 291);
             Panel.TabIndex = 0;
             // 
             // NextImg
@@ -69,7 +68,7 @@
             NextImg.ImageExpand = new Point(0, 0);
             NextImg.ImageOffset = new Point(0, 0);
             NextImg.ImageTint = Color.White;
-            NextImg.Location = new Point(221, 219);
+            NextImg.Location = new Point(218, 221);
             NextImg.Name = "NextImg";
             NextImg.NormalBackground = Color.FromArgb(247, 247, 247);
             NextImg.NormalOutline = Color.Empty;
@@ -101,7 +100,7 @@
             PrevImg.ImageExpand = new Point(0, 0);
             PrevImg.ImageOffset = new Point(0, 0);
             PrevImg.ImageTint = Color.White;
-            PrevImg.Location = new Point(156, 220);
+            PrevImg.Location = new Point(139, 221);
             PrevImg.Name = "PrevImg";
             PrevImg.NormalBackground = Color.FromArgb(247, 247, 247);
             PrevImg.NormalOutline = Color.Empty;
@@ -117,10 +116,9 @@
             // 
             // pictureBox
             // 
-            pictureBox.Image = Properties.Resources._1;
-            pictureBox.Location = new Point(3, 12);
+            pictureBox.Location = new Point(3, 16);
             pictureBox.Name = "pictureBox";
-            pictureBox.Size = new Size(428, 205);
+            pictureBox.Size = new Size(428, 174);
             pictureBox.SizeMode = PictureBoxSizeMode.CenterImage;
             pictureBox.TabIndex = 0;
             pictureBox.TabStop = false;
@@ -133,7 +131,8 @@
             BackColor = Color.Transparent;
             Controls.Add(Panel);
             Name = "ProductUC";
-            Size = new Size(434, 281);
+            Size = new Size(434, 291);
+            Load += ProductUC_Load;
             Panel.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox).EndInit();
             ResumeLayout(false);

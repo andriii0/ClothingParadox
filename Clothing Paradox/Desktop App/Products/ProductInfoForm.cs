@@ -19,6 +19,7 @@ using BLLClassLibrary.Entities;
 using BLLClassLibrary.Managers;
 using BLLClassLibrary.Enums;
 using Size = BLLClassLibrary.Enums.Size;
+using System.Security.Policy;
 
 namespace Desktop_App.Products
 {
@@ -28,7 +29,14 @@ namespace Desktop_App.Products
         private ProductManager productManager;
         private TagManager tagManager;
 
+        private List<Size> sizes;
+        private List<Condition> conditions;
+
         private int currentImageIndex = 0;
+        private int currentSizeIndex = 0;
+        private int currentConditionIndex = 0;
+
+        public event Action GoBackToProducts;
 
         public ProductInfoForm(Product product, ProductManager productManager, TagManager tagManager)
         {
@@ -37,30 +45,57 @@ namespace Desktop_App.Products
             this.productManager = productManager;
             this.tagManager = tagManager;
 
+            sizes = Enum.GetValues(typeof(Size)).Cast<Size>().ToList();
+            currentSizeIndex = sizes.IndexOf(product.Size);
+
+            conditions = Enum.GetValues(typeof(Condition)).Cast<Condition>().ToList();
+            if (product is VintageProduct vintageProduct)
+            {
+                currentConditionIndex = conditions.IndexOf(vintageProduct.Condition);
+            }
+
             LoadProductData();
+
+            ApproveChangesBtn.Visible = false;
+            NameTxtBox.TextChanged += TextBox_TextChanged;
+            DescriptionTxtBox.TextChanged += TextBox_TextChanged;
+            BrandTxtBox.TextChanged += TextBox_TextChanged;
+            MadeOfTxtBox.TextChanged += TextBox_TextChanged;
+            ReleaseDatePicker.ValueChanged += TextBox_TextChanged;
+            PriceNumeric.ValueChanged += TextBox_TextChanged;
+            OriginTxtBox.TextChanged += OriginTxtBox_TextChanged;
+        }
+
+        private void TextBox_TextChanged(object sender, EventArgs e)
+        {
+            ApproveChangesBtn.Visible = true;
+        }
+        private void OriginTxtBox_TextChanged(object sender, EventArgs e)
+        {
+            ApproveChangesBtn.Visible = true;
+            OriginCountryLbl.Content = $"From {OriginTxtBox.Text}";
         }
 
         private void LoadProductData()
         {
             NameTxtBox.Text = product.Name;
-            DescriptionTxtBox.Text = product.Description;
+            DescriptionTxtBox.Text = product.Description.ToString();
             BrandTxtBox.Text = product.Brand;
             MadeOfTxtBox.Text = product.MadeOf;
-            SizeComboBox.DataSource = Enum.GetValues(typeof(Size));
-            SizeComboBox.SelectedItem = product.Size;
+            OriginTxtBox.Text = product.OriginCountry;
+            OriginCountryLbl.Content = $"From {product.OriginCountry}";
+            SizeLbl.Content = $"Size - {sizes[currentSizeIndex]}";
+            PriceNumeric.Value = product.Price;
+            ReleaseDatePicker.Value = product.ReleaseDate?.ToDateTime(new TimeOnly(0, 0)) ?? DateTime.Now;
 
             if (product is NewProduct newProduct)
-            {
-                ReleaseDatePicker.Visible = true;
-                ReleaseDatePicker.Value = newProduct.ReleaseDate?.ToDateTime(new TimeOnly(0, 0)) ?? DateTime.Now;
-                ConditionComboBox.Visible = false;
+            { 
+                ConditionLbl.Visible = false;
             }
             else if (product is VintageProduct vintageProduct)
             {
-                ConditionComboBox.Visible = true;
-                ConditionComboBox.DataSource = Enum.GetValues(typeof(Condition));
-                ConditionComboBox.SelectedItem = vintageProduct.Condition;
-                ReleaseDatePicker.Visible = false;
+                ConditionLbl.Visible = true;
+                ConditionLbl.Content = $"Condition - {conditions[currentConditionIndex]}";
             }
 
             if (product.Images != null && product.Images.Count > 0)
@@ -113,11 +148,12 @@ namespace Desktop_App.Products
                     id: product.Id,
                     name: NameTxtBox.Text,
                     brand: BrandTxtBox.Text,
-                    description: DescriptionTxtBox.Content,
+                    description: DescriptionTxtBox.Text,
                     madeOf: MadeOfTxtBox.Text,
-                    originCountry: product.OriginCountry,
-                    size: (Size)SizeComboBox.SelectedItem,
+                    originCountry: OriginTxtBox.Text,
+                    size: sizes[currentSizeIndex],
                     amountInStock: product.AmountInStock,
+                    price: PriceNumeric.Value,
                     tags: product.Tags,
                     images: product.Images,
                     releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
@@ -127,15 +163,16 @@ namespace Desktop_App.Products
             else if (product is VintageProduct)
             {
                 updatedProduct = new VintageProduct(
-                    condition: (Condition)ConditionComboBox.SelectedItem,
+                    condition: conditions[currentConditionIndex],
                     id: product.Id,
                     name: NameTxtBox.Text,
                     brand: BrandTxtBox.Text,
-                    description: DescriptionTxtBox.Content,
+                    description: DescriptionTxtBox.Text,
                     madeOf: MadeOfTxtBox.Text,
-                    originCountry: product.OriginCountry,
-                    size: (Size)SizeComboBox.SelectedItem,
+                    originCountry: OriginTxtBox.Text,
+                    size: sizes[currentSizeIndex],
                     amountInStock: product.AmountInStock,
+                    price: PriceNumeric.Value,
                     tags: product.Tags,
                     images: product.Images,
                     releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
@@ -160,5 +197,51 @@ namespace Desktop_App.Products
                 MessageBox.Show("An error occurred while saving changes: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void GoBackBtn_Click(object sender, EventArgs e)
+        {
+            GoBackToProducts?.Invoke();
+        }
+
+        private void DeleteUserBtn_Click(object sender, EventArgs e)
+        {
+            var result = MessageBox.Show(
+                "Are you sure you want to delete this product?",
+                "Confirm Deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                try
+                {
+                    productManager.DeleteProduct(product);
+                    MessageBox.Show("Product has been successfully deleted.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    GoBackToProducts?.Invoke();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("An error occurred while deleting the product: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void SizeLbl_Click(object sender, EventArgs e)
+        {
+            currentSizeIndex = (currentSizeIndex + 1) % sizes.Count;
+            SizeLbl.Content = $"Size - {sizes[currentSizeIndex]}";
+
+            ApproveChangesBtn.Visible = true;
+        }
+
+        private void ConditionLbl_Click(object sender, EventArgs e)
+        {
+            currentConditionIndex = (currentConditionIndex + 1) % conditions.Count;
+            ConditionLbl.Content = $"Condition - {conditions[currentConditionIndex]}";
+
+            ApproveChangesBtn.Visible = true;
+        }
+
     }
 }

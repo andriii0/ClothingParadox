@@ -161,13 +161,13 @@
             // 
             // ProductsPanel
             // 
-            ProductsPanel.Location = new Point(-4, 94);
+            ProductsPanel.Location = new Point(0, 94);
             ProductsPanel.Name = "ProductsPanel";
             ProductsPanel.OutlineThickness = 1F;
             ProductsPanel.PanelColor = Color.FromArgb(228, 228, 228);
             ProductsPanel.PanelOutlineColor = Color.FromArgb(228, 228, 228);
             ProductsPanel.Rounding = new Padding(8);
-            ProductsPanel.Size = new Size(914, 576);
+            ProductsPanel.Size = new Size(910, 573);
             ProductsPanel.TabIndex = 10;
             // 
             // ProductsForm
@@ -184,6 +184,7 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "ProductsForm";
             Text = "Employees";
+            Load += ProductsForm_Load;
             TopBarPanel.ResumeLayout(false);
             cuiBorder2.ResumeLayout(false);
             cuiBorder1.ResumeLayout(false);

@@ -24,6 +24,7 @@ namespace Desktop_App.Products
             InitializeComponent();
             this.product = product;
             LoadProductData();
+            pictureBox.SizeMode = PictureBoxSizeMode.Zoom;
         }
 
         private void LoadProductData()
@@ -32,23 +33,11 @@ namespace Desktop_App.Products
             {
                 LoadImage(product.Images[currentImageIndex]);
             }
-            else
-            {
-                MessageBox.Show("No images available for this product.");
-            }
         }
 
         private void LoadImage(string imageUrl)
         {
-            pictureBox.SizeMode = PictureBoxSizeMode.Zoom;
-            try
-            {
-                pictureBox.LoadAsync(imageUrl);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Could not load the image: " + ex.Message);
-            }
+            pictureBox.LoadAsync(imageUrl);
         }
 
         private void PrevImg_Click(object sender, EventArgs e)
@@ -71,6 +60,10 @@ namespace Desktop_App.Products
         {
             ProductClicked?.Invoke(product);
 
+        }
+
+        private void ProductUC_Load(object sender, EventArgs e)
+        {
         }
     }
 }
