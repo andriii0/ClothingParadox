@@ -18,9 +18,9 @@ namespace DAL
         private const string GET_PRODUCT_IMAGES = "SELECT * FROM ProductImages WHERE ProductId = @ProductId;";
         private const string ADD_PRODUCT_IMAGE = "INSERT INTO ProductImages (ProductId, ImageUrl) VALUES (@ProductId, @ImageUrl);";
 
-        public int? AddProduct(Product product)
+        public bool AddProduct(Product product)
         {
-            int? newProductId = null;
+            bool isAdded = false;
 
             try
             {
@@ -38,7 +38,6 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Price", product.Price);
                     cmd.Parameters.AddWithValue("@ReleaseDate", product.ReleaseDate.HasValue ? (object)product.ReleaseDate.Value.ToDateTime(TimeOnly.MinValue) : DBNull.Value);
 
-
                     if (product is VintageProduct vintageProduct)
                     {
                         cmd.Parameters.AddWithValue("@IsVintage", true);
@@ -49,10 +48,11 @@ namespace DAL
                     {
                         cmd.Parameters.AddWithValue("@IsVintage", false);
                         cmd.Parameters.AddWithValue("@Condition", DBNull.Value);
-                        cmd.Parameters.AddWithValue("@CollectionName", newProduct.collectionName ?? (object)DBNull.Value);
+                        cmd.Parameters.AddWithValue("@CollectionName", newProduct.CollectionName ?? (object)DBNull.Value);
                     }
 
-                    newProductId = (int?)cmd.ExecuteScalar();
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    isAdded = rowsAffected > 0;
                 }
             }
             catch (SqlException ex)
@@ -64,12 +64,12 @@ namespace DAL
                 CloseConnection();
             }
 
-            return newProductId;
+            return isAdded;
         }
 
-        public int? UpdateProduct(Product product)
+        public bool UpdateProduct(Product product)
         {
-            int? updatedProductId = null;
+            bool isUpdated = false;
 
             try
             {
@@ -98,11 +98,11 @@ namespace DAL
                     {
                         cmd.Parameters.AddWithValue("@IsVintage", false);
                         cmd.Parameters.AddWithValue("@Condition", DBNull.Value);
-                        cmd.Parameters.AddWithValue("@CollectionName", newProduct.collectionName ?? (object)DBNull.Value);
+                        cmd.Parameters.AddWithValue("@CollectionName", newProduct.CollectionName ?? (object)DBNull.Value);
                     }
 
                     int rowsAffected = cmd.ExecuteNonQuery();
-                    updatedProductId = rowsAffected > 0 ? product.Id : (int?)null;
+                    isUpdated = rowsAffected > 0;
                 }
             }
             catch (SqlException ex)
@@ -114,18 +114,20 @@ namespace DAL
                 CloseConnection();
             }
 
-            return updatedProductId;
+            return isUpdated;
         }
-
-        public void DeleteProduct(Product product)
+        public bool DeleteProduct(Product product)
         {
+            bool isDeleted = false;
+
             try
             {
                 using (SqlCommand cmd = GetCommand(DELETE_PRODUCT))
                 {
                     OpenConnection();
                     cmd.Parameters.AddWithValue("@Id", product.Id);
-                    cmd.ExecuteNonQuery();
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    isDeleted = rowsAffected > 0;
                 }
             }
             catch (SqlException ex)
@@ -136,8 +138,9 @@ namespace DAL
             {
                 CloseConnection();
             }
-        }
 
+            return isDeleted;
+        }
         public Product GetProductInfo(int id)
         {
             Product product = null;

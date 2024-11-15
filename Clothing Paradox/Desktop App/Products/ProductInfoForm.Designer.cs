@@ -41,6 +41,7 @@
             cuiBorder4 = new CuoreUI.Controls.cuiBorder();
             OriginCountryLbl = new CuoreUI.Controls.cuiLabel();
             cuiBorder2 = new CuoreUI.Controls.cuiBorder();
+            CollectionNameLbl = new CuoreUI.Controls.cuiLabel();
             ConditionLbl = new CuoreUI.Controls.cuiLabel();
             cuiBorder10 = new CuoreUI.Controls.cuiBorder();
             SizeLbl = new CuoreUI.Controls.cuiLabel();
@@ -65,6 +66,9 @@
             OriginTxtBox = new TextBox();
             cuiBorder12 = new CuoreUI.Controls.cuiBorder();
             DescriptionTxtBox = new RichTextBox();
+            IsVintageCheckBox = new CheckBox();
+            CollectionNameTxtBox = new TextBox();
+            CollectionBorder = new CuoreUI.Controls.cuiBorder();
             TopBarPanel.SuspendLayout();
             cuiBorder9.SuspendLayout();
             cuiBorder5.SuspendLayout();
@@ -82,6 +86,7 @@
             releaseBorder.SuspendLayout();
             cuiBorder8.SuspendLayout();
             cuiBorder12.SuspendLayout();
+            CollectionBorder.SuspendLayout();
             SuspendLayout();
             // 
             // TopBarPanel
@@ -275,6 +280,7 @@
             // 
             // cuiBorder2
             // 
+            cuiBorder2.Controls.Add(CollectionNameLbl);
             cuiBorder2.Controls.Add(ConditionLbl);
             cuiBorder2.Location = new Point(325, 607);
             cuiBorder2.Name = "cuiBorder2";
@@ -285,6 +291,19 @@
             cuiBorder2.Size = new Size(255, 57);
             cuiBorder2.TabIndex = 16;
             // 
+            // CollectionNameLbl
+            // 
+            CollectionNameLbl.BackColor = Color.Transparent;
+            CollectionNameLbl.Content = "collection\\ name";
+            CollectionNameLbl.Font = new Font("Segoe UI Black", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            CollectionNameLbl.ForeColor = Color.White;
+            CollectionNameLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
+            CollectionNameLbl.Location = new Point(4, 12);
+            CollectionNameLbl.Margin = new Padding(4, 3, 4, 3);
+            CollectionNameLbl.Name = "CollectionNameLbl";
+            CollectionNameLbl.Size = new Size(221, 36);
+            CollectionNameLbl.TabIndex = 31;
+            // 
             // ConditionLbl
             // 
             ConditionLbl.BackColor = Color.Transparent;
@@ -292,11 +311,11 @@
             ConditionLbl.Font = new Font("Segoe UI Black", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
             ConditionLbl.ForeColor = Color.White;
             ConditionLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            ConditionLbl.Location = new Point(17, 12);
+            ConditionLbl.Location = new Point(4, 12);
             ConditionLbl.Margin = new Padding(4, 3, 4, 3);
             ConditionLbl.Name = "ConditionLbl";
             ConditionLbl.Size = new Size(221, 36);
-            ConditionLbl.TabIndex = 30;
+            ConditionLbl.TabIndex = 33;
             ConditionLbl.Click += ConditionLbl_Click;
             // 
             // cuiBorder10
@@ -576,13 +595,13 @@
             // cuiBorder8
             // 
             cuiBorder8.Controls.Add(OriginTxtBox);
-            cuiBorder8.Location = new Point(465, 441);
+            cuiBorder8.Location = new Point(462, 441);
             cuiBorder8.Name = "cuiBorder8";
             cuiBorder8.OutlineThickness = 1F;
             cuiBorder8.PanelColor = Color.FromArgb(247, 247, 247);
             cuiBorder8.PanelOutlineColor = Color.FromArgb(247, 247, 247);
             cuiBorder8.Rounding = new Padding(15);
-            cuiBorder8.Size = new Size(297, 43);
+            cuiBorder8.Size = new Size(284, 43);
             cuiBorder8.TabIndex = 21;
             // 
             // OriginTxtBox
@@ -594,7 +613,7 @@
             OriginTxtBox.Location = new Point(3, 8);
             OriginTxtBox.Name = "OriginTxtBox";
             OriginTxtBox.PlaceholderText = "Origin country";
-            OriginTxtBox.Size = new Size(291, 32);
+            OriginTxtBox.Size = new Size(278, 32);
             OriginTxtBox.TabIndex = 1;
             // 
             // cuiBorder12
@@ -621,12 +640,50 @@
             DescriptionTxtBox.TabIndex = 0;
             DescriptionTxtBox.Text = "";
             // 
+            // IsVintageCheckBox
+            // 
+            IsVintageCheckBox.AutoSize = true;
+            IsVintageCheckBox.Font = new Font("Segoe UI Black", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            IsVintageCheckBox.ForeColor = Color.FromArgb(60, 60, 60);
+            IsVintageCheckBox.Location = new Point(749, 445);
+            IsVintageCheckBox.Name = "IsVintageCheckBox";
+            IsVintageCheckBox.Size = new Size(157, 36);
+            IsVintageCheckBox.TabIndex = 35;
+            IsVintageCheckBox.Text = "Is vintage?";
+            IsVintageCheckBox.UseVisualStyleBackColor = true;
+            // 
+            // CollectionNameTxtBox
+            // 
+            CollectionNameTxtBox.BackColor = Color.FromArgb(247, 247, 247);
+            CollectionNameTxtBox.BorderStyle = BorderStyle.None;
+            CollectionNameTxtBox.Font = new Font("Segoe UI", 18F);
+            CollectionNameTxtBox.ForeColor = Color.FromArgb(60, 60, 60);
+            CollectionNameTxtBox.Location = new Point(3, 8);
+            CollectionNameTxtBox.Name = "CollectionNameTxtBox";
+            CollectionNameTxtBox.PlaceholderText = "Collection name";
+            CollectionNameTxtBox.Size = new Size(291, 32);
+            CollectionNameTxtBox.TabIndex = 1;
+            // 
+            // CollectionBorder
+            // 
+            CollectionBorder.Controls.Add(CollectionNameTxtBox);
+            CollectionBorder.Location = new Point(462, 494);
+            CollectionBorder.Name = "CollectionBorder";
+            CollectionBorder.OutlineThickness = 1F;
+            CollectionBorder.PanelColor = Color.FromArgb(247, 247, 247);
+            CollectionBorder.PanelOutlineColor = Color.FromArgb(247, 247, 247);
+            CollectionBorder.Rounding = new Padding(15);
+            CollectionBorder.Size = new Size(297, 43);
+            CollectionBorder.TabIndex = 36;
+            // 
             // ProductInfoForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
+            Controls.Add(CollectionBorder);
+            Controls.Add(IsVintageCheckBox);
             Controls.Add(cuiBorder12);
             Controls.Add(cuiBorder8);
             Controls.Add(releaseBorder);
@@ -670,7 +727,10 @@
             cuiBorder8.ResumeLayout(false);
             cuiBorder8.PerformLayout();
             cuiBorder12.ResumeLayout(false);
+            CollectionBorder.ResumeLayout(false);
+            CollectionBorder.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -712,5 +772,9 @@
         private TextBox OriginTxtBox;
         private CuoreUI.Controls.cuiBorder cuiBorder12;
         private RichTextBox DescriptionTxtBox;
+        private CheckBox IsVintageCheckBox;
+        private TextBox CollectionNameTxtBox;
+        private CuoreUI.Controls.cuiBorder CollectionBorder;
+        private CuoreUI.Controls.cuiLabel CollectionNameLbl;
     }
 }

@@ -17,19 +17,19 @@ namespace BLLClassLibrary.Managers
             this.productDAL = productDAL;
         }
 
-        public int? AddProduct(Product product)
+        public bool AddProduct(Product product)
         {
             return productDAL.AddProduct(product);
         }
 
-        public int? UpdateProduct(Product product)
+        public bool UpdateProduct(Product product)
         {
             return productDAL.UpdateProduct(product);
         }
 
-        public void DeleteProduct(Product product)
+        public bool DeleteProduct(Product product)
         {
-            productDAL.DeleteProduct(product);
+            return productDAL.DeleteProduct(product);
         }
 
         public Product GetProductInfo(int id)

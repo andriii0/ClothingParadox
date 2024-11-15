@@ -63,13 +63,71 @@ namespace Desktop_App.Products
             MadeOfTxtBox.TextChanged += TextBox_TextChanged;
             ReleaseDatePicker.ValueChanged += TextBox_TextChanged;
             PriceNumeric.ValueChanged += TextBox_TextChanged;
+            CollectionNameTxtBox.TextChanged += TextBox_TextChanged;
             OriginTxtBox.TextChanged += OriginTxtBox_TextChanged;
+            IsVintageCheckBox.CheckedChanged += IsVintageCheckBox_CheckedChanged;
+
+            ConditionLbl.BringToFront();
+            CollectionNameLbl.SendToBack();
         }
+
+        private void IsVintageCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            if (IsVintageCheckBox.Checked && !(product is VintageProduct))
+            {
+                product = new VintageProduct(
+                    condition: conditions[currentConditionIndex],
+                    id: product.Id,
+                    name: product.Name,
+                    brand: product.Brand,
+                    description: product.Description,
+                    madeOf: product.MadeOf,
+                    originCountry: product.OriginCountry,
+                    size: product.Size,
+                    amountInStock: product.AmountInStock,
+                    price: product.Price,
+                    tags: product.Tags,
+                    images: product.Images,
+                    releaseDate: product.ReleaseDate
+                );
+
+                ConditionLbl.Visible = true;
+                ConditionLbl.Content = $"Condition - {conditions[currentConditionIndex]}";
+                CollectionNameTxtBox.Visible = false;
+                CollectionBorder.Visible = false;
+            }
+            else if (!IsVintageCheckBox.Checked && product is VintageProduct)
+            {
+                product = new NewProduct(
+                    collectionName: CollectionNameTxtBox.Text,
+                    id: product.Id,
+                    name: product.Name,
+                    brand: product.Brand,
+                    description: product.Description,
+                    madeOf: product.MadeOf,
+                    originCountry: product.OriginCountry,
+                    size: product.Size,
+                    amountInStock: product.AmountInStock,
+                    price: product.Price,
+                    tags: product.Tags,
+                    images: product.Images,
+                    releaseDate: product.ReleaseDate
+                );
+
+                ConditionLbl.Visible = false;
+                CollectionNameTxtBox.Visible = true;
+                CollectionBorder.Visible = true;
+            }
+
+            ApproveChangesBtn.Visible = true;
+        }
+
 
         private void TextBox_TextChanged(object sender, EventArgs e)
         {
             ApproveChangesBtn.Visible = true;
         }
+
         private void OriginTxtBox_TextChanged(object sender, EventArgs e)
         {
             ApproveChangesBtn.Visible = true;
@@ -89,25 +147,36 @@ namespace Desktop_App.Products
             ReleaseDatePicker.Value = product.ReleaseDate?.ToDateTime(new TimeOnly(0, 0)) ?? DateTime.Now;
 
             if (product is NewProduct newProduct)
-            { 
-                ConditionLbl.Visible = false;
+            {
+                ConditionLbl.Visible = false; 
+                CollectionNameLbl.Visible = true;
+                CollectionNameLbl.Content = $"Collection - {newProduct.CollectionName}";
+                CollectionNameTxtBox.Visible = true;
+                CollectionNameTxtBox.Text = newProduct.CollectionName;
+                CollectionBorder.Visible = true;
+                IsVintageCheckBox.Checked = false;
             }
             else if (product is VintageProduct vintageProduct)
             {
-                ConditionLbl.Visible = true;
+                ConditionLbl.Visible = true; 
                 ConditionLbl.Content = $"Condition - {conditions[currentConditionIndex]}";
+                IsVintageCheckBox.Checked = true;
+                CollectionNameTxtBox.Visible = false; 
+                CollectionBorder.Visible = false;
+            }
+            else
+            {
+                ConditionLbl.Visible = false;
+                CollectionNameLbl.Visible = false;
+                CollectionNameTxtBox.Visible = false;
+                CollectionBorder.Visible = false;
             }
 
             if (product.Images != null && product.Images.Count > 0)
             {
                 LoadImage(product.Images[currentImageIndex]);
             }
-            else
-            {
-                MessageBox.Show("No images available for this product.");
-            }
         }
-
         private void LoadImage(string imageUrl)
         {
             pictureBox.SizeMode = PictureBoxSizeMode.Zoom;
@@ -144,7 +213,7 @@ namespace Desktop_App.Products
             if (product is NewProduct)
             {
                 updatedProduct = new NewProduct(
-                    collectionName: null, //TODO later on
+                    collectionName: CollectionNameTxtBox.Text,
                     id: product.Id,
                     name: NameTxtBox.Text,
                     brand: BrandTxtBox.Text,
@@ -186,11 +255,17 @@ namespace Desktop_App.Products
 
             try
             {
-                productManager.UpdateProduct(updatedProduct);
-                MessageBox.Show("Product changes have been approved and saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (productManager.UpdateProduct(updatedProduct))
+                {
+                    MessageBox.Show("Product changes have been approved and saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                product = updatedProduct;
-                ApproveChangesBtn.Visible = false;
+                    product = updatedProduct;
+                    ApproveChangesBtn.Visible = false;
+                }
+                else
+                {
+                    MessageBox.Show("Product was not saved");
+                }
             }
             catch (Exception ex)
             {
@@ -237,10 +312,13 @@ namespace Desktop_App.Products
 
         private void ConditionLbl_Click(object sender, EventArgs e)
         {
-            currentConditionIndex = (currentConditionIndex + 1) % conditions.Count;
-            ConditionLbl.Content = $"Condition - {conditions[currentConditionIndex]}";
+            if (product is VintageProduct)
+            {
+                currentConditionIndex = (currentConditionIndex + 1) % conditions.Count;
+                ConditionLbl.Content = $"Condition - {conditions[currentConditionIndex]}";
 
-            ApproveChangesBtn.Visible = true;
+                ApproveChangesBtn.Visible = true;
+            }
         }
 
     }

@@ -9,9 +9,9 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
 {
     public interface IProductDAL
     {
-        int? AddProduct(Product product);
-        int? UpdateProduct(Product product);
-        void DeleteProduct(Product product);
+        bool AddProduct(Product product);
+        bool UpdateProduct(Product product);
+        bool DeleteProduct(Product product);
         Product GetProductInfo(int id);
         List<Product> GetAllProducts();
 
