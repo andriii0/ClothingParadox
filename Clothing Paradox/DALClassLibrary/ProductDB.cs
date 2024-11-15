@@ -41,7 +41,7 @@ namespace DAL
                     if (product is VintageProduct vintageProduct)
                     {
                         cmd.Parameters.AddWithValue("@IsVintage", true);
-                        cmd.Parameters.AddWithValue("@Condition", vintageProduct.Condition.ToString());
+                        cmd.Parameters.AddWithValue("@Condition", (int)vintageProduct.Condition);
                         cmd.Parameters.AddWithValue("@CollectionName", DBNull.Value);
                     }
                     else if (product is NewProduct newProduct)
@@ -91,7 +91,7 @@ namespace DAL
                     if (product is VintageProduct vintageProduct)
                     {
                         cmd.Parameters.AddWithValue("@IsVintage", true);
-                        cmd.Parameters.AddWithValue("@Condition", vintageProduct.Condition.ToString());
+                        cmd.Parameters.AddWithValue("@Condition", vintageProduct.Condition);
                         cmd.Parameters.AddWithValue("@CollectionName", DBNull.Value);
                     }
                     else if (product is NewProduct newProduct)
@@ -172,7 +172,8 @@ namespace DAL
 
                             if (isVintage)
                             {
-                                Condition condition = (Condition)Enum.Parse(typeof(Condition), reader["Condition"].ToString());
+                                string conditionString = reader["Condition"].ToString();
+                                Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
                                 product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), null);
                             }
                             else
@@ -228,9 +229,11 @@ namespace DAL
 
                             if (isVintage)
                             {
-                                Condition condition = (Condition)Enum.Parse(typeof(Condition), reader["Condition"].ToString());
+                                string conditionString = reader["Condition"].ToString();
+                                Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
                                 product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), null);
                             }
+
                             else
                             {
                                 string? collectionName = reader["CollectionName"].ToString();

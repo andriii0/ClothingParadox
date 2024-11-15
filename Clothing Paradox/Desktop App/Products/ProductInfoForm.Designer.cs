@@ -706,6 +706,7 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "ProductInfoForm";
             Text = "Employees";
+            Load += ProductInfoForm_Load;
             TopBarPanel.ResumeLayout(false);
             cuiBorder9.ResumeLayout(false);
             cuiBorder5.ResumeLayout(false);

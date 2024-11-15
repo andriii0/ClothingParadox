@@ -158,11 +158,11 @@ namespace Desktop_App
 
         private void GoBackFromProductInfo()
         {
-            if (productsForm == null)
-            {
+            //if (productsForm == null)
+            
                 productsForm = new ProductsForm(productManager, tagManager);
                 productsForm.ProductSelected += OnProductSelected;
-            }
+            
             buttonDesigner.ButtonDesign(productsForm, PnlNav, BtnUsers);
         }
 
