@@ -52,12 +52,10 @@ namespace BLLClassLibrary.Managers
 
             foreach (var product in products)
             {
-                // Проверяем, есть ли скидка для текущего продукта
                 var existingDiscount = discountManager.GetDiscountByProductId(product.Id);
 
                 if (product.AmountInStock < threshold && existingDiscount == null)
                 {
-                    // Создаём новую скидку
                     var discount = new Discount(
                         0,
                         "Low stock discount",
@@ -71,9 +69,8 @@ namespace BLLClassLibrary.Managers
                         throw new Exception($"Не удалось создать скидку для продукта {product.Name}.");
                     }
 
-                    // Применяем скидку к цене продукта
                     product.Price = discountManager.ApplyDiscount(discount, product.Price);
-                    UpdateProduct(product); // Сохраняем обновлённую цену продукта
+                    UpdateProduct(product); 
                 }
             }
         }

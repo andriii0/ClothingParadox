@@ -47,6 +47,7 @@
             SizeLbl = new CuoreUI.Controls.cuiLabel();
             cuiSeparator1 = new CuoreUI.Controls.cuiSeparator();
             cuiBorder1 = new CuoreUI.Controls.cuiBorder();
+            cuiLabel1 = new CuoreUI.Controls.cuiLabel();
             PriceNumeric = new NumericUpDown();
             Panel = new CuoreUI.Controls.cuiBorder();
             NextImg = new CuoreUI.Controls.cuiButton();
@@ -69,6 +70,9 @@
             IsVintageCheckBox = new CheckBox();
             CollectionNameTxtBox = new TextBox();
             CollectionBorder = new CuoreUI.Controls.cuiBorder();
+            cuiBorder13 = new CuoreUI.Controls.cuiBorder();
+            StockNumeric = new NumericUpDown();
+            cuiLabel2 = new CuoreUI.Controls.cuiLabel();
             TopBarPanel.SuspendLayout();
             cuiBorder9.SuspendLayout();
             cuiBorder5.SuspendLayout();
@@ -87,6 +91,8 @@
             cuiBorder8.SuspendLayout();
             cuiBorder12.SuspendLayout();
             CollectionBorder.SuspendLayout();
+            cuiBorder13.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)StockNumeric).BeginInit();
             SuspendLayout();
             // 
             // TopBarPanel
@@ -294,7 +300,7 @@
             // CollectionNameLbl
             // 
             CollectionNameLbl.BackColor = Color.Transparent;
-            CollectionNameLbl.Content = "collection\\ name";
+            CollectionNameLbl.Content = "Сollection\\ name";
             CollectionNameLbl.Font = new Font("Segoe UI Black", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
             CollectionNameLbl.ForeColor = Color.White;
             CollectionNameLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
@@ -358,27 +364,43 @@
             // 
             // cuiBorder1
             // 
+            cuiBorder1.Controls.Add(cuiLabel1);
             cuiBorder1.Controls.Add(PriceNumeric);
             cuiBorder1.ForeColor = Color.FromArgb(60, 60, 60);
-            cuiBorder1.Location = new Point(236, 543);
+            cuiBorder1.Location = new Point(236, 546);
             cuiBorder1.Name = "cuiBorder1";
             cuiBorder1.OutlineThickness = 1F;
             cuiBorder1.PanelColor = Color.FromArgb(247, 247, 247);
             cuiBorder1.PanelOutlineColor = Color.FromArgb(247, 247, 247);
             cuiBorder1.Rounding = new Padding(15);
-            cuiBorder1.Size = new Size(217, 47);
+            cuiBorder1.Size = new Size(217, 44);
             cuiBorder1.TabIndex = 20;
+            // 
+            // cuiLabel1
+            // 
+            cuiLabel1.BackColor = Color.Transparent;
+            cuiLabel1.Content = "\\$";
+            cuiLabel1.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            cuiLabel1.ForeColor = Color.FromArgb(60, 60, 60);
+            cuiLabel1.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
+            cuiLabel1.Location = new Point(177, 3);
+            cuiLabel1.Margin = new Padding(4, 3, 4, 3);
+            cuiLabel1.Name = "cuiLabel1";
+            cuiLabel1.Size = new Size(34, 35);
+            cuiLabel1.TabIndex = 38;
             // 
             // PriceNumeric
             // 
             PriceNumeric.BackColor = Color.FromArgb(247, 247, 247);
             PriceNumeric.BorderStyle = BorderStyle.None;
+            PriceNumeric.DecimalPlaces = 2;
             PriceNumeric.Font = new Font("Segoe UI", 18F);
             PriceNumeric.ForeColor = Color.FromArgb(60, 60, 60);
-            PriceNumeric.Location = new Point(8, 9);
+            PriceNumeric.Location = new Point(3, 3);
             PriceNumeric.Name = "PriceNumeric";
-            PriceNumeric.Size = new Size(196, 35);
+            PriceNumeric.Size = new Size(167, 35);
             PriceNumeric.TabIndex = 0;
+            PriceNumeric.ValueChanged += PriceNumeric_ValueChanged;
             // 
             // Panel
             // 
@@ -577,7 +599,7 @@
             ReleaseDatePicker.Font = new Font("Segoe UI", 18F);
             ReleaseDatePicker.Location = new Point(13, 3);
             ReleaseDatePicker.Name = "ReleaseDatePicker";
-            ReleaseDatePicker.Size = new Size(271, 39);
+            ReleaseDatePicker.Size = new Size(243, 39);
             ReleaseDatePicker.TabIndex = 13;
             // 
             // releaseBorder
@@ -589,7 +611,7 @@
             releaseBorder.PanelColor = Color.FromArgb(247, 247, 247);
             releaseBorder.PanelOutlineColor = Color.FromArgb(247, 247, 247);
             releaseBorder.Rounding = new Padding(15);
-            releaseBorder.Size = new Size(300, 43);
+            releaseBorder.Size = new Size(272, 43);
             releaseBorder.TabIndex = 31;
             // 
             // cuiBorder8
@@ -601,7 +623,7 @@
             cuiBorder8.PanelColor = Color.FromArgb(247, 247, 247);
             cuiBorder8.PanelOutlineColor = Color.FromArgb(247, 247, 247);
             cuiBorder8.Rounding = new Padding(15);
-            cuiBorder8.Size = new Size(284, 43);
+            cuiBorder8.Size = new Size(256, 43);
             cuiBorder8.TabIndex = 21;
             // 
             // OriginTxtBox
@@ -613,7 +635,7 @@
             OriginTxtBox.Location = new Point(3, 8);
             OriginTxtBox.Name = "OriginTxtBox";
             OriginTxtBox.PlaceholderText = "Origin country";
-            OriginTxtBox.Size = new Size(278, 32);
+            OriginTxtBox.Size = new Size(250, 32);
             OriginTxtBox.TabIndex = 1;
             // 
             // cuiBorder12
@@ -645,7 +667,7 @@
             IsVintageCheckBox.AutoSize = true;
             IsVintageCheckBox.Font = new Font("Segoe UI Black", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
             IsVintageCheckBox.ForeColor = Color.FromArgb(60, 60, 60);
-            IsVintageCheckBox.Location = new Point(749, 445);
+            IsVintageCheckBox.Location = new Point(740, 392);
             IsVintageCheckBox.Name = "IsVintageCheckBox";
             IsVintageCheckBox.Size = new Size(157, 36);
             IsVintageCheckBox.TabIndex = 35;
@@ -661,7 +683,7 @@
             CollectionNameTxtBox.Location = new Point(3, 8);
             CollectionNameTxtBox.Name = "CollectionNameTxtBox";
             CollectionNameTxtBox.PlaceholderText = "Collection name";
-            CollectionNameTxtBox.Size = new Size(291, 32);
+            CollectionNameTxtBox.Size = new Size(253, 32);
             CollectionNameTxtBox.TabIndex = 1;
             // 
             // CollectionBorder
@@ -673,8 +695,46 @@
             CollectionBorder.PanelColor = Color.FromArgb(247, 247, 247);
             CollectionBorder.PanelOutlineColor = Color.FromArgb(247, 247, 247);
             CollectionBorder.Rounding = new Padding(15);
-            CollectionBorder.Size = new Size(297, 43);
+            CollectionBorder.Size = new Size(259, 43);
             CollectionBorder.TabIndex = 36;
+            // 
+            // cuiBorder13
+            // 
+            cuiBorder13.Controls.Add(StockNumeric);
+            cuiBorder13.ForeColor = Color.FromArgb(60, 60, 60);
+            cuiBorder13.Location = new Point(727, 494);
+            cuiBorder13.Name = "cuiBorder13";
+            cuiBorder13.OutlineThickness = 1F;
+            cuiBorder13.PanelColor = Color.FromArgb(247, 247, 247);
+            cuiBorder13.PanelOutlineColor = Color.FromArgb(247, 247, 247);
+            cuiBorder13.Rounding = new Padding(15);
+            cuiBorder13.Size = new Size(165, 43);
+            cuiBorder13.TabIndex = 21;
+            // 
+            // StockNumeric
+            // 
+            StockNumeric.BackColor = Color.FromArgb(247, 247, 247);
+            StockNumeric.BorderStyle = BorderStyle.None;
+            StockNumeric.Font = new Font("Segoe UI", 18F);
+            StockNumeric.ForeColor = Color.FromArgb(60, 60, 60);
+            StockNumeric.Location = new Point(13, 5);
+            StockNumeric.Name = "StockNumeric";
+            StockNumeric.Size = new Size(139, 35);
+            StockNumeric.TabIndex = 0;
+            StockNumeric.ValueChanged += StockNumeric_ValueChanged;
+            // 
+            // cuiLabel2
+            // 
+            cuiLabel2.BackColor = Color.Transparent;
+            cuiLabel2.Content = "Amount\\ in\\ stock";
+            cuiLabel2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            cuiLabel2.ForeColor = Color.FromArgb(60, 60, 60);
+            cuiLabel2.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
+            cuiLabel2.Location = new Point(736, 470);
+            cuiLabel2.Margin = new Padding(4, 3, 4, 3);
+            cuiLabel2.Name = "cuiLabel2";
+            cuiLabel2.Size = new Size(152, 18);
+            cuiLabel2.TabIndex = 37;
             // 
             // ProductInfoForm
             // 
@@ -682,6 +742,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
+            Controls.Add(cuiLabel2);
+            Controls.Add(cuiBorder13);
             Controls.Add(CollectionBorder);
             Controls.Add(IsVintageCheckBox);
             Controls.Add(cuiBorder12);
@@ -730,6 +792,8 @@
             cuiBorder12.ResumeLayout(false);
             CollectionBorder.ResumeLayout(false);
             CollectionBorder.PerformLayout();
+            cuiBorder13.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)StockNumeric).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -777,5 +841,9 @@
         private TextBox CollectionNameTxtBox;
         private CuoreUI.Controls.cuiBorder CollectionBorder;
         private CuoreUI.Controls.cuiLabel CollectionNameLbl;
+        private CuoreUI.Controls.cuiBorder cuiBorder13;
+        private NumericUpDown StockNumeric;
+        private CuoreUI.Controls.cuiLabel cuiLabel1;
+        private CuoreUI.Controls.cuiLabel cuiLabel2;
     }
 }

@@ -64,6 +64,7 @@ namespace Desktop_App.Products
             CollectionNameTxtBox.TextChanged += CollectionNameTxtBox_TextChanged;
             OriginTxtBox.TextChanged += OriginTxtBox_TextChanged;
             IsVintageCheckBox.CheckedChanged += IsVintageCheckBox_CheckedChanged;
+            StockNumeric.ValueChanged += StockNumeric_ValueChanged;
 
             ConditionLbl.BringToFront();
             CollectionNameLbl.SendToBack();
@@ -149,6 +150,7 @@ namespace Desktop_App.Products
             SizeLbl.Content = $"Size - {sizes[currentSizeIndex]}";
             PriceNumeric.Value = product.Price;
             ReleaseDatePicker.Value = product.ReleaseDate?.ToDateTime(new TimeOnly(0, 0)) ?? DateTime.Now;
+            StockNumeric.Value = product.AmountInStock;
 
             if (product is NewProduct newProduct)
             {
@@ -225,7 +227,7 @@ namespace Desktop_App.Products
                     madeOf: MadeOfTxtBox.Text,
                     originCountry: OriginTxtBox.Text,
                     size: sizes[currentSizeIndex],
-                    amountInStock: product.AmountInStock,
+                    amountInStock: (int)StockNumeric.Value,
                     price: PriceNumeric.Value,
                     tags: product.Tags,
                     images: product.Images,
@@ -244,7 +246,7 @@ namespace Desktop_App.Products
                     madeOf: MadeOfTxtBox.Text,
                     originCountry: OriginTxtBox.Text,
                     size: sizes[currentSizeIndex],
-                    amountInStock: product.AmountInStock,
+                    amountInStock: (int)StockNumeric.Value,
                     price: PriceNumeric.Value,
                     tags: product.Tags,
                     images: product.Images,
@@ -329,5 +331,16 @@ namespace Desktop_App.Products
         {
             LoadProductData();
         }
+
+        private void PriceNumeric_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void StockNumeric_ValueChanged(object sender, EventArgs e)
+        {
+            ApproveChangesBtn.Visible = true;
+        }
+
     }
 }
