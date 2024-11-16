@@ -1,0 +1,194 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using BLLClassLibrary.Entities;
+using BLLClassLibrary.Enums;
+using BLLClassLibrary.Managers;
+using Size = BLLClassLibrary.Enums.Size;
+
+
+namespace Desktop_App.Products
+{
+    public partial class ProductCreateForm : Form
+    {
+        private readonly ProductManager productManager;
+        private readonly TagManager tagManager;
+
+        private List<Size> sizes;
+        private List<Condition> conditions;
+
+        private int currentImageIndex = 0;
+        private int currentSizeIndex = 0;
+        private int currentConditionIndex = 0;
+
+        public event Action GoBackToProducts;
+
+        public ProductCreateForm(ProductManager productManager, TagManager tagManager)
+        {
+            InitializeComponent();
+            this.productManager = productManager;
+            this.tagManager = tagManager;
+
+            sizes = Enum.GetValues(typeof(Size)).Cast<Size>().ToList();
+            conditions = Enum.GetValues(typeof(Condition)).Cast<Condition>().ToList();
+
+            ApproveChangesBtn.Visible = false;
+            SetupEventHandlers();
+
+            // Инициализация начальных значений
+            InitializeForm();
+        }
+
+        private void SetupEventHandlers()
+        {
+            NameTxtBox.TextChanged += TextBox_TextChanged;
+            DescriptionTxtBox.TextChanged += TextBox_TextChanged;
+            BrandTxtBox.TextChanged += TextBox_TextChanged;
+            MadeOfTxtBox.TextChanged += TextBox_TextChanged;
+            ReleaseDatePicker.ValueChanged += TextBox_TextChanged;
+            PriceNumeric.ValueChanged += TextBox_TextChanged;
+            CollectionNameTxtBox.TextChanged += TextBox_TextChanged;
+            OriginTxtBox.TextChanged += TextBox_TextChanged;
+            IsVintageCheckBox.CheckedChanged += IsVintageCheckBox_CheckedChanged;
+            StockNumeric.ValueChanged += TextBox_TextChanged;
+
+            SizeLbl.Click += SizeLbl_Click;
+            ConditionLbl.Click += ConditionLbl_Click;
+        }
+
+        private void InitializeForm()
+        {
+            // Устанавливаем значения по умолчанию
+            NameTxtBox.Text = string.Empty;
+            DescriptionTxtBox.Text = string.Empty;
+            BrandTxtBox.Text = string.Empty;
+            MadeOfTxtBox.Text = string.Empty;
+            OriginTxtBox.Text = string.Empty;
+            CollectionNameTxtBox.Text = string.Empty;
+
+            ReleaseDatePicker.Value = DateTime.Now;
+            PriceNumeric.Value = 0;
+            StockNumeric.Value = 0;
+
+            currentSizeIndex = 0;
+            SizeLbl.Content = $"Size - {sizes[currentSizeIndex]}";
+
+            currentConditionIndex = 0;
+            ConditionLbl.Content = $"Condition - {conditions[currentConditionIndex]}";
+
+            CollectionNameTxtBox.Visible = true;
+            ConditionLbl.Visible = false;
+        }
+
+        private void TextBox_TextChanged(object sender, EventArgs e)
+        {
+            ApproveChangesBtn.Visible = true;
+        }
+
+        private void IsVintageCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            if (IsVintageCheckBox.Checked)
+            {
+                ConditionLbl.Visible = true;
+                CollectionNameTxtBox.Visible = false;
+            }
+            else
+            {
+                ConditionLbl.Visible = false;
+                CollectionNameTxtBox.Visible = true;
+            }
+
+            ApproveChangesBtn.Visible = true;
+        }
+
+        private void SizeLbl_Click(object sender, EventArgs e)
+        {
+            currentSizeIndex = (currentSizeIndex + 1) % sizes.Count;
+            SizeLbl.Content = $"Size - {sizes[currentSizeIndex]}";
+
+            ApproveChangesBtn.Visible = true;
+        }
+
+        private void ConditionLbl_Click(object sender, EventArgs e)
+        {
+            if (IsVintageCheckBox.Checked)
+            {
+                currentConditionIndex = (currentConditionIndex + 1) % conditions.Count;
+                ConditionLbl.Content = $"Condition - {conditions[currentConditionIndex]}";
+
+                ApproveChangesBtn.Visible = true;
+            }
+        }
+
+        private void ApproveChangesBtn_Click(object sender, EventArgs e)
+        {
+            Product newProduct;
+
+            if (IsVintageCheckBox.Checked)
+            {
+                newProduct = new VintageProduct(
+                    condition: conditions[currentConditionIndex],
+                    id: 0, 
+                    name: NameTxtBox.Text,
+                    brand: BrandTxtBox.Text,
+                    description: DescriptionTxtBox.Text,
+                    madeOf: MadeOfTxtBox.Text,
+                    originCountry: OriginTxtBox.Text,
+                    size: sizes[currentSizeIndex],
+                    amountInStock: (int)StockNumeric.Value,
+                    price: PriceNumeric.Value,
+                    tags: new List<Tag>(), 
+                    images: new List<string>(), 
+                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
+                );
+            }
+            else
+            {
+                newProduct = new NewProduct(
+                    collectionName: CollectionNameTxtBox.Text,
+                    id: 0,
+                    name: NameTxtBox.Text,
+                    brand: BrandTxtBox.Text,
+                    description: DescriptionTxtBox.Text,
+                    madeOf: MadeOfTxtBox.Text,
+                    originCountry: OriginTxtBox.Text,
+                    size: sizes[currentSizeIndex],
+                    amountInStock: (int)StockNumeric.Value,
+                    price: PriceNumeric.Value,
+                    tags: new List<Tag>(),
+                    images: new List<string>(),
+                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
+                );
+            }
+
+            try
+            {
+                if (productManager.AddProduct(newProduct))
+                {
+                    MessageBox.Show("New product has been successfully created.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    GoBackToProducts?.Invoke();
+                }
+                else
+                {
+                    MessageBox.Show("Failed to create the product.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while creating the product: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void GoBackBtn_Click(object sender, EventArgs e)
+        {
+            GoBackToProducts?.Invoke();
+        }
+    }
+}
