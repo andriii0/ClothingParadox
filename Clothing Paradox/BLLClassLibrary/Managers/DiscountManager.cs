@@ -5,16 +5,19 @@ using System.Text;
 using System.Threading.Tasks;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Interfaces.DALInterfaces;
+using BLLClassLibrary.Strategies;
 
 namespace BLLClassLibrary.Managers
 {
     public class DiscountManager
     {
         private IDiscountDAL discountDAL;
+        private DiscountStrategyFactory strategyFactory;
 
         public DiscountManager(IDiscountDAL discountDAL)
         {
             this.discountDAL = discountDAL;
+            this.strategyFactory = new DiscountStrategyFactory();
         }
 
         public bool CreateDiscount(Discount discount)
@@ -34,9 +37,8 @@ namespace BLLClassLibrary.Managers
 
         public decimal ApplyDiscount(Discount discount, decimal totalAmount)
         {
-            return discount.IsPercentage
-                ? totalAmount - (totalAmount * discount.Value / 100)
-                : totalAmount - discount.Value;
+            var strategy = strategyFactory.GetStrategy(discount);
+            return strategy.ApplyDiscount(totalAmount, discount);
         }
 
         public Discount? GetDiscountById(int id)
@@ -48,11 +50,11 @@ namespace BLLClassLibrary.Managers
         {
             return discountDAL.GetAllDiscounts();
         }
+
         public Discount? GetDiscountByProductId(int productId)
         {
             return discountDAL.GetDiscountByProductId(productId);
         }
-
     }
 }
 

@@ -66,7 +66,7 @@ namespace BLLClassLibrary.Managers
 
                     if (!discountManager.CreateDiscount(discount))
                     {
-                        throw new Exception($"Не удалось создать скидку для продукта {product.Name}.");
+                        throw new Exception($"Could not create discount for:  {product.Name}.");
                     }
 
                     product.Price = discountManager.ApplyDiscount(discount, product.Price);
