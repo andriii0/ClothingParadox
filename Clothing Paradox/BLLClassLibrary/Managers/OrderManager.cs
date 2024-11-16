@@ -11,19 +11,25 @@ namespace BLLClassLibrary.Managers
     public class OrderManager
     {
         private IOrderDAL orderDAL;
-        public OrderManager(IOrderDAL orderDAL)
+        private DiscountManager discountManager;
+
+        public OrderManager(IOrderDAL orderDAL, DiscountManager discountManager)
         {
             this.orderDAL = orderDAL;
+            this.discountManager = discountManager;
         }
 
-        public void AddOrder(Order order, User user)
+        public void AddOrder(Order order, User user, int? discountId = null)
         {
+            Discount? discount = discountManager.GetDiscountById(discountId.Value);
             orderDAL.AddOrder(order, user);
         }
+
         public void UpdateOrder(Order order)
         {
             orderDAL.UpdateOrder(order);
         }
+
         public void DeleteOrder(Order order)
         {
             orderDAL.DeleteOrder(order);
@@ -31,8 +37,11 @@ namespace BLLClassLibrary.Managers
 
         public string GetOrderInfo(int id)
         {
-            string info = orderDAL.GetOrderInfo(id);
-            return info;
+            return orderDAL.GetOrderInfo(id);
+        }
+        public decimal CalculateTotal(Order order)
+        { 
+            return order.Products.Sum(p => p.Price); ;
         }
     }
 }

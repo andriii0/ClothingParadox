@@ -17,10 +17,15 @@ namespace Desktop_App
             // see https://aka.ms/applicationconfiguration.
             IUserDAL userDal = new UserDB();
             UserManager userManager = new UserManager(userDal);
+            IDiscountDAL discountDal = new DiscountDB();
+            DiscountManager discountManager = new DiscountManager(discountDal);
             IProductDAL productDal = new ProductDB();
-            ProductManager productManager = new ProductManager(productDal);
+            ProductManager productManager = new ProductManager(productDal, discountManager);
             ITagDAL tagDal = new TagDB();
             TagManager tagManager = new TagManager(tagDal);
+
+            //algorithm call
+            productManager.ApplyDiscountForLowStockProducts(5, 10, true);
 
             ApplicationConfiguration.Initialize();
             Application.Run(new LoginForm(userManager, productManager, tagManager));

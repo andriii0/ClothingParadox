@@ -14,7 +14,7 @@ namespace BLLClassLibrary.Entities
         public string OriginCountry { get; private set; }
         public Size Size { get; private set; }
         public int AmountInStock { get; private set; }
-        public decimal Price { get; private set; }
+        public decimal Price { get; set; } //setter is public due to possibility of a discount
         public List<Tag>? Tags { get; private set; }
         public List<string>? Images { get; set; }
         public DateOnly? ReleaseDate { get; private set; }

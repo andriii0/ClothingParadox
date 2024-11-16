@@ -174,7 +174,7 @@ namespace DAL
                             {
                                 string conditionString = reader["Condition"].ToString();
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
-                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), null);
+                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
                             }
                             else
                             {
@@ -231,7 +231,7 @@ namespace DAL
                             {
                                 string conditionString = reader["Condition"].ToString();
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
-                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), null);
+                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
                             }
 
                             else
