@@ -1,5 +1,7 @@
+using BLLClassLibrary.Interfaces.BLLInterfaces;
 using BLLClassLibrary.Interfaces.DALInterfaces;
 using BLLClassLibrary.Managers;
+using BLLClassLibrary.Strategies;
 using DAL;
 using DALClassLibrary;
 
@@ -17,8 +19,9 @@ namespace Desktop_App
             // see https://aka.ms/applicationconfiguration.
             IUserDAL userDal = new UserDB();
             UserManager userManager = new UserManager(userDal);
+            IDiscountStrategy discountStrategy = new PercentageDiscountStrategy();
             IDiscountDAL discountDal = new DiscountDB();
-            DiscountManager discountManager = new DiscountManager(discountDal);
+            DiscountManager discountManager = new DiscountManager(discountDal, discountStrategy);
             IProductDAL productDal = new ProductDB();
             ProductManager productManager = new ProductManager(productDal, discountManager);
             ITagDAL tagDal = new TagDB();

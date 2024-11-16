@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BLLClassLibrary.Entities;
+using BLLClassLibrary.Interfaces.BLLInterfaces;
 using BLLClassLibrary.Interfaces.DALInterfaces;
 using BLLClassLibrary.Strategies;
 
@@ -12,12 +13,12 @@ namespace BLLClassLibrary.Managers
     public class DiscountManager
     {
         private IDiscountDAL discountDAL;
-        private DiscountStrategyFactory strategyFactory;
+        private IDiscountStrategy discountStrategy;
 
-        public DiscountManager(IDiscountDAL discountDAL)
+        public DiscountManager(IDiscountDAL discountDAL, IDiscountStrategy discountStrategy)
         {
             this.discountDAL = discountDAL;
-            this.strategyFactory = new DiscountStrategyFactory();
+            this.discountStrategy = discountStrategy; 
         }
 
         public bool CreateDiscount(Discount discount)
@@ -37,8 +38,8 @@ namespace BLLClassLibrary.Managers
 
         public decimal ApplyDiscount(Discount discount, decimal totalAmount)
         {
-            var strategy = strategyFactory.GetStrategy(discount);
-            return strategy.ApplyDiscount(totalAmount, discount);
+            return discountStrategy.ApplyDiscount(totalAmount, discount); 
+
         }
 
         public Discount? GetDiscountById(int id)
