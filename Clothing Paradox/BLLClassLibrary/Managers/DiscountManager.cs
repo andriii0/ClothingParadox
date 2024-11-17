@@ -13,12 +13,12 @@ namespace BLLClassLibrary.Managers
     public class DiscountManager
     {
         private IDiscountDAL discountDAL;
-        private IDiscountStrategy discountStrategy;
+        private DiscountStrategyFactory discountStrategyFactory;
 
-        public DiscountManager(IDiscountDAL discountDAL, IDiscountStrategy discountStrategy)
+        public DiscountManager(IDiscountDAL discountDAL, DiscountStrategyFactory discountStrategyFactory)
         {
             this.discountDAL = discountDAL;
-            this.discountStrategy = discountStrategy; 
+            this.discountStrategyFactory = discountStrategyFactory; 
         }
 
         public bool CreateDiscount(Discount discount)
@@ -38,8 +38,8 @@ namespace BLLClassLibrary.Managers
 
         public decimal ApplyDiscount(Discount discount, decimal totalAmount)
         {
-            return discountStrategy.ApplyDiscount(totalAmount, discount); 
-
+            var strategy = discountStrategyFactory.GetStrategy(discount);
+            return strategy.ApplyDiscount(totalAmount, discount);
         }
 
         public Discount? GetDiscountById(int id)

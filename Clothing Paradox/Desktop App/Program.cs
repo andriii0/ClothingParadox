@@ -19,9 +19,9 @@ namespace Desktop_App
             // see https://aka.ms/applicationconfiguration.
             IUserDAL userDal = new UserDB();
             UserManager userManager = new UserManager(userDal);
-            IDiscountStrategy discountStrategy = new PercentageDiscountStrategy();
+            DiscountStrategyFactory discountStrategyFactory = new DiscountStrategyFactory();
             IDiscountDAL discountDal = new DiscountDB();
-            DiscountManager discountManager = new DiscountManager(discountDal, discountStrategy);
+            DiscountManager discountManager = new DiscountManager(discountDal, discountStrategyFactory);
             IProductDAL productDal = new ProductDB();
             ProductManager productManager = new ProductManager(productDal, discountManager);
             ITagDAL tagDal = new TagDB();
