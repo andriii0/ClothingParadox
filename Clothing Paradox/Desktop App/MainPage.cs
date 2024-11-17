@@ -162,7 +162,8 @@ namespace Desktop_App
             
                 productsForm = new ProductsForm(productManager, tagManager);
                 productsForm.ProductSelected += OnProductSelected;
-            
+                productsForm.CreateProduct += CreateProduct;
+
             buttonDesigner.ButtonDesign(productsForm, PnlNav, BtnUsers);
         }
 
@@ -180,6 +181,14 @@ namespace Desktop_App
             {
                 MessageBox.Show("You don`t have rights to create users!");
             }
+        }
+
+        private void CreateProduct()
+        {
+            ProductCreateForm productCreateForm = new ProductCreateForm(productManager, tagManager);
+            productCreateForm.GoBackToProducts += GoBackFromProductInfo;
+
+            buttonDesigner.ButtonDesign(productCreateForm, PnlNav, BtnUsers);
         }
 
         private void LogOutBtn_Click(object sender, EventArgs e)

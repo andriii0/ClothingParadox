@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
+using Size = System.Drawing.Size;
 
 
 namespace Desktop_App.Users
@@ -66,6 +67,7 @@ namespace Desktop_App.Users
 
                 UsersPanel.Controls.Add(userControl);
             }
+            UsersPanel.AutoScrollMinSize = new Size(UsersPanel.Width, yOffset);
         }
 
         private void OnUserClicked(User user)

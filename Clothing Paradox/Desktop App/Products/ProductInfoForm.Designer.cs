@@ -660,7 +660,7 @@
             DescriptionTxtBox.Name = "DescriptionTxtBox";
             DescriptionTxtBox.Size = new Size(342, 260);
             DescriptionTxtBox.TabIndex = 0;
-            DescriptionTxtBox.Text = "";
+            DescriptionTxtBox.Text = "Description";
             // 
             // IsVintageCheckBox
             // 

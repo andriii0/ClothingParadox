@@ -58,7 +58,7 @@
             releaseBorder = new CuoreUI.Controls.cuiBorder();
             PriceNumeric = new NumericUpDown();
             GoBackBtn = new CuoreUI.Controls.cuiPictureBox();
-            ApproveChangesBtn = new CuoreUI.Controls.cuiButton();
+            ApproveBtn = new CuoreUI.Controls.cuiButton();
             cuiBorder5 = new CuoreUI.Controls.cuiBorder();
             NameTxtBox = new TextBox();
             cuiLabel1 = new CuoreUI.Controls.cuiLabel();
@@ -264,6 +264,8 @@
             // pictureBox
             // 
             pictureBox.BackColor = Color.FromArgb(247, 247, 247);
+            pictureBox.BackgroundImage = Properties.Resources.general_img_portrait;
+            pictureBox.BackgroundImageLayout = ImageLayout.Zoom;
             pictureBox.Location = new Point(8, 9);
             pictureBox.Name = "pictureBox";
             pictureBox.Size = new Size(412, 205);
@@ -414,7 +416,7 @@
             DescriptionTxtBox.Name = "DescriptionTxtBox";
             DescriptionTxtBox.Size = new Size(342, 260);
             DescriptionTxtBox.TabIndex = 0;
-            DescriptionTxtBox.Text = "";
+            DescriptionTxtBox.Text = "Description";
             // 
             // IsVintageCheckBox
             // 
@@ -513,37 +515,39 @@
             GoBackBtn.Name = "GoBackBtn";
             GoBackBtn.Size = new Size(46, 39);
             GoBackBtn.TabIndex = 52;
+            GoBackBtn.Click += GoBackBtn_Click;
             // 
-            // ApproveChangesBtn
+            // ApproveBtn
             // 
-            ApproveChangesBtn.CheckButton = false;
-            ApproveChangesBtn.Checked = false;
-            ApproveChangesBtn.CheckedBackground = Color.FromArgb(52, 153, 106);
-            ApproveChangesBtn.CheckedImageTint = Color.White;
-            ApproveChangesBtn.CheckedOutline = Color.FromArgb(52, 153, 106);
-            ApproveChangesBtn.Content = "Approve changes";
-            ApproveChangesBtn.Font = new Font("Segoe UI Black", 24F, FontStyle.Bold);
-            ApproveChangesBtn.ForeColor = Color.White;
-            ApproveChangesBtn.HoverBackground = Color.FromArgb(82, 183, 136);
-            ApproveChangesBtn.HoveredImageTint = Color.White;
-            ApproveChangesBtn.HoverOutline = Color.Empty;
-            ApproveChangesBtn.Image = Properties.Resources.icons8_checked_501;
-            ApproveChangesBtn.ImageAutoCenter = true;
-            ApproveChangesBtn.ImageExpand = new Point(0, 0);
-            ApproveChangesBtn.ImageOffset = new Point(0, 0);
-            ApproveChangesBtn.ImageTint = Color.White;
-            ApproveChangesBtn.Location = new Point(464, 544);
-            ApproveChangesBtn.Name = "ApproveChangesBtn";
-            ApproveChangesBtn.NormalBackground = Color.FromArgb(82, 183, 136);
-            ApproveChangesBtn.NormalOutline = Color.Empty;
-            ApproveChangesBtn.OutlineThickness = 1.6F;
-            ApproveChangesBtn.PressedBackground = Color.FromArgb(52, 153, 106);
-            ApproveChangesBtn.PressedImageTint = Color.White;
-            ApproveChangesBtn.PressedOutline = Color.Empty;
-            ApproveChangesBtn.Rounding = new Padding(8);
-            ApproveChangesBtn.Size = new Size(432, 47);
-            ApproveChangesBtn.TabIndex = 51;
-            ApproveChangesBtn.TextOffset = new Point(0, 0);
+            ApproveBtn.CheckButton = false;
+            ApproveBtn.Checked = false;
+            ApproveBtn.CheckedBackground = Color.FromArgb(52, 153, 106);
+            ApproveBtn.CheckedImageTint = Color.White;
+            ApproveBtn.CheckedOutline = Color.FromArgb(52, 153, 106);
+            ApproveBtn.Content = "Create product";
+            ApproveBtn.Font = new Font("Segoe UI Black", 24F, FontStyle.Bold);
+            ApproveBtn.ForeColor = Color.White;
+            ApproveBtn.HoverBackground = Color.FromArgb(82, 183, 136);
+            ApproveBtn.HoveredImageTint = Color.White;
+            ApproveBtn.HoverOutline = Color.Empty;
+            ApproveBtn.Image = Properties.Resources.icons8_checked_501;
+            ApproveBtn.ImageAutoCenter = true;
+            ApproveBtn.ImageExpand = new Point(0, 0);
+            ApproveBtn.ImageOffset = new Point(0, 0);
+            ApproveBtn.ImageTint = Color.White;
+            ApproveBtn.Location = new Point(464, 544);
+            ApproveBtn.Name = "ApproveBtn";
+            ApproveBtn.NormalBackground = Color.FromArgb(82, 183, 136);
+            ApproveBtn.NormalOutline = Color.Empty;
+            ApproveBtn.OutlineThickness = 1.6F;
+            ApproveBtn.PressedBackground = Color.FromArgb(52, 153, 106);
+            ApproveBtn.PressedImageTint = Color.White;
+            ApproveBtn.PressedOutline = Color.Empty;
+            ApproveBtn.Rounding = new Padding(8);
+            ApproveBtn.Size = new Size(432, 47);
+            ApproveBtn.TabIndex = 51;
+            ApproveBtn.TextOffset = new Point(0, 0);
+            ApproveBtn.Click += ApproveChangesBtn_Click;
             // 
             // cuiBorder5
             // 
@@ -717,7 +721,7 @@
             Controls.Add(CollectionBorder);
             Controls.Add(releaseBorder);
             Controls.Add(GoBackBtn);
-            Controls.Add(ApproveChangesBtn);
+            Controls.Add(ApproveBtn);
             Controls.Add(cuiBorder5);
             Controls.Add(cuiBorder2);
             Controls.Add(cuiBorder10);
@@ -789,7 +793,7 @@
         private CuoreUI.Controls.cuiBorder releaseBorder;
         private NumericUpDown PriceNumeric;
         private CuoreUI.Controls.cuiPictureBox GoBackBtn;
-        private CuoreUI.Controls.cuiButton ApproveChangesBtn;
+        private CuoreUI.Controls.cuiButton ApproveBtn;
         private CuoreUI.Controls.cuiBorder cuiBorder5;
         private TextBox NameTxtBox;
         private CuoreUI.Controls.cuiLabel cuiLabel1;

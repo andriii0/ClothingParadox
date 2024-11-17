@@ -37,9 +37,12 @@
             cuiBorder1 = new CuoreUI.Controls.cuiBorder();
             SearchTxtBox = new TextBox();
             ProductsPanel = new CuoreUI.Controls.cuiBorder();
+            AddProductBtn = new CuoreUI.Controls.cuiPictureBox();
+            cuiBorder3 = new CuoreUI.Controls.cuiBorder();
             TopBarPanel.SuspendLayout();
             cuiBorder2.SuspendLayout();
             cuiBorder1.SuspendLayout();
+            cuiBorder3.SuspendLayout();
             SuspendLayout();
             // 
             // TopBarPanel
@@ -161,6 +164,7 @@
             // 
             // ProductsPanel
             // 
+            ProductsPanel.AutoScroll = true;
             ProductsPanel.Location = new Point(0, 94);
             ProductsPanel.Name = "ProductsPanel";
             ProductsPanel.OutlineThickness = 1F;
@@ -170,12 +174,40 @@
             ProductsPanel.Size = new Size(910, 573);
             ProductsPanel.TabIndex = 10;
             // 
+            // AddProductBtn
+            // 
+            AddProductBtn.BackColor = Color.Transparent;
+            AddProductBtn.BackgroundImage = Properties.Resources.icons8_плюс_30;
+            AddProductBtn.BackgroundImageLayout = ImageLayout.Center;
+            AddProductBtn.Content = null;
+            AddProductBtn.CornerRadius = 8;
+            AddProductBtn.ImageTint = Color.White;
+            AddProductBtn.Location = new Point(4, 3);
+            AddProductBtn.Margin = new Padding(4, 3, 4, 3);
+            AddProductBtn.Name = "AddProductBtn";
+            AddProductBtn.Size = new Size(39, 34);
+            AddProductBtn.TabIndex = 0;
+            AddProductBtn.Click += AddProductBtn_Click;
+            // 
+            // cuiBorder3
+            // 
+            cuiBorder3.Controls.Add(AddProductBtn);
+            cuiBorder3.Location = new Point(775, 48);
+            cuiBorder3.Name = "cuiBorder3";
+            cuiBorder3.OutlineThickness = 1F;
+            cuiBorder3.PanelColor = Color.FromArgb(247, 247, 247);
+            cuiBorder3.PanelOutlineColor = Color.FromArgb(247, 247, 247);
+            cuiBorder3.Rounding = new Padding(15);
+            cuiBorder3.Size = new Size(47, 40);
+            cuiBorder3.TabIndex = 13;
+            // 
             // ProductsForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
+            Controls.Add(cuiBorder3);
             Controls.Add(cuiBorder2);
             Controls.Add(cuiBorder1);
             Controls.Add(ProductsPanel);
@@ -189,6 +221,7 @@
             cuiBorder2.ResumeLayout(false);
             cuiBorder1.ResumeLayout(false);
             cuiBorder1.PerformLayout();
+            cuiBorder3.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -203,5 +236,7 @@
         private CuoreUI.Controls.cuiBorder cuiBorder1;
         private TextBox SearchTxtBox;
         private CuoreUI.Controls.cuiBorder ProductsPanel;
+        private CuoreUI.Controls.cuiPictureBox AddProductBtn;
+        private CuoreUI.Controls.cuiBorder cuiBorder3;
     }
 }

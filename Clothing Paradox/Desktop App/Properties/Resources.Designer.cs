@@ -73,6 +73,16 @@ namespace Desktop_App.Properties {
         /// <summary>
         ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap general_img_portrait {
+            get {
+                object obj = ResourceManager.GetObject("general-img-portrait", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap icons8_box_30 {
             get {
                 object obj = ResourceManager.GetObject("icons8-box-30", resourceCulture);

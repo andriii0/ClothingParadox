@@ -39,10 +39,9 @@ namespace Desktop_App.Products
             sizes = Enum.GetValues(typeof(Size)).Cast<Size>().ToList();
             conditions = Enum.GetValues(typeof(Condition)).Cast<Condition>().ToList();
 
-            ApproveChangesBtn.Visible = false;
+            ApproveBtn.Visible = false;
             SetupEventHandlers();
 
-            // Инициализация начальных значений
             InitializeForm();
         }
 
@@ -65,7 +64,6 @@ namespace Desktop_App.Products
 
         private void InitializeForm()
         {
-            // Устанавливаем значения по умолчанию
             NameTxtBox.Text = string.Empty;
             DescriptionTxtBox.Text = string.Empty;
             BrandTxtBox.Text = string.Empty;
@@ -84,12 +82,13 @@ namespace Desktop_App.Products
             ConditionLbl.Content = $"Condition - {conditions[currentConditionIndex]}";
 
             CollectionNameTxtBox.Visible = true;
+            CollectionBorder.Visible = true;
             ConditionLbl.Visible = false;
         }
 
         private void TextBox_TextChanged(object sender, EventArgs e)
         {
-            ApproveChangesBtn.Visible = true;
+            ApproveBtn.Visible = true;
         }
 
         private void IsVintageCheckBox_CheckedChanged(object sender, EventArgs e)
@@ -98,14 +97,16 @@ namespace Desktop_App.Products
             {
                 ConditionLbl.Visible = true;
                 CollectionNameTxtBox.Visible = false;
+                CollectionBorder.Visible = false;
             }
             else
             {
                 ConditionLbl.Visible = false;
                 CollectionNameTxtBox.Visible = true;
+                CollectionBorder.Visible = true;
             }
 
-            ApproveChangesBtn.Visible = true;
+            ApproveBtn.Visible = true;
         }
 
         private void SizeLbl_Click(object sender, EventArgs e)
@@ -113,7 +114,7 @@ namespace Desktop_App.Products
             currentSizeIndex = (currentSizeIndex + 1) % sizes.Count;
             SizeLbl.Content = $"Size - {sizes[currentSizeIndex]}";
 
-            ApproveChangesBtn.Visible = true;
+            ApproveBtn.Visible = true;
         }
 
         private void ConditionLbl_Click(object sender, EventArgs e)
@@ -123,7 +124,7 @@ namespace Desktop_App.Products
                 currentConditionIndex = (currentConditionIndex + 1) % conditions.Count;
                 ConditionLbl.Content = $"Condition - {conditions[currentConditionIndex]}";
 
-                ApproveChangesBtn.Visible = true;
+                ApproveBtn.Visible = true;
             }
         }
 

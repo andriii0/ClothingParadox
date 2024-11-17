@@ -116,6 +116,9 @@
             // 
             // pictureBox
             // 
+            pictureBox.BackColor = Color.Transparent;
+            pictureBox.BackgroundImage = Properties.Resources.general_img_portrait;
+            pictureBox.BackgroundImageLayout = ImageLayout.Zoom;
             pictureBox.Location = new Point(3, 16);
             pictureBox.Name = "pictureBox";
             pictureBox.Size = new Size(428, 174);

@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using System.Windows.Forms.VisualStyles;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Managers;
+using DAL;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 
@@ -20,8 +21,10 @@ namespace Desktop_App.Products
     {
         private ProductManager productManager;
         private TagManager tagManager;
+        private ProductUC productUC;
 
         public event Action<Product> ProductSelected;
+        public event Action CreateProduct;
 
         public ProductsForm(ProductManager productManager, TagManager tagManager)
         {
@@ -41,20 +44,24 @@ namespace Desktop_App.Products
             int margin = 10;
             int itemsPerRow = 2;
 
-            for (int i = 0; i < products.Count && i < 4; i++)
+            for (int i = 0; i < products.Count; i++)
             {
                 Product product = products[i];
-                ProductUC productUc = new ProductUC(products[i], productManager, tagManager);
+                productUC = new ProductUC(products[i], productManager, tagManager);
 
-                productUc.ProductClicked += OnProductClicked;
+                productUC.ProductClicked += OnProductClicked;
 
                 int column = i % itemsPerRow;
                 int row = i / itemsPerRow;
 
-                productUc.Location = new Point(column * (productUc.Width + margin), row * (productUc.Height + margin));
+                productUC.Location = new Point(column * (productUC.Width + margin), row * (productUC.Height + margin));
 
-                ProductsPanel.Controls.Add(productUc);
+                ProductsPanel.Controls.Add(productUC);
             }
+
+            int totalRows = (int)Math.Ceiling(products.Count / (double)itemsPerRow);
+            ProductsPanel.AutoScrollMinSize = new Size(0, totalRows * (productUC.Height + margin));
+
         }
 
         private void OnProductClicked(Product product)
@@ -64,6 +71,11 @@ namespace Desktop_App.Products
 
         private void ProductsForm_Load(object sender, EventArgs e)
         {
+        }
+        private void AddProductBtn_Click(object sender, EventArgs e)
+        {
+            CreateProduct?.Invoke();
+
         }
     }
 }

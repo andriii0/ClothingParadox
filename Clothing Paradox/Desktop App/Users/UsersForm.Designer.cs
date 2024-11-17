@@ -39,7 +39,7 @@
             cuiBorder2 = new CuoreUI.Controls.cuiBorder();
             SearchBtn = new CuoreUI.Controls.cuiPictureBox();
             cuiBorder3 = new CuoreUI.Controls.cuiBorder();
-            AddUserBtn = new CuoreUI.Controls.cuiPictureBox();
+            AddUsersBtn = new CuoreUI.Controls.cuiPictureBox();
             cuiBorder1.SuspendLayout();
             cuiBorder2.SuspendLayout();
             cuiBorder3.SuspendLayout();
@@ -171,8 +171,8 @@
             // 
             // cuiBorder3
             // 
-            cuiBorder3.Controls.Add(AddUserBtn);
-            cuiBorder3.Location = new Point(850, 51);
+            cuiBorder3.Controls.Add(AddUsersBtn);
+            cuiBorder3.Location = new Point(809, 51);
             cuiBorder3.Name = "cuiBorder3";
             cuiBorder3.OutlineThickness = 1F;
             cuiBorder3.PanelColor = Color.FromArgb(247, 247, 247);
@@ -181,20 +181,20 @@
             cuiBorder3.Size = new Size(47, 40);
             cuiBorder3.TabIndex = 10;
             // 
-            // AddUserBtn
+            // AddUsersBtn
             // 
-            AddUserBtn.BackColor = Color.Transparent;
-            AddUserBtn.BackgroundImage = Properties.Resources.icons8_плюс_30;
-            AddUserBtn.BackgroundImageLayout = ImageLayout.Center;
-            AddUserBtn.Content = null;
-            AddUserBtn.CornerRadius = 8;
-            AddUserBtn.ImageTint = Color.White;
-            AddUserBtn.Location = new Point(4, 3);
-            AddUserBtn.Margin = new Padding(4, 3, 4, 3);
-            AddUserBtn.Name = "AddUserBtn";
-            AddUserBtn.Size = new Size(39, 34);
-            AddUserBtn.TabIndex = 0;
-            AddUserBtn.Click += AddUserBtn_Click;
+            AddUsersBtn.BackColor = Color.Transparent;
+            AddUsersBtn.BackgroundImage = Properties.Resources.icons8_плюс_30;
+            AddUsersBtn.BackgroundImageLayout = ImageLayout.Center;
+            AddUsersBtn.Content = null;
+            AddUsersBtn.CornerRadius = 8;
+            AddUsersBtn.ImageTint = Color.White;
+            AddUsersBtn.Location = new Point(4, 3);
+            AddUsersBtn.Margin = new Padding(4, 3, 4, 3);
+            AddUsersBtn.Name = "AddUsersBtn";
+            AddUsersBtn.Size = new Size(39, 34);
+            AddUsersBtn.TabIndex = 0;
+            AddUsersBtn.Click += AddUserBtn_Click;
             // 
             // UsersForm
             // 
@@ -234,7 +234,7 @@
         private CuoreUI.Controls.cuiBorder cuiBorder2;
         private CuoreUI.Controls.cuiPictureBox SearchBtn;
         private CuoreUI.Controls.cuiBorder cuiBorder3;
-        private CuoreUI.Controls.cuiPictureBox AddUserBtn;
+        private CuoreUI.Controls.cuiPictureBox AddUsersBtn;
         private CuoreUI.Controls.cuiLabel NothingFoundLbl;
     }
 }
