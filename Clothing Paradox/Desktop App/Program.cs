@@ -27,9 +27,6 @@ namespace Desktop_App
             ITagDAL tagDal = new TagDB();
             TagManager tagManager = new TagManager(tagDal);
 
-            //algorithm call
-            productManager.ApplyDiscountForLowStockProducts(5, 10, true);
-
             ApplicationConfiguration.Initialize();
             Application.Run(new LoginForm(userManager, productManager, tagManager));
         }

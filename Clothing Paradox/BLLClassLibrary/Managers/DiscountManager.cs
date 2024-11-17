@@ -36,10 +36,12 @@ namespace BLLClassLibrary.Managers
             return discountDAL.DeleteDiscount(id);
         }
 
-        public decimal ApplyDiscount(Discount discount, decimal totalAmount)
+        public void ApplyDiscount(Product product)
         {
-            var strategy = discountStrategyFactory.GetStrategy(discount);
-            return strategy.ApplyDiscount(totalAmount, discount);
+            Discount? discount = GetDiscountByProductId(product.Id);
+            IDiscountStrategy? strategy = discountStrategyFactory.GetStrategy(discount);
+            product.discount = discount;
+            product.DiscountStrategy = strategy;
         }
 
         public Discount? GetDiscountById(int id)

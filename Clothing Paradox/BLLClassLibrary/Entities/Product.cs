@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using BLLClassLibrary.Enums;
+using BLLClassLibrary.Interfaces.BLLInterfaces;
+using BLLClassLibrary.Interfaces.DALInterfaces;
 
 namespace BLLClassLibrary.Entities
 {
@@ -14,10 +16,12 @@ namespace BLLClassLibrary.Entities
         public string OriginCountry { get; private set; }
         public Size Size { get; private set; }
         public int AmountInStock { get; private set; }
-        public decimal Price { get; set; } //setter is public due to possibility of a discount
+        public decimal Price { get; private set; }
         public List<Tag>? Tags { get; private set; }
         public List<string>? Images { get; set; }
         public DateOnly? ReleaseDate { get; private set; }
+        public IDiscountStrategy? DiscountStrategy { get; set; }
+        public Discount? discount { get; set; }
 
         public Product(int id, string name, string brand, string description, string madeOf, string originCountry, Size size,
             int amountInStock, decimal price, List<Tag>? tags, List<string>? images, DateOnly? releaseDate)
@@ -30,10 +34,21 @@ namespace BLLClassLibrary.Entities
             this.OriginCountry = originCountry;
             this.Size = size;
             this.AmountInStock = amountInStock;
-            this.Price = price; // Set the price
+            this.Price = price; 
             this.Tags = tags ?? new List<Tag>();
             this.Images = images ?? new List<string>();
             this.ReleaseDate = releaseDate;
+            this.DiscountStrategy = null;
+            this.discount = null;
+        }
+
+        public decimal GetPriceWithDiscount()
+        {
+            if (DiscountStrategy == null || discount == null)
+            {
+                return this.Price;
+            }
+            return this.DiscountStrategy.ApplyDiscount(this.Price, discount);
         }
     }
 

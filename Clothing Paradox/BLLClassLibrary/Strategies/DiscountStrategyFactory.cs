@@ -10,8 +10,12 @@ namespace BLLClassLibrary.Strategies
 {
     public class DiscountStrategyFactory
     {
-        public IDiscountStrategy GetStrategy(Discount discount)
+        public IDiscountStrategy? GetStrategy(Discount discount)
         {
+            if (discount == null)
+            {
+                return null;
+            }
             if (discount.IsPercentage)
             {
                 return new PercentageDiscountStrategy();

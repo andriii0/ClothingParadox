@@ -36,44 +36,28 @@ namespace BLLClassLibrary.Managers
 
         public Product GetProductInfo(int id)
         {
-            return productDAL.GetProductInfo(id);
+            Product product = productDAL.GetProductInfo(id);
+            ApplyDiscountToProduct(product);
+            return product;
         }
 
 
         public List<Product> GetAllProducts()
         {
-            return productDAL.GetAllProducts();
+            List <Product> products = productDAL.GetAllProducts();
+
+            foreach (Product product in products)
+            {
+                ApplyDiscountToProduct(product);
+            }
+
+            return products;
         }
 
         //algorithm for discount if product is low stock
-        public void ApplyDiscountForLowStockProducts(int threshold, decimal discountValue, bool isPercentage)
+        private void ApplyDiscountToProduct(Product product)
         {
-            List<Product> products = GetAllProducts();
-
-            foreach (var product in products)
-            {
-                var existingDiscount = discountManager.GetDiscountByProductId(product.Id);
-
-                if (product.AmountInStock < threshold && existingDiscount == null)
-                {
-                    var discount = new Discount(
-                        0,
-                        "Low stock discount",
-                        discountValue,
-                        isPercentage,
-                        product.Id
-                    );
-
-                    if (!discountManager.CreateDiscount(discount))
-                    {
-                        throw new Exception($"Could not create discount for:  {product.Name}.");
-                    }
-
-                    product.Price = discountManager.ApplyDiscount(discount, product.Price);
-                    UpdateProduct(product); 
-                }
-            }
+            discountManager.ApplyDiscount(product);
         }
-
     }
 }
