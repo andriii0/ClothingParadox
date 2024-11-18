@@ -20,13 +20,16 @@
     <form method="post">
         <div class="login-form form-group">
             <label asp-for="LoginFormModel.Email">Type email</label>
-            <input asp-for="LoginFormModel.Email" required class="form-control" id="email" placeholder="Email">
+            <input asp-for="LoginFormModel.Email" required class="form-control" placeholder="Email" />
+            <span asp-validation-for="LoginFormModel.Email" class="text-danger"></span>
 
             <label asp-for="LoginFormModel.Password">Type password</label>
-            <input asp-for="LoginFormModel.Password" required class="form-control" id="password" placeholder="Password">
+            <input asp-for="LoginFormModel.Password" type="password" required class="form-control" placeholder="Password" />
+            <span asp-validation-for="LoginFormModel.Password" class="text-danger"></span>
         </div>
         <button type="submit" class="btn btn-primary">Submit</button>
     </form>
+
     <div class="text-center mt-3">
         <a href="/Account/Register">Don't have an account? Register here.</a>
     </div>
