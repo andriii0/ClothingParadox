@@ -1,6 +1,8 @@
 using BLLClassLibrary.Interfaces.DALInterfaces;
 using BLLClassLibrary.Managers;
+using BLLClassLibrary.Strategies;
 using DAL;
+using DALClassLibrary;
 using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,11 +15,13 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.LoginPath = "/Account/Login"; 
         options.AccessDeniedPath = "/Account/AccessDenied";
     });
-
-builder.Services.AddScoped<IProductDAL, ProductDB>();
-builder.Services.AddScoped<ProductManager>();
-builder.Services.AddScoped<IUserDAL, UserDB>();
-builder.Services.AddScoped<UserManager>();
+builder.Services.AddTransient<DiscountStrategyFactory>();
+builder.Services.AddTransient<IDiscountDAL, DiscountDB>();
+builder.Services.AddTransient<DiscountManager>();
+builder.Services.AddTransient<IProductDAL, ProductDB>();
+builder.Services.AddTransient<ProductManager>();
+builder.Services.AddTransient<IUserDAL, UserDB>();
+builder.Services.AddTransient<UserManager>();
 
 
 var app = builder.Build();
