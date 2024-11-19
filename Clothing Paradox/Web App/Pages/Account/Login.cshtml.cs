@@ -25,14 +25,19 @@ namespace Web_App.Pages.Account
         {
         }
 
-        public IActionResult OnPost(string email, string password)
+        public IActionResult OnPost()
         {
             if (!ModelState.IsValid)
             {
+                foreach (var modelStateKey in ModelState.Keys)
+                {
+                    var value = ModelState[modelStateKey];
+                    var errors = value.Errors.Select(e => e.ErrorMessage).ToList();
+                }
+
                 ModelState.AddModelError(string.Empty, "Email and password are required.");
                 return Page();
             }
-
 
             if (!userManager.CheckPassword(LoginFormModel.Email, LoginFormModel.Password))
             {
@@ -40,7 +45,7 @@ namespace Web_App.Pages.Account
                 return Page();
             }
 
-            User user = this.userManager.GetUserInfoByEmail(LoginFormModel.Email);
+            var user = userManager.GetUserInfoByEmail(LoginFormModel.Email);
 
             var claims = new List<Claim>
             {
@@ -48,13 +53,11 @@ namespace Web_App.Pages.Account
             };
 
             var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-            var authProperties = new AuthenticationProperties
-            {
-                IsPersistent = true
-            };
+            var authProperties = new AuthenticationProperties { IsPersistent = true };
 
             HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
             return RedirectToPage("/Products/MainPage");
         }
+
     }
 }
