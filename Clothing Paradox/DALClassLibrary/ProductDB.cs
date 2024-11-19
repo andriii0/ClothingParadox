@@ -44,7 +44,7 @@ namespace DAL
                         cmd.Parameters.AddWithValue("@Condition", (int)vintageProduct.Condition);
                         cmd.Parameters.AddWithValue("@CollectionName", DBNull.Value);
                     }
-                    else if (product is NewProduct newProduct)
+                    else if (product is DefaultProduct newProduct)
                     {
                         cmd.Parameters.AddWithValue("@IsVintage", false);
                         cmd.Parameters.AddWithValue("@Condition", DBNull.Value);
@@ -94,7 +94,7 @@ namespace DAL
                         cmd.Parameters.AddWithValue("@Condition", vintageProduct.Condition);
                         cmd.Parameters.AddWithValue("@CollectionName", DBNull.Value);
                     }
-                    else if (product is NewProduct newProduct)
+                    else if (product is DefaultProduct newProduct)
                     {
                         cmd.Parameters.AddWithValue("@IsVintage", false);
                         cmd.Parameters.AddWithValue("@Condition", DBNull.Value);
@@ -179,7 +179,7 @@ namespace DAL
                             else
                             {
                                 string? collectionName = reader["CollectionName"].ToString();
-                                product = new NewProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
+                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
                             }
                         }
                     }
@@ -237,7 +237,7 @@ namespace DAL
                             else
                             {
                                 string? collectionName = reader["CollectionName"].ToString();
-                                product = new NewProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
+                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
                             }
 
                             products.Add(product);

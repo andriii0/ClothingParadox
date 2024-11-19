@@ -43,6 +43,9 @@ namespace Desktop_App.Products
             SetupEventHandlers();
 
             InitializeForm();
+
+            ConditionLbl.BringToFront();
+            CollectionNameLbl.SendToBack();
         }
 
         private void SetupEventHandlers()
@@ -152,7 +155,7 @@ namespace Desktop_App.Products
             }
             else
             {
-                newProduct = new NewProduct(
+                newProduct = new DefaultProduct(
                     collectionName: CollectionNameTxtBox.Text,
                     id: 0,
                     name: NameTxtBox.Text,
@@ -169,6 +172,7 @@ namespace Desktop_App.Products
                 );
             }
 
+            newProduct.GetPrice(); //usage of method, that makes discount regarding of product settings
             try
             {
                 if (productManager.AddProduct(newProduct))

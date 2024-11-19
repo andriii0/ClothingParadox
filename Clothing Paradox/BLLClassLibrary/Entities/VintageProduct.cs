@@ -18,5 +18,28 @@ namespace BLLClassLibrary.Entities
         {
             this.Condition = condition;
         }
+        public override void GetPrice()
+        {
+            if (!ReleaseDate.HasValue) return;
+
+            int yearsOld = DateOnly.FromDateTime(DateTime.Now).Year - ReleaseDate.Value.Year;
+
+            switch (Condition)
+            {
+                case Condition.Perfect:
+                    // If condition is perfect - price increases by 5%
+                    Price *= 1 + (0.05m * yearsOld);
+                    break;
+
+                case Condition.Good:
+                    // If condition is good - price increases by 3%
+                    Price *= 1 + (0.03m * yearsOld);
+                    break;
+
+                case Condition.Bad:
+                    // price is the same if condition is bad
+                    break;
+            }
+        }
     }
 }

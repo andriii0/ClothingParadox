@@ -103,7 +103,7 @@ namespace Desktop_App.Products
             }
             else if (!IsVintageCheckBox.Checked && product is VintageProduct)
             {
-                product = new NewProduct(
+                product = new DefaultProduct(
                     collectionName: CollectionNameTxtBox.Text,
                     id: product.Id,
                     name: product.Name,
@@ -152,7 +152,7 @@ namespace Desktop_App.Products
             ReleaseDatePicker.Value = product.ReleaseDate?.ToDateTime(new TimeOnly(0, 0)) ?? DateTime.Now;
             StockNumeric.Value = product.AmountInStock;
 
-            if (product is NewProduct newProduct)
+            if (product is DefaultProduct newProduct)
             {
                 ConditionLbl.Visible = false;
                 CollectionNameLbl.Visible = true;
@@ -216,9 +216,9 @@ namespace Desktop_App.Products
         {
             Product updatedProduct;
 
-            if (product is NewProduct)
+            if (product is DefaultProduct)
             {
-                updatedProduct = new NewProduct(
+                updatedProduct = new DefaultProduct(
                     collectionName: CollectionNameTxtBox.Text,
                     id: product.Id,
                     name: NameTxtBox.Text,

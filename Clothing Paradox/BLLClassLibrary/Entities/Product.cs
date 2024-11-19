@@ -16,7 +16,7 @@ namespace BLLClassLibrary.Entities
         public string OriginCountry { get; private set; }
         public Size Size { get; private set; }
         public int AmountInStock { get; private set; }
-        public decimal Price { get; private set; }
+        public decimal Price { get; protected set; }
         public List<Tag>? Tags { get; private set; }
         public List<string>? Images { get; set; }
         public DateOnly? ReleaseDate { get; private set; }
@@ -49,6 +49,10 @@ namespace BLLClassLibrary.Entities
                 return this.Price;
             }
             return this.DiscountStrategy.ApplyDiscount(this.Price, discount);
+        }
+        public virtual void GetPrice()
+        {
+            this.Price = Price;
         }
     }
 

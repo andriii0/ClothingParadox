@@ -57,5 +57,6 @@ namespace Web_App.Pages.Products
             string trimmedSearch = Search?.Trim() ?? string.Empty;
             return RedirectToPage("/Products/MainPage", new { searchPage = 1, search = trimmedSearch });
         }
+
     }
 }

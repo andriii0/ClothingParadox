@@ -202,7 +202,7 @@ namespace DALClassLibrary
                             else
                             {
                                 string? collectionName = reader["CollectionName"].ToString();
-                                product = new NewProduct(collectionName, productId, name, brand, description, madeOf, originCountry, (Size)size, amountInStock, price, new List<Tag>(), images, releaseDate);
+                                product = new DefaultProduct(collectionName, productId, name, brand, description, madeOf, originCountry, (Size)size, amountInStock, price, new List<Tag>(), images, releaseDate);
                             }
 
                             products.Add(product);
