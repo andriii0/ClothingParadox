@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Настройка сервисов
 builder.Services.AddRazorPages();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -42,6 +41,6 @@ app.UseAuthorization();
 
 app.MapRazorPages(); 
 
-app.MapFallbackToPage("/Products/MainPage");
+app.MapFallbackToPage("/Products/Index");
 
 app.Run();

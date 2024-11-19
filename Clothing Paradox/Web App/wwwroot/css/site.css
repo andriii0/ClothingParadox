@@ -47,3 +47,39 @@ body {
 .navbar-nav {
     align-items: center;
 }
+.price-badge {
+    width: 80px;
+    text-align: center;
+}
+
+.most-expensive-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.most-expensive-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #dc3545; 
+}
+.product-list-item {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+    .product-list-item:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+.most-expensive-product {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+    .most-expensive-product:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+

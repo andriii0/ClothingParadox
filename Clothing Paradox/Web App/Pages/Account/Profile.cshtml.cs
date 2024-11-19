@@ -54,7 +54,7 @@ namespace Web_App.Pages.Account
         public async Task<IActionResult> OnPostLogout()
         {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-            return RedirectToPage("/Products/MainPage");
+            return RedirectToPage("/Products/Index");
         }
     }
 }

@@ -1,10 +1,11 @@
 ﻿@page
 @using BLLClassLibrary.Entities
 @using Microsoft.AspNetCore.Mvc.TagHelpers
-@model Web_App.Pages.Products.IndexModel
+@using Web_App.Pages.Products
+@model Web_App.Pages.Products.SearchPageModel
 @{
     Layout = "_Layout";
-    ViewData["Title"] = "Products";
+    ViewData["Title"] = "Search Results";
 }
 
 @if (Model.Products.Any())
@@ -64,21 +65,21 @@
             @if (Model.Page > 1)
             {
                 <li class="page-item">
-                    <a class="page-link" asp-page="Index" asp-route-searchPage="@(Model.Page - 1)" asp-route-search="@Model.Search">Previous</a>
+                    <a class="page-link" asp-page="Search" asp-route-searchPage="@(Model.Page - 1)" asp-route-search="@Model.SearchModel.Search">Previous</a>
                 </li>
             }
 
-            @for (int i = 1; i <= (Model.CountProducts() + Model.ITEMS_PER_PAGE - 1) / Model.ITEMS_PER_PAGE; i++)
+            @for (int i = 1; i <= (Model.CountProducts() + SearchPageModel.ITEMS_PER_PAGE - 1) / SearchPageModel.ITEMS_PER_PAGE; i++)
             {
                 <li class="page-item @(i == Model.Page ? "active" : "")">
-                    <a class="page-link" asp-page="Index" asp-route-searchPage="@i" asp-route-search="@Model.Search">@i</a>
+                    <a class="page-link" asp-page="Search" asp-route-searchPage="@i" asp-route-search="@Model.SearchModel.Search">@i</a>
                 </li>
             }
 
-            @if (Model.Page * Model.ITEMS_PER_PAGE < Model.CountProducts())
+            @if (Model.Page * SearchPageModel.ITEMS_PER_PAGE < Model.CountProducts())
             {
                 <li class="page-item">
-                    <a class="page-link" asp-page="Index" asp-route-searchPage="@(Model.Page + 1)" asp-route-search="@Model.Search">Next</a>
+                    <a class="page-link" asp-page="Search" asp-route-searchPage="@(Model.Page + 1)" asp-route-search="@Model.SearchModel.Search">Next</a>
                 </li>
             }
         </ul>
