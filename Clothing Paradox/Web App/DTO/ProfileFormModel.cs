@@ -9,5 +9,7 @@ namespace Web_App.DTO
         public DateOnly? DateOfBirth { get; set; }
         public string PhoneNumber { get; set; }
         public Role Role { get; set; }
+
+        public ProfileFormModel(){}
     }
 }
