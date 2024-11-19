@@ -16,7 +16,6 @@ namespace Web_App.Pages.Products
         public int Page { get; private set; }
         public Product[] Products { get; private set; }
 
-        [BindProperty]
         public string? Search { get; set; }
 
         public IndexModel(ProductManager productManager)
@@ -54,6 +53,7 @@ namespace Web_App.Pages.Products
 
         public IActionResult OnPost()
         {
+            Products = Array.ConvertAll(productManager.GetAllProducts().Count(p => string.IsNullOrEmpty(Search) || p.Name.Contains(Search, StringComparison.OrdinalIgnoreCase)));
             string trimmedSearch = Search?.Trim() ?? string.Empty;
             return RedirectToPage("/Products/MainPage", new { searchPage = 1, search = trimmedSearch });
         }
