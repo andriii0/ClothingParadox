@@ -500,6 +500,7 @@
             PriceNumeric.Font = new Font("Segoe UI", 18F);
             PriceNumeric.ForeColor = Color.FromArgb(60, 60, 60);
             PriceNumeric.Location = new Point(3, 3);
+            PriceNumeric.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             PriceNumeric.Name = "PriceNumeric";
             PriceNumeric.Size = new Size(167, 35);
             PriceNumeric.TabIndex = 0;
@@ -620,7 +621,7 @@
             CollectionNameLbl.Font = new Font("Segoe UI Black", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
             CollectionNameLbl.ForeColor = Color.White;
             CollectionNameLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            CollectionNameLbl.Location = new Point(4, 12);
+            CollectionNameLbl.Location = new Point(4, 11);
             CollectionNameLbl.Margin = new Padding(4, 3, 4, 3);
             CollectionNameLbl.Name = "CollectionNameLbl";
             CollectionNameLbl.Size = new Size(221, 36);

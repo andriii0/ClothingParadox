@@ -397,6 +397,7 @@
             PriceNumeric.Font = new Font("Segoe UI", 18F);
             PriceNumeric.ForeColor = Color.FromArgb(60, 60, 60);
             PriceNumeric.Location = new Point(3, 3);
+            PriceNumeric.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             PriceNumeric.Name = "PriceNumeric";
             PriceNumeric.Size = new Size(167, 35);
             PriceNumeric.TabIndex = 0;

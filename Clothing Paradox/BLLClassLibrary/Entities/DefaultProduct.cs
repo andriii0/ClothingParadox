@@ -23,7 +23,7 @@ namespace BLLClassLibrary.Entities
         {
             if (ReleaseDate.HasValue)
             {
-                var daysDifference = (DateTime.Now - ReleaseDate.Value.ToDateTime(TimeOnly.MinValue)).TotalDays;
+                double daysDifference = (DateTime.Now - ReleaseDate.Value.ToDateTime(TimeOnly.MinValue)).TotalDays;
 
                 if (daysDifference <= 30)
                 {

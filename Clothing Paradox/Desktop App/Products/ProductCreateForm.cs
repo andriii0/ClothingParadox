@@ -56,14 +56,28 @@ namespace Desktop_App.Products
             MadeOfTxtBox.TextChanged += TextBox_TextChanged;
             ReleaseDatePicker.ValueChanged += TextBox_TextChanged;
             PriceNumeric.ValueChanged += TextBox_TextChanged;
-            CollectionNameTxtBox.TextChanged += TextBox_TextChanged;
-            OriginTxtBox.TextChanged += TextBox_TextChanged;
+            CollectionNameTxtBox.TextChanged += CollectionNameTxtBox_TextChanged;
+            OriginTxtBox.TextChanged += OriginTxtBox_TextChanged;                 
             IsVintageCheckBox.CheckedChanged += IsVintageCheckBox_CheckedChanged;
             StockNumeric.ValueChanged += TextBox_TextChanged;
 
             SizeLbl.Click += SizeLbl_Click;
             ConditionLbl.Click += ConditionLbl_Click;
         }
+
+        private void CollectionNameTxtBox_TextChanged(object sender, EventArgs e)
+        {
+            CollectionNameLbl.Content = $"Collection Name: {CollectionNameTxtBox.Text}";
+            ApproveBtn.Visible = true;
+        }
+
+        private void OriginTxtBox_TextChanged(object sender, EventArgs e)
+        {
+            OriginCountryLbl.Content = $"Origin Country: {OriginTxtBox.Text}";
+            ApproveBtn.Visible = true;
+        }
+
+
 
         private void InitializeForm()
         {
@@ -133,6 +147,12 @@ namespace Desktop_App.Products
 
         private void ApproveChangesBtn_Click(object sender, EventArgs e)
         {
+            if (!ValidateForm())
+            {
+                MessageBox.Show("Please fill in all required fields.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             Product newProduct;
 
             if (IsVintageCheckBox.Checked)
@@ -190,6 +210,26 @@ namespace Desktop_App.Products
                 MessageBox.Show("An error occurred while creating the product: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private bool ValidateForm()
+        {
+            if (string.IsNullOrWhiteSpace(NameTxtBox.Text) ||
+                string.IsNullOrWhiteSpace(DescriptionTxtBox.Text) ||
+                string.IsNullOrWhiteSpace(BrandTxtBox.Text) ||
+                string.IsNullOrWhiteSpace(MadeOfTxtBox.Text) ||
+                string.IsNullOrWhiteSpace(OriginTxtBox.Text))
+            {
+                return false;
+            }
+
+            if (!IsVintageCheckBox.Checked && string.IsNullOrWhiteSpace(CollectionNameTxtBox.Text))
+            {
+                return false;
+            }
+
+            return true;
+        }
+
 
         private void GoBackBtn_Click(object sender, EventArgs e)
         {
