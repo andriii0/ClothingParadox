@@ -342,5 +342,21 @@ namespace Desktop_App.Products
             ApproveChangesBtn.Visible = true;
         }
 
+
+        private void CollectionNameLbl_Click(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(CollectionNameTxtBox.Text))
+            {
+                MessageBox.Show(CollectionNameTxtBox.Text);
+            }
+        }
+
+        private void OriginCountryLbl_Click(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(OriginCountryLbl.Text))
+            {
+                MessageBox.Show(OriginCountryLbl.Text);
+            }
+        }
     }
 }

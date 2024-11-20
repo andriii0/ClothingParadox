@@ -600,6 +600,7 @@
             OriginCountryLbl.Name = "OriginCountryLbl";
             OriginCountryLbl.Size = new Size(236, 36);
             OriginCountryLbl.TabIndex = 31;
+            OriginCountryLbl.Click += OriginCountryLbl_Click;
             // 
             // cuiBorder2
             // 
@@ -618,14 +619,15 @@
             // 
             CollectionNameLbl.BackColor = Color.Transparent;
             CollectionNameLbl.Content = "Сollection\\ name";
-            CollectionNameLbl.Font = new Font("Segoe UI Black", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            CollectionNameLbl.Font = new Font("Segoe UI Black", 15.75F, FontStyle.Bold);
             CollectionNameLbl.ForeColor = Color.White;
             CollectionNameLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            CollectionNameLbl.Location = new Point(4, 11);
+            CollectionNameLbl.Location = new Point(0, 12);
             CollectionNameLbl.Margin = new Padding(4, 3, 4, 3);
             CollectionNameLbl.Name = "CollectionNameLbl";
-            CollectionNameLbl.Size = new Size(221, 36);
+            CollectionNameLbl.Size = new Size(251, 42);
             CollectionNameLbl.TabIndex = 31;
+            CollectionNameLbl.Click += CollectionNameLbl_Click;
             // 
             // ConditionLbl
             // 

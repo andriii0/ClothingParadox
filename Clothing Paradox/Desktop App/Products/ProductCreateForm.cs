@@ -57,12 +57,14 @@ namespace Desktop_App.Products
             ReleaseDatePicker.ValueChanged += TextBox_TextChanged;
             PriceNumeric.ValueChanged += TextBox_TextChanged;
             CollectionNameTxtBox.TextChanged += CollectionNameTxtBox_TextChanged;
-            OriginTxtBox.TextChanged += OriginTxtBox_TextChanged;                 
+            OriginTxtBox.TextChanged += OriginTxtBox_TextChanged;
             IsVintageCheckBox.CheckedChanged += IsVintageCheckBox_CheckedChanged;
             StockNumeric.ValueChanged += TextBox_TextChanged;
 
             SizeLbl.Click += SizeLbl_Click;
             ConditionLbl.Click += ConditionLbl_Click;
+
+            ApproveBtn.Visible = false;
         }
 
         private void CollectionNameTxtBox_TextChanged(object sender, EventArgs e)
@@ -76,8 +78,6 @@ namespace Desktop_App.Products
             OriginCountryLbl.Content = $"Origin Country: {OriginTxtBox.Text}";
             ApproveBtn.Visible = true;
         }
-
-
 
         private void InitializeForm()
         {
@@ -159,7 +159,7 @@ namespace Desktop_App.Products
             {
                 newProduct = new VintageProduct(
                     condition: conditions[currentConditionIndex],
-                    id: 0, 
+                    id: 0,
                     name: NameTxtBox.Text,
                     brand: BrandTxtBox.Text,
                     description: DescriptionTxtBox.Text,
@@ -168,8 +168,8 @@ namespace Desktop_App.Products
                     size: sizes[currentSizeIndex],
                     amountInStock: (int)StockNumeric.Value,
                     price: PriceNumeric.Value,
-                    tags: new List<Tag>(), 
-                    images: new List<string>(), 
+                    tags: new List<Tag>(),
+                    images: new List<string>(),
                     releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
                 );
             }
@@ -191,8 +191,19 @@ namespace Desktop_App.Products
                     releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
                 );
             }
+            decimal recommendedPrice = newProduct.GetRecommendedPrice();
 
-            newProduct.GetPrice(); //usage of method, that makes discount regarding of product settings
+            DialogResult result = MessageBox.Show(
+                $"The recommended price for this product is {recommendedPrice:F2} $. Do you want to use this price?",
+                "Recommended Price",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                newProduct.Price = recommendedPrice;
+            }
+
             try
             {
                 if (productManager.AddProduct(newProduct))
@@ -234,6 +245,22 @@ namespace Desktop_App.Products
         private void GoBackBtn_Click(object sender, EventArgs e)
         {
             GoBackToProducts?.Invoke();
+        }
+
+        private void CollectionNameLbl_Click(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(CollectionNameTxtBox.Text))
+            {
+                MessageBox.Show(CollectionNameTxtBox.Text);
+            }
+        }
+
+        private void OriginCountryLbl_Click(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(OriginCountryLbl.Text))
+            {
+                MessageBox.Show(OriginCountryLbl.Text);
+            }
         }
     }
 }

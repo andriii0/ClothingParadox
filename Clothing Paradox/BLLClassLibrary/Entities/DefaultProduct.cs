@@ -19,7 +19,7 @@ namespace BLLClassLibrary.Entities
         {
             this.CollectionName = collectionName;
         }
-        public override void GetPrice()
+        public override decimal GetRecommendedPrice()
         {
             if (ReleaseDate.HasValue)
             {
@@ -27,9 +27,11 @@ namespace BLLClassLibrary.Entities
 
                 if (daysDifference <= 30)
                 {
-                    Price *= 1.10m;
+                    return Price * 1.10m;
                 }
             }
+
+            return Price;
         }
     }
 }

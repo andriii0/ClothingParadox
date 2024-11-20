@@ -18,28 +18,22 @@ namespace BLLClassLibrary.Entities
         {
             this.Condition = condition;
         }
-        public override void GetPrice()
+        public override decimal GetRecommendedPrice()
         {
-            if (!ReleaseDate.HasValue) return;
+            if (!ReleaseDate.HasValue)
+                return Price;
 
             int yearsOld = DateOnly.FromDateTime(DateTime.Now).Year - ReleaseDate.Value.Year;
 
-            switch (Condition)
+            decimal multiplier = Condition switch
             {
-                case Condition.Perfect:
-                    // If condition is perfect - price increases by 5%
-                    Price *= 1 + (0.05m * yearsOld);
-                    break;
+                Condition.Perfect => 1 + (0.05m * yearsOld), 
+                Condition.Good => 1 + (0.03m * yearsOld),    
+                Condition.Bad => 1.0m,                     
+                _ => 1.0m                                   
+            };
 
-                case Condition.Good:
-                    // If condition is good - price increases by 3%
-                    Price *= 1 + (0.03m * yearsOld);
-                    break;
-
-                case Condition.Bad:
-                    // price is the same if condition is bad
-                    break;
-            }
+            return Price * multiplier;
         }
     }
 }
