@@ -1,0 +1,60 @@
+using BLLClassLibrary.Entities;
+using BLLClassLibrary.Managers;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Web_App.DTO;
+
+namespace Web_App.Pages.Products
+{
+    public class ProductPageModel : PageModel
+    {
+        public ProductManager productManager;
+
+        [BindProperty]
+        public ProductModel productModel { get; set; }
+
+        public ProductPageModel(ProductManager productManager)
+        {
+            this.productManager = productManager;
+        }
+        public IActionResult? OnGet(int productId)
+        {
+            Product product = productManager.GetProductInfo(productId);
+            if (product == null)
+            {
+                ModelState.AddModelError("", "Product was not found.");
+                return RedirectToPage("/Products/Index");
+            }
+            InitializeProductModel(product);
+
+            return Page();
+        }
+
+        private void InitializeProductModel(Product product)
+        {
+            productModel = new ProductModel
+            {
+                Id = product.Id,
+                Name = product.Name,
+                Brand = product.Brand,
+                Description = product.Description,
+                Price = product.GetPriceWithDiscount(),
+                Images = product.Images,
+                MadeOf = product.MadeOf,
+                OriginCountry = product.OriginCountry,
+                Size = product.Size,
+                ReleaseDate = product.ReleaseDate
+            };
+
+            if (product is VintageProduct vintageProduct)
+            {
+                productModel.Condition = vintageProduct.Condition;
+            }
+            else if (product is DefaultProduct defaultProduct)
+            {
+                productModel.CollectionName = defaultProduct.CollectionName;
+            }
+        }
+
+    }
+}

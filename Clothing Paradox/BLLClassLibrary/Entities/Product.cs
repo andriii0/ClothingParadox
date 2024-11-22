@@ -40,6 +40,11 @@ namespace BLLClassLibrary.Entities
             this.ReleaseDate = releaseDate;
             this.DiscountStrategy = null;
             this.discount = null;
+
+            if (Images.Count == 0 )
+            {
+                Images.Add("https://blocks.astratic.com/img/general-img-landscape.png"); // basic link
+            }
         }
 
         public decimal GetPriceWithDiscount()
