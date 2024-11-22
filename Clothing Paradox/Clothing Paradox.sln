@@ -11,6 +11,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BLLClassLibrary", "BLLClass
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Web App", "Web App\Web App.csproj", "{FDA5EBD4-7D50-4943-A386-08111EE22E11}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestProject", "TestProject\TestProject.csproj", "{B366209F-99BC-486C-8C70-2C7E22220D98}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{FDA5EBD4-7D50-4943-A386-08111EE22E11}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FDA5EBD4-7D50-4943-A386-08111EE22E11}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FDA5EBD4-7D50-4943-A386-08111EE22E11}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B366209F-99BC-486C-8C70-2C7E22220D98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B366209F-99BC-486C-8C70-2C7E22220D98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B366209F-99BC-486C-8C70-2C7E22220D98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B366209F-99BC-486C-8C70-2C7E22220D98}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
