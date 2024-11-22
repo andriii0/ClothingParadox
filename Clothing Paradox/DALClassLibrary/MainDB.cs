@@ -29,15 +29,7 @@ namespace DALClassLibrary
             }
             catch (SqlException ex)
             {
-
-                if (ex.Number == 53) // Even tho it says error number is 40, in reality it is 53
-                {
-                    throw new InvalidOperationException("Could not connect to DB. Check connection to VPN", ex);
-                }
-                else
-                {
-                    throw ex;
-                }
+                throw new InvalidOperationException("Could not connect to DB. Check connection to VPN", ex);
             }
             catch (Exception ex)
             {

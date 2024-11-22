@@ -1,3 +1,4 @@
+using System.Data.SqlClient;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
@@ -38,33 +39,42 @@ namespace Desktop_App
                 return;
             }
 
-            User user = userManager.GetUserInfoByEmail(login);
-            if (user == null)
+            //exception handling for not connected db
+            try
             {
-                MessageBox.Show("User not found");
-                return;
-            }
-            if (!userManager.CheckPassword(user.Email, password))
-            {
-                MessageBox.Show("Incorrect credentials");
-                return;
-            }
+                User user = userManager.GetUserInfoByEmail(login);
 
-            if (user.Role == Role.Admin || user.Role == Role.SalesManager)
-            {
-                mainForm = new MainPage(user, userManager, this, productManager, tagManager);
-                mainForm.Show();
-                mainForm.LoggedOut += () => PasswordTxtBox.Clear();
-                this.Hide();
+                if (user == null)
+                {
+                    MessageBox.Show("User not found");
+                    return;
+                }
+
+                if (!userManager.CheckPassword(user.Email, password))
+                {
+                    MessageBox.Show("Incorrect credentials");
+                    return;
+                }
+
+                if (user.Role == Role.Admin || user.Role == Role.SalesManager)
+                {
+                    mainForm = new MainPage(user, userManager, this, productManager, tagManager);
+                    mainForm.Show();
+                    mainForm.LoggedOut += () => PasswordTxtBox.Clear();
+                    this.Hide();
+                }
+                else if (user.Role == Role.Customer)
+                {
+                    MessageBox.Show("You are not admin, so therefore you can not login into this application");
+                }
+                else
+                {
+                    MessageBox.Show("Unknown role");
+                }
             }
-            
-            else if (user.Role == Role.Customer)
+            catch (Exception ex)
             {
-                MessageBox.Show("You are not admin, so therefore you can not login into this application");
-            }
-            else
-            {
-                MessageBox.Show("Unknown role");
+                MessageBox.Show("You are not connected to VPN. Please, before using the application, ensure u are connected to CiscoVPN");
             }
         }
     }
