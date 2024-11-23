@@ -21,6 +21,6 @@ function triggerCartAnimation(event) {
         cartItemCount.textContent = currentCount + quantityToAdd;
     }
 
-    setTimeout(() => event.target.submit(), 150);
+    setTimeout(() => event.target.submit(), 350);
 }
 
