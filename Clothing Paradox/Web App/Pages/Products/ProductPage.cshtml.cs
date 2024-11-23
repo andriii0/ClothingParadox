@@ -3,6 +3,7 @@ using BLLClassLibrary.Managers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Web_App.DTO;
+using Web_App.Helpers;
 
 namespace Web_App.Pages.Products
 {
@@ -12,6 +13,9 @@ namespace Web_App.Pages.Products
 
         [BindProperty]
         public ProductModel productModel { get; set; }
+
+        [BindProperty]
+        public int SelectedQuantity { get; set; }
 
         public ProductPageModel(ProductManager productManager)
         {
@@ -43,7 +47,8 @@ namespace Web_App.Pages.Products
                 MadeOf = product.MadeOf,
                 OriginCountry = product.OriginCountry,
                 Size = product.Size,
-                ReleaseDate = product.ReleaseDate
+                ReleaseDate = product.ReleaseDate,
+                AmountInStock = product.AmountInStock
             };
 
             if (product is VintageProduct vintageProduct)
@@ -56,5 +61,25 @@ namespace Web_App.Pages.Products
             }
         }
 
+        public IActionResult OnPostAddToCart(int productId)
+        {
+            Product product = productManager.GetProductInfo(productId);
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            CartItem cartItem = new CartItem
+            {
+                ProductId = product.Id,
+                ProductName = product.Name,
+                Price = product.GetPriceWithDiscount(),
+                Quantity = SelectedQuantity
+            };
+
+            HttpContext.Session.AddToCart(cartItem);
+
+            return RedirectToPage();
+        }
     }
 }

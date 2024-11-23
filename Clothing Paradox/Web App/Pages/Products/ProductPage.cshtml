@@ -49,6 +49,7 @@
             <p><strong>Description:</strong> @Model.productModel.Description</p>
             <p><strong>Made of:</strong> @Model.productModel.MadeOf</p>
             <p><strong>Country of Origin:</strong> @Model.productModel.OriginCountry</p>
+            <p><strong>Quantity:</strong> @Model.productModel.AmountInStock</p>
             <p><strong>Size:</strong> @Model.productModel.Size</p>
             <p><strong>Release Date:</strong> @(Model.productModel.ReleaseDate?.ToString("yyyy-MM-dd") ?? "N/A")</p>
             <p>
@@ -73,7 +74,12 @@
             {
                 <p><strong>Collection:</strong> @Model.productModel.CollectionName</p>
             }
-            <button class="btn btn-primary mt-3">Add to Cart</button> <!-- does nothing for now -->
+            <form method="post" asp-page-handler="AddToCart" onclick="triggerCartAnimation(event)">
+                <input type="hidden" name="productId" value="@Model.productModel.Id" />
+                <label for="quantity">Quantity:</label>
+                <input type="number" name="SelectedQuantity" id="quantity" value="1" min="1" class="form-control" />
+                <button type="submit" id="add-to-cart-btn" class="btn btn-primary mt-3">Add to Cart</button>
+            </form>
         </div>
     </div>
 }

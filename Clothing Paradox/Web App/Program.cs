@@ -14,6 +14,14 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.LoginPath = "/Account/Login"; 
         options.AccessDeniedPath = "/Account/AccessDenied";
     });
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30); //30 minutes
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
 builder.Services.AddTransient<DiscountStrategyFactory>();
 builder.Services.AddTransient<IDiscountDAL, DiscountDB>();
 builder.Services.AddTransient<DiscountManager>();
@@ -21,6 +29,8 @@ builder.Services.AddTransient<IProductDAL, ProductDB>();
 builder.Services.AddTransient<ProductManager>();
 builder.Services.AddTransient<IUserDAL, UserDB>();
 builder.Services.AddTransient<UserManager>();
+
+
 
 
 var app = builder.Build();
@@ -36,6 +46,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseSession(); 
 app.UseAuthentication(); 
 app.UseAuthorization();  
 
