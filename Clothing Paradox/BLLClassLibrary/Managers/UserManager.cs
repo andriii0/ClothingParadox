@@ -73,5 +73,11 @@ namespace BLLClassLibrary.Managers
             var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
             return Regex.IsMatch(email, emailPattern);
         }
+        public bool CheckIfUserExists(string email)
+        {
+            List<User> users = GetAllUsers();
+            return users.Any(user => user.Email == email);
+        }
+
     }
 }

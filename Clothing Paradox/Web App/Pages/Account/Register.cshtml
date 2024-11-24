@@ -1,0 +1,60 @@
+﻿@page
+@model Web_App.Pages.Account.RegisterModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Sign Up";
+}
+<div class="container d-flex align-items-center justify-content-center mt-5" style="height: 80vh;">
+    <div class="row w-100">
+        <div class="col-md-6 d-flex flex-column justify-content-center">
+            <h2 class="text-center mb-4">Sign up</h2>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@error.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <form method="post">
+                <div class="register-form form-group">
+                    <label asp-for="RegisterFormModel.Name">Full Name</label>
+                    <input asp-for="RegisterFormModel.Name" required class="form-control" placeholder="John Doe" />
+                    <span asp-validation-for="RegisterFormModel.Name" class="text-danger"></span>
+
+                    <label asp-for="RegisterFormModel.Email" class="mt-3">Your Email</label>
+                    <input asp-for="RegisterFormModel.Email" type="email" required class="form-control" placeholder="example@email.com" />
+                    <span asp-validation-for="RegisterFormModel.Email" class="text-danger"></span>
+
+                    <label asp-for="RegisterFormModel.Password" class="mt-3">Password</label>
+                    <input asp-for="RegisterFormModel.Password" type="password" required class="form-control" placeholder="Password" />
+                    <span asp-validation-for="RegisterFormModel.Password" class="text-danger"></span>
+
+                    <label asp-for="RegisterFormModel.ConfirmPassword" class="mt-3">Repeat your password</label>
+                    <input asp-for="RegisterFormModel.ConfirmPassword" type="password" required class="form-control" placeholder="Confirm password" />
+                    <span asp-validation-for="RegisterFormModel.ConfirmPassword" class="text-danger"></span>
+                </div>
+
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" id="termsCheckbox" required />
+                    <label class="form-check-label" for="termsCheckbox">
+                        I agree to all statements in <a href="/terms" target="_blank">Terms of service</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-4">Register</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="/Account/Login">I am already a member</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 d-none d-md-flex justify-content-center align-items-center">
+            <img src="https://api.pictographic.io/images/notion/aI5ETV7zLvLhDecwT4yd.svg" alt="Illustration" class="img-fluid" style="max-height: 80%; object-fit: contain;" />
+        </div>
+    </div>
+</div>
