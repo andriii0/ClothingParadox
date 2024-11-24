@@ -16,13 +16,23 @@ namespace Web_App.Pages.Account
 
         private UserManager userManager;
 
+        public string? Notification { get; set; }
+
         public LoginModel(UserManager userManager)
         {
             this.userManager = userManager;
         }
 
-        public void OnGet()
+        public void OnGet(string? errorMsg, string? message)
         {
+            if (!string.IsNullOrEmpty(errorMsg))
+            {
+                ModelState.AddModelError(string.Empty, errorMsg);
+            }
+            if (!string.IsNullOrEmpty(message))
+            {
+                Notification = message;
+            }
         }
 
         public IActionResult OnPost()

@@ -1,33 +1,36 @@
 ﻿@page
 @model Web_App.Pages.Account.ProfileModel
 @{
+    Layout = "_Layout";
     ViewData["Title"] = "Profile";
 }
 
-<div class="container mt-5">
-    <h2 class="text-center">Profile</h2>
+<div class="container d-flex align-items-center justify-content-center mt-5" style="height: 80vh;">
+    <div class="row w-100">
+        <div class="col-md-6 d-none d-md-flex justify-content-center align-items-center">
+            <img src="https://i.postimg.cc/5NHFNDYj/Lined-Analysis-detectove-analyze.png" alt="Illustration" class="img-fluid" style="max-height: 100%; object-fit: contain;" />
+        </div>
 
-    <div class="row">
-        <div class="col-md-6 offset-md-3">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">User Information</h5>
-                    
-                    <p class="card-text"><strong>Name:</strong> @Model.ProfileFormModel.Name</p>
-                    <p class="card-text"><strong>Email:</strong> @Model.ProfileFormModel.Email</p>
-                    <p class="card-text"><strong>Phone Number:</strong> @Model.ProfileFormModel.PhoneNumber</p>
-                    <p class="card-text">
-                        <strong>Date of Birth:</strong> 
+        <div class="col-md-6 d-flex flex-column justify-content-center">
+            <div class="profile-card text-center">
+                <div class="profile-header">
+                    <h2>@Model.ProfileFormModel.Name</h2>
+                    <p class="profile-tagline text-muted">@Model.ProfileFormModel.Role</p>
+                </div>
+
+                <div class="profile-details mt-4">
+                    <p><strong>Email:</strong> @Model.ProfileFormModel.Email</p>
+                    <p><strong>Phone Number:</strong> @Model.ProfileFormModel.PhoneNumber</p>
+                    <p><strong>Date of Birth:</strong> 
                         @(Model.ProfileFormModel.DateOfBirth.HasValue 
                             ? Model.ProfileFormModel.DateOfBirth.Value.ToString("yyyy-MM-dd") 
                             : "Not Provided")
                     </p>
-                    <p class="card-text"><strong>Role:</strong> @Model.ProfileFormModel.Role</p>
-
-                    <form method="post" asp-page-handler="Logout">
-                        <button type="submit" class="btn btn-danger mt-3">Logout</button>
-                    </form>
                 </div>
+
+                <form method="post" asp-page-handler="Logout" class="mt-4">
+                    <button type="submit" class="btn btn-danger w-50">Logout</button>
+                </form>
             </div>
         </div>
     </div>

@@ -40,7 +40,7 @@ namespace Web_App.Pages.Account
             User? user = this.GetUserByCookie();
 
             if (user == null)
-                return RedirectToPage("/Account/Login");
+                return RedirectToPage("/Account/Login", new { errorMsg = "Please, log in to see your profile" });
 
             this.ProfileFormModel.Name = user.Name;
             this.ProfileFormModel.Email = user.Email;

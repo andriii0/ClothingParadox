@@ -4,33 +4,48 @@
     Layout = "_Layout";
     ViewData["Title"] = "Login";
 }
-<div class="container mt-5">
-    <h2 class="text-center">Login</h2>
-    
-    @if (!ViewData.ModelState.IsValid)
-    {
-        <div class="alert alert-danger">
-            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+<div class="container d-flex align-items-center justify-content-center mt-5" style="height: 80vh;">
+    <div class="row w-100">
+        <div class="col-md-6 d-none d-md-flex justify-content-center align-items-center">
+            <img src="https://i.postimg.cc/K81XWrH6/Lined-Almirah-closet-clothing-cupboard-1.png" alt="Illustration" class="img-fluid" style="max-height: 100%; object-fit: contain;" />
+        </div>
+
+        <div class="col-md-6 d-flex flex-column justify-content-center">
+            <h2 class="text-center mb-4">Login</h2>
+
+            @if (!string.IsNullOrEmpty(Model.Notification))
             {
-                <p>@error.ErrorMessage</p>
+                <div class="alert alert-info">
+                    <p>@Model.Notification</p>
+                </div>
             }
-        </div>
-    }
-    
-    <form method="post">
-        <div class="login-form form-group">
-            <label asp-for="LoginFormModel.Email">Type email</label>
-            <input asp-for="LoginFormModel.Email" required class="form-control" placeholder="Email" />
-            <span asp-validation-for="LoginFormModel.Email" class="text-danger"></span>
 
-            <label asp-for="LoginFormModel.Password">Type password</label>
-            <input asp-for="LoginFormModel.Password" type="password" required class="form-control" placeholder="Password" />
-            <span asp-validation-for="LoginFormModel.Password" class="text-danger"></span>
-        </div>
-        <button type="submit" class="btn btn-primary">Submit</button>
-    </form>
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@error.ErrorMessage</p>
+                    }
+                </div>
+            }
 
-    <div class="text-center mt-3">
-        <a href="/Account/Register">Don't have an account? Register here.</a>
+            <form method="post">
+                <div class="login-form form-group">
+                    <label asp-for="LoginFormModel.Email">Email</label>
+                    <input asp-for="LoginFormModel.Email" required class="form-control" placeholder="Email" />
+                    <span asp-validation-for="LoginFormModel.Email" class="text-danger"></span>
+
+                    <label asp-for="LoginFormModel.Password" class="mt-3">Password</label>
+                    <input asp-for="LoginFormModel.Password" type="password" required class="form-control" placeholder="Password" />
+                    <span asp-validation-for="LoginFormModel.Password" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-4">Submit</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="/Account/Register">Don't have an account? Register here.</a>
+            </div>
+        </div>
     </div>
 </div>

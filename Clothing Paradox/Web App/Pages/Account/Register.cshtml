@@ -29,6 +29,14 @@
                     <input asp-for="RegisterFormModel.Email" type="email" required class="form-control" placeholder="example@email.com" />
                     <span asp-validation-for="RegisterFormModel.Email" class="text-danger"></span>
 
+                    <label asp-for="RegisterFormModel.DateOfBirth" class="mt-3">Date of Birth</label>
+                    <input asp-for="RegisterFormModel.DateOfBirth" type="date" class="form-control" />
+                    <span asp-validation-for="RegisterFormModel.DateOfBirth" class="text-danger"></span>
+
+                    <label asp-for="RegisterFormModel.PhoneNumber" class="mt-3">Phone Number</label>
+                    <input asp-for="RegisterFormModel.PhoneNumber" type="tel" class="form-control" placeholder="+1-234-567-8901" />
+                    <span asp-validation-for="RegisterFormModel.PhoneNumber" class="text-danger"></span>
+
                     <label asp-for="RegisterFormModel.Password" class="mt-3">Password</label>
                     <input asp-for="RegisterFormModel.Password" type="password" required class="form-control" placeholder="Password" />
                     <span asp-validation-for="RegisterFormModel.Password" class="text-danger"></span>
@@ -41,12 +49,13 @@
                 <div class="form-check mt-3">
                     <input class="form-check-input" type="checkbox" id="termsCheckbox" required />
                     <label class="form-check-label" for="termsCheckbox">
-                        I agree to all statements in <a href="/terms" target="_blank">Terms of service</a>
+                        I agree to all statements in <a href="https://en.wikipedia.org/wiki/Terms_of_service#:~:text=Terms%20of%20service%20(also%20known,wants%20to%20use%20that%20service." target="_blank">Terms of service</a>
                     </label>
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100 mt-4">Register</button>
             </form>
+
 
             <div class="text-center mt-3">
                 <a href="/Account/Login">I am already a member</a>
@@ -54,7 +63,7 @@
         </div>
 
         <div class="col-md-6 d-none d-md-flex justify-content-center align-items-center">
-            <img src="https://api.pictographic.io/images/notion/aI5ETV7zLvLhDecwT4yd.svg" alt="Illustration" class="img-fluid" style="max-height: 80%; object-fit: contain;" />
+            <img src="https://i.postimg.cc/x1wZ4rHm/Lined-Almirah-closet-clothing-cupboard.png" alt="Illustration" class="img-fluid" style="max-height: 100%; object-fit: contain;" />
         </div>
     </div>
 </div>

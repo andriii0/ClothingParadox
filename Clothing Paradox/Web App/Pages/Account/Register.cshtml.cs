@@ -62,7 +62,7 @@ namespace Web_App.Pages.Account
                 return Page();
             }
 
-            return RedirectToPage("/Account/Login");
+            return RedirectToPage("/Account/Login", new { message = "Registration successful. Please log in with your credentials." });
         }
 
     }
