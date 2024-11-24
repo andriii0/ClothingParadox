@@ -73,6 +73,16 @@ namespace Desktop_App.Properties {
         /// <summary>
         ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap _Lined____Almirah_closet_clothing_cupboard {
+            get {
+                object obj = ResourceManager.GetObject("(Lined) - Almirah closet clothing cupboard", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap general_img_portrait {
             get {
                 object obj = ResourceManager.GetObject("general-img-portrait", resourceCulture);

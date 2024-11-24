@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CuoreUI.Winforms" Version="2024.11.2" />
+    <PackageReference Include="CuoreUI.Winforms" Version="2024.11.14" />
   </ItemGroup>
 
   <ItemGroup>
