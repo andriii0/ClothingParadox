@@ -15,7 +15,7 @@
         {
             <div class="col">
                 <div class="card h-100 product-card"
-                     onclick="location.href='@Url.Page("Details", new { id = product.Id })'"
+                     onclick="location.href='@Url.Page("Products/ProductPage", new { productId = product.Id })'"
                      style="cursor: pointer;">
                     <img src="@(product.Images.FirstOrDefault())"
                          class="card-img-top product-image" alt="@product.Name" />
