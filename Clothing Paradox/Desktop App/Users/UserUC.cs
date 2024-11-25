@@ -28,8 +28,8 @@ namespace Desktop_App.Users
         public void SetUserData(User user)
         {
             NameLabel.Content = user.Name;
-            AddressLabel.Content = user.Address;
-            PhoneNumberLabel.Content = user.PhoneNumber;
+            AddressLabel.Content = user.Address ?? "No address";
+            PhoneNumberLabel.Content = user.PhoneNumber ?? "No phone";
             if (user.Role == Role.Admin)
             {
                 RoleLabel.Content = "Admin";
