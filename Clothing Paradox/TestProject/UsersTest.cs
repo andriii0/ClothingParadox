@@ -5,48 +5,45 @@ using BLLClassLibrary.Interfaces.DALInterfaces;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
-using Moq;
 using BLLClassLibrary.Enums;
+using TestProject.DAL;
 
 namespace TestProject
 {
     [TestClass]
     public class UserManagerTests
     {
-        private Mock<IUserDAL> _mockUserDAL;
-        private UserManager _userManager;
+        private FakeUserDB fakeUserDB;
+        private UserManager userManager;
 
         [TestInitialize]
         public void Setup()
         {
-            _mockUserDAL = new Mock<IUserDAL>();
-            _userManager = new UserManager(_mockUserDAL.Object);
+            fakeUserDB = new FakeUserDB();
+            userManager = new UserManager(fakeUserDB);
         }
 
         [TestMethod]
         public void AddUser_ValidUser_ReturnsTrue()
         {
-            // Arrange
             var user = new User(
-                id: 1,
+                id: 0,
                 name: "Test User",
                 dateOfBirth: new DateOnly(1990, 1, 1),
                 phoneNumber: "1234567890",
-                email: "testexamplecom",
+                email: "test@example.com",
                 address: "Test Address",
-                passwordHash: "", 
+                passwordHash: "",
                 orders: new List<Order>(),
                 role: Role.Customer
             );
             string password = "securepassword";
 
-            _mockUserDAL.Setup(ud => ud.AddUser(It.IsAny<User>())).Returns(true);
+            bool result = userManager.AddUser(user, password);
 
-            var result = _userManager.AddUser(user, password);
-
-            Assert.IsTrue(result);
-            Assert.IsNotNull(user.PasswordHash); 
-            _mockUserDAL.Verify(ud => ud.AddUser(user), Times.Once);
+            Assert.IsTrue(result, "Expected AddUser to return true for a valid user.");
+            Assert.IsNotNull(user.PasswordHash, "PasswordHash should not be null after adding a user.");
+            Assert.AreEqual(1, fakeUserDB.GetAllUsers().Count, "User should be added to the list.");
         }
 
         [TestMethod]
@@ -54,7 +51,7 @@ namespace TestProject
         {
             string email = "valid.email@example.com";
 
-            var result = _userManager.ValidateEmail(email);
+            bool result = userManager.ValidateEmail(email);
 
             Assert.IsTrue(result);
         }
@@ -64,7 +61,7 @@ namespace TestProject
         {
             string email = "invalid-email";
 
-            var result = _userManager.ValidateEmail(email);
+            bool result = userManager.ValidateEmail(email);
 
             Assert.IsFalse(result);
         }
@@ -83,19 +80,17 @@ namespace TestProject
                 orders: new List<Order>(),
                 role: Role.Customer
             );
-            _mockUserDAL.Setup(ud => ud.GetUserInfo(1)).Returns(user);
+            fakeUserDB.AddUser(user);
 
-            var result = _userManager.GetUserInfo(1);
+            User result = userManager.GetUserInfo(1);
 
             Assert.IsNotNull(result);
             Assert.AreEqual(user.Email, result.Email);
-            _mockUserDAL.Verify(ud => ud.GetUserInfo(1), Times.Once);
         }
 
         [TestMethod]
         public void CheckPassword_ValidPassword_ReturnsTrue()
         {
-            // Arrange
             var user = new User(
                 id: 1,
                 name: "Test User",
@@ -103,13 +98,15 @@ namespace TestProject
                 phoneNumber: "1234567890",
                 email: "test@example.com",
                 address: "Test Address",
-                passwordHash: Convert.ToBase64String(SHA256.Create().ComputeHash(Encoding.UTF8.GetBytes("securepassword"))),
+                passwordHash: Convert.ToBase64String(SHA256.Create()
+                    .ComputeHash(Encoding.UTF8.GetBytes("securepassword"))),
                 orders: new List<Order>(),
                 role: Role.Customer
             );
-            _mockUserDAL.Setup(ud => ud.GetUserInfoByEmail("test@example.com")).Returns(user);
+            fakeUserDB.AddUser(user);
 
-            var result = _userManager.CheckPassword("test@example.com", "securepassword");
+
+            bool result = userManager.CheckPassword("test@example.com", "securepassword");
 
             Assert.IsTrue(result);
         }
@@ -124,13 +121,14 @@ namespace TestProject
                 phoneNumber: "1234567890",
                 email: "test@example.com",
                 address: "Test Address",
-                passwordHash: Convert.ToBase64String(SHA256.Create().ComputeHash(Encoding.UTF8.GetBytes("securepassword"))),
+                passwordHash: Convert.ToBase64String(SHA256.Create()
+                    .ComputeHash(Encoding.UTF8.GetBytes("securepassword"))),
                 orders: new List<Order>(),
                 role: Role.Customer
             );
-            _mockUserDAL.Setup(ud => ud.GetUserInfoByEmail("test@example.com")).Returns(user);
+            fakeUserDB.AddUser(user);
 
-            var result = _userManager.CheckPassword("test@example.com", "wrongpassword");
+            bool result = userManager.CheckPassword("test@example.com", "wrongpassword");
 
             Assert.IsFalse(result);
         }
@@ -163,12 +161,12 @@ namespace TestProject
                     role: Role.SalesManager
                 )
             };
-            _mockUserDAL.Setup(ud => ud.GetAllUsers()).Returns(users);
+            foreach (var user in users)
+                fakeUserDB.AddUser(user);
 
-            var result = _userManager.GetAllUsers();
+            List<User> result = userManager.GetAllUsers();
 
-            Assert.AreEqual(2, result.Count);
-            _mockUserDAL.Verify(ud => ud.GetAllUsers(), Times.Once);
+            Assert.AreEqual(2, result.Count, "Expected two users in the result.");
         }
     }
 }
