@@ -15,6 +15,9 @@ namespace BLLClassLibrary.Managers
         private IDiscountDAL discountDAL;
         private DiscountStrategyFactory discountStrategyFactory;
 
+        private const int LOW_STOCK = 10;
+        private const int LOW_STOCK_DISCOUNT = 10; //%
+
         public DiscountManager(IDiscountDAL discountDAL, DiscountStrategyFactory discountStrategyFactory)
         {
             this.discountDAL = discountDAL;
@@ -39,10 +42,13 @@ namespace BLLClassLibrary.Managers
         public void ApplyDiscount(Product product)
         {
             Discount? discount = GetDiscountByProductId(product.Id);
+            CreateLowStockDiscount(product); // low stock discount
+
             IDiscountStrategy? strategy = discountStrategyFactory.GetStrategy(discount);
             product.discount = discount;
             product.DiscountStrategy = strategy;
         }
+
 
         public Discount? GetDiscountById(int id)
         {
@@ -58,6 +64,22 @@ namespace BLLClassLibrary.Managers
         {
             return discountDAL.GetDiscountByProductId(productId);
         }
+        public void CreateLowStockDiscount(Product product)
+        {
+            if (product.AmountInStock < LOW_STOCK && GetDiscountByProductId(product.Id) == null)
+            {
+                Discount lowStockDiscount = new Discount(
+                    0,
+                    "Low Stock Discount",
+                    LOW_STOCK_DISCOUNT,
+                    true,
+                    product.Id
+                );
+
+                CreateDiscount(lowStockDiscount);
+            }
+        }
+
     }
 }
 

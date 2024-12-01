@@ -404,6 +404,7 @@
             PriceNumeric.Size = new Size(167, 35);
             PriceNumeric.TabIndex = 0;
             PriceNumeric.ValueChanged += PriceNumeric_ValueChanged;
+            PriceNumeric.Click += PriceNumeric_Click;
             // 
             // Panel
             // 

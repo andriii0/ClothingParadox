@@ -358,5 +358,10 @@ namespace Desktop_App.Products
                 MessageBox.Show(OriginCountryLbl.Text);
             }
         }
+
+        private void PriceNumeric_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show($"Price with discount - {product.GetPriceWithDiscount()}");
+        }
     }
 }
