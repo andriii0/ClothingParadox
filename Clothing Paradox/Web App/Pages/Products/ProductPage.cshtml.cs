@@ -21,9 +21,14 @@ namespace Web_App.Pages.Products
         {
             this.productManager = productManager;
         }
-        public IActionResult? OnGet(int productId)
+        public IActionResult? OnGet(int? productId)
         {
-            Product product = productManager.GetProductInfo(productId);
+            if (productId == null)
+            {
+                ModelState.AddModelError("", "Product was not found.");
+                return RedirectToPage("/Products/Index");
+            }
+            Product product = productManager.GetProductInfo((int)productId);
             if (product == null)
             {
                 ModelState.AddModelError("", "Product was not found.");
