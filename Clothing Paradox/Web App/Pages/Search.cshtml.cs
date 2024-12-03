@@ -28,6 +28,7 @@ namespace Web_App.Pages.Products
                 .Count(p => string.IsNullOrEmpty(SearchModel.Search) ||
                             p.Name.Contains(SearchModel.Search, StringComparison.OrdinalIgnoreCase) ||
                             p.Brand.Contains(SearchModel.Search, StringComparison.OrdinalIgnoreCase));
+            //  TODO in DB layer
         }
 
         public IActionResult OnGet(string? search, int? searchPage)
@@ -41,7 +42,7 @@ namespace Web_App.Pages.Products
                 .Where(p => string.IsNullOrEmpty(SearchModel.Search) ||
                             p.Name.Contains(SearchModel.Search, StringComparison.OrdinalIgnoreCase) ||
                             p.Brand.Contains(SearchModel.Search, StringComparison.OrdinalIgnoreCase))
-                .ToList();
+                .ToList(); //  TODO in DB layer
 
             Products = allProducts
                 .Skip((Page - 1) * ITEMS_PER_PAGE)
