@@ -11,6 +11,7 @@ using Web_App.DTO;
 
 namespace Web_App.Pages.Account
 {
+    [Authorize]
     public class ProfileModel : PageModel
     {
         [BindProperty] public ProfileFormModel ProfileFormModel { get; set; }
@@ -38,9 +39,6 @@ namespace Web_App.Pages.Account
         public IActionResult OnGet()
         {
             User? user = this.GetUserByCookie();
-
-            if (user == null)
-                return RedirectToPage("/Account/Login", new { errorMsg = "Please, log in to see your profile" });
 
             this.ProfileFormModel.Name = user.Name;
             this.ProfileFormModel.Email = user.Email;
