@@ -38,11 +38,7 @@ namespace Web_App.Pages.Products
 
             SearchModel.Search = search?.Trim() ?? string.Empty;
 
-            var allProducts = _productManager.GetAllProducts()
-                .Where(p => string.IsNullOrEmpty(SearchModel.Search) ||
-                            p.Name.Contains(SearchModel.Search, StringComparison.OrdinalIgnoreCase) ||
-                            p.Brand.Contains(SearchModel.Search, StringComparison.OrdinalIgnoreCase))
-                .ToList(); //  TODO in DB layer
+            var allProducts = _productManager.SearchProducts(SearchModel.Search);
 
             Products = allProducts
                 .Skip((Page - 1) * ITEMS_PER_PAGE)

@@ -54,6 +54,19 @@ namespace BLLClassLibrary.Managers
             return products;
         }
 
+        public List<Product> SearchProducts(string search)
+        {
+            List<Product> products = productDAL.SearchProducts(search);
+
+            foreach (Product product in products)
+            {
+                ApplyDiscountToProduct(product);
+            }
+
+            return products;
+        }
+
+
         //algorithm for discount if product is low stock
         private void ApplyDiscountToProduct(Product product)
         {

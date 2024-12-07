@@ -14,6 +14,7 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         bool DeleteProduct(Product product);
         Product GetProductInfo(int id);
         List<Product> GetAllProducts();
+        List<Product> SearchProducts(string search);
 
         // methods for images
         List<string> GetProductImages(int productId);

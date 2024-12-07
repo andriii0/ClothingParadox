@@ -17,6 +17,17 @@ namespace DAL
         private const string GET_ALL_PRODUCTS = "SELECT * FROM Products;";
         private const string GET_PRODUCT_IMAGES = "SELECT * FROM ProductImages WHERE ProductId = @ProductId;";
         private const string ADD_PRODUCT_IMAGE = "INSERT INTO ProductImages (ProductId, ImageUrl) VALUES (@ProductId, @ImageUrl);";
+        private const string SEARCH_PRODUCTS = @"
+            SELECT * FROM Products
+            WHERE 
+                (@Search IS NULL OR 
+                 Name LIKE '%' + @Search + '%' OR 
+                 Brand LIKE '%' + @Search + '%' OR
+                 CollectionName LIKE '%' + @Search + '%' OR
+                 CAST(Price AS NVARCHAR) LIKE '%' + @Search + '%' OR
+                 CAST(Condition AS NVARCHAR) LIKE '%' + @Search + '%' OR
+                 CAST(AmountInStock AS NVARCHAR) LIKE '%' + @Search + '%'
+                );";
 
         public bool AddProduct(Product product)
         {
@@ -248,6 +259,67 @@ namespace DAL
             catch (SqlException ex)
             {
                 throw new Exception("Error fetching all products.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return products;
+        }
+
+        public List<Product> SearchProducts(string search)
+        {
+            List<Product> products = new List<Product>();
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(SEARCH_PRODUCTS))
+                {
+                    OpenConnection();
+                    cmd.Parameters.AddWithValue("@Search", string.IsNullOrEmpty(search) ? (object)DBNull.Value : search);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int id = (int)reader["Id"];
+                            string name = reader["Name"].ToString();
+                            string brand = reader["Brand"].ToString();
+                            string description = reader["Description"].ToString();
+                            string madeOf = reader["MadeOf"].ToString();
+                            string originCountry = reader["OriginCountry"].ToString();
+                            Size size = (Size)(int)reader["Size"];
+                            int amountInStock = (int)reader["AmountInStock"];
+                            decimal price = (decimal)reader["Price"];
+                            bool isVintage = (bool)reader["IsVintage"];
+
+                            DateOnly? releaseDate = reader["ReleaseDate"] != DBNull.Value
+                                ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
+                                : null;
+
+                            Product product;
+
+                            if (isVintage)
+                            {
+                                string conditionString = reader["Condition"].ToString();
+                                Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
+                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
+                            }
+                            else
+                            {
+                                string? collectionName = reader["CollectionName"].ToString();
+                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
+                            }
+
+                            products.Add(product);
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error searching: ", ex);
             }
             finally
             {
