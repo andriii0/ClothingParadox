@@ -15,7 +15,7 @@ namespace BLLClassLibrary.Entities
         public string MadeOf { get; private set; }
         public string OriginCountry { get; private set; }
         public Size Size { get; private set; }
-        public int AmountInStock { get; private set; }
+        public int AmountInStock { get; set; } //public set due to cart service
         public decimal Price { get; set; }
         public List<Tag>? Tags { get; private set; }
         public List<string>? Images { get; set; }

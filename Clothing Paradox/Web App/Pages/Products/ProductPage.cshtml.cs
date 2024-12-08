@@ -68,23 +68,36 @@ namespace Web_App.Pages.Products
 
         public IActionResult OnPostAddToCart(int productId)
         {
-            Product product = productManager.GetProductInfo(productId);
-            if (product == null)
+            try
             {
-                return NotFound();
+                Product product = productManager.GetProductInfo(productId);
+                if (product == null)
+                {
+                    ModelState.AddModelError("", "Product not found.");
+                    return Page();
+                }
+
+                CartItem cartItem = new CartItem
+                {
+                    ProductId = product.Id,
+                    ProductName = product.Name,
+                    Price = product.GetPriceWithDiscount(),
+                    Quantity = SelectedQuantity
+                };
+
+                HttpContext.Session.AddToCart(cartItem, productManager);
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError("", ex.Message);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", "An unexpected error occurred. Please try again later.");
             }
 
-            CartItem cartItem = new CartItem
-            {
-                ProductId = product.Id,
-                ProductName = product.Name,
-                Price = product.GetPriceWithDiscount(),
-                Quantity = SelectedQuantity
-            };
-
-            HttpContext.Session.AddToCart(cartItem);
-
-            return RedirectToPage();
+            return Page();
         }
+
     }
 }

@@ -66,6 +66,21 @@ namespace BLLClassLibrary.Managers
             return products;
         }
 
+        public void UpdateProductStock(int productId, int quantityChange)
+        {
+            Product product = GetProductInfo(productId);
+
+            if (product == null)
+                throw new InvalidOperationException("Product not found.");
+
+            product.AmountInStock += quantityChange;
+
+            if (product.AmountInStock < 0)
+                throw new InvalidOperationException("Stock cannot be negative.");
+
+            UpdateProduct(product);
+        }
+
 
         //algorithm for discount if product is low stock
         private void ApplyDiscountToProduct(Product product)
