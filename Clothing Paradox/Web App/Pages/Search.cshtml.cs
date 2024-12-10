@@ -8,7 +8,7 @@ namespace Web_App.Pages.Products
 {
     public class SearchPageModel : PageModel
     {
-        private readonly ProductManager _productManager;
+        private readonly ProductManager productManager;
         public const int ITEMS_PER_PAGE = 10;
 
         [BindProperty]
@@ -19,16 +19,12 @@ namespace Web_App.Pages.Products
 
         public SearchPageModel(ProductManager productManager)
         {
-            _productManager = productManager;
+            this.productManager = productManager;
         }
 
         public int CountProducts()
         {
-            return _productManager.GetAllProducts()
-                .Count(p => string.IsNullOrEmpty(SearchModel.Search) ||
-                            p.Name.Contains(SearchModel.Search, StringComparison.OrdinalIgnoreCase) ||
-                            p.Brand.Contains(SearchModel.Search, StringComparison.OrdinalIgnoreCase));
-            //  TODO in DB layer
+            return productManager.SearchProducts(SearchModel.Search).Count;
         }
 
         public IActionResult OnGet(string? search, int? searchPage)
@@ -38,7 +34,7 @@ namespace Web_App.Pages.Products
 
             SearchModel.Search = search?.Trim() ?? string.Empty;
 
-            var allProducts = _productManager.SearchProducts(SearchModel.Search);
+            var allProducts = productManager.SearchProducts(SearchModel.Search);
 
             Products = allProducts
                 .Skip((Page - 1) * ITEMS_PER_PAGE)
