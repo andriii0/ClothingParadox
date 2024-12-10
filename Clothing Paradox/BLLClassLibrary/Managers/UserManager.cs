@@ -14,28 +14,37 @@ namespace BLLClassLibrary.Managers
     {
         private IUserDAL userDAL;
 
-        public UserManager(IUserDAL userDAL) 
+        public UserManager(IUserDAL userDAL)
         {
             this.userDAL = userDAL;
         }
 
         public bool AddUser(User user, string? password)
         {
+            if (CheckIfUserExists(user.Email))
+            {
+                return false;
+            }
+
             user.PasswordHash = HashPassword(password);
             return userDAL.AddUser(user);
         }
+
         public void UpdateUser(User user)
         {
             userDAL.UpdateUser(user);
         }
+
         public void DeleteUser(User user)
         {
             userDAL.DeleteUser(user);
         }
+
         public User GetUserInfo(int id)
         {
             return userDAL.GetUserInfo(id);
         }
+
         public User GetUserInfoByEmail(string email)
         {
             return userDAL.GetUserInfoByEmail(email);
@@ -73,11 +82,10 @@ namespace BLLClassLibrary.Managers
             var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
             return Regex.IsMatch(email, emailPattern);
         }
-        public bool CheckIfUserExists(string email)
-        {
-            List<User> users = GetAllUsers();
-            return users.Any(user => user.Email == email);
-        }
 
+        private bool CheckIfUserExists(string email)
+        {
+            return userDAL.GetUserInfoByEmail(email) != null;
+        }
     }
 }

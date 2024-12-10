@@ -1,4 +1,5 @@
-﻿using BLLClassLibrary.Enums;
+﻿using BLLClassLibrary.Entities;
+using BLLClassLibrary.Enums;
 
 namespace Web_App.DTO
 {
@@ -11,5 +12,14 @@ namespace Web_App.DTO
         public Role Role { get; set; }
 
         public ProfileFormModel(){}
+
+        public ProfileFormModel(User user)
+        {
+            Name = user.Name;
+            Email = user.Email;
+            DateOfBirth = user.DateOfBirth;
+            PhoneNumber = user.PhoneNumber;
+            Role = user.Role;
+        }
     }
 }

@@ -20,7 +20,6 @@ namespace Web_App.Pages.Account
 
         public ProfileModel(UserManager userManager)
         {
-            this.ProfileFormModel = new ProfileFormModel();
             this.userManager = userManager;
         }
 
@@ -40,11 +39,7 @@ namespace Web_App.Pages.Account
         {
             User? user = this.GetUserByCookie();
 
-            this.ProfileFormModel.Name = user.Name;
-            this.ProfileFormModel.Email = user.Email;
-            this.ProfileFormModel.DateOfBirth = user.DateOfBirth;
-            this.ProfileFormModel.PhoneNumber = user.PhoneNumber;
-            this.ProfileFormModel.Role = user.Role;
+            this.ProfileFormModel = new ProfileFormModel(user);
 
             return Page();
         }
