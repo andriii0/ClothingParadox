@@ -20,5 +20,30 @@ namespace Web_App.DTO
         public Condition? Condition { get;  set; }
 
         public ProductModel(){}
+
+        public ProductModel(Product product)
+        {
+            Id = product.Id;
+            Name = product.Name;
+            Brand = product.Brand;
+            Description = product.Description;
+            MadeOf = product.MadeOf;
+            OriginCountry = product.OriginCountry;
+            Size = product.Size;
+            AmountInStock = product.AmountInStock;
+            Price = product.GetPriceWithDiscount();
+            Images = product.Images;
+            ReleaseDate = product.ReleaseDate;
+
+            if (product is VintageProduct vintageProduct)
+            {
+                Condition = vintageProduct.Condition;
+            }
+            else if (product is DefaultProduct defaultProduct)
+            {
+                CollectionName = defaultProduct.CollectionName;
+            }
+        }
+
     }
 }

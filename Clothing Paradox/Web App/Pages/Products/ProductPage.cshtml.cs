@@ -34,47 +34,34 @@ namespace Web_App.Pages.Products
                 ModelState.AddModelError("", "Product was not found.");
                 return RedirectToPage("/Products/Index");
             }
-            InitializeProductModel(product);
+
+            productModel = new ProductModel(product);
 
             return Page();
         }
 
-        private void InitializeProductModel(Product product)
-        {
-            productModel = new ProductModel
-            {
-                Id = product.Id,
-                Name = product.Name,
-                Brand = product.Brand,
-                Description = product.Description,
-                Price = product.GetPriceWithDiscount(),
-                Images = product.Images,
-                MadeOf = product.MadeOf,
-                OriginCountry = product.OriginCountry,
-                Size = product.Size,
-                ReleaseDate = product.ReleaseDate,
-                AmountInStock = product.AmountInStock
-            };
-
-            if (product is VintageProduct vintageProduct)
-            {
-                productModel.Condition = vintageProduct.Condition;
-            }
-            else if (product is DefaultProduct defaultProduct)
-            {
-                productModel.CollectionName = defaultProduct.CollectionName;
-            }
-        }
-
-        public IActionResult OnPostAddToCart(int productId)
+        public IActionResult OnPostAddToCart(int? productId)
         {
             try
             {
-                Product product = productManager.GetProductInfo(productId);
-                if (product == null)
+                if (productId == null)
                 {
                     ModelState.AddModelError("", "Product not found.");
                     return Page();
+                }
+
+                Product product = productManager.GetProductInfo((int)productId);
+                if (product == null)
+                {
+                    ModelState.AddModelError("", "Product is not available.");
+                    return Page();
+                }
+
+                productModel = new ProductModel(product);
+
+                if (!ModelState.IsValid)
+                {
+                    return Page(); 
                 }
 
                 CartItem cartItem = new CartItem
@@ -85,7 +72,7 @@ namespace Web_App.Pages.Products
                     Quantity = SelectedQuantity
                 };
 
-                HttpContext.Session.AddToCart(cartItem, productManager);
+                HttpContext.Session.AddToCart(cartItem, this.productManager);
             }
             catch (InvalidOperationException ex)
             {
@@ -98,6 +85,5 @@ namespace Web_App.Pages.Products
 
             return Page();
         }
-
     }
 }
