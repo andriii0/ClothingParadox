@@ -49,13 +49,13 @@ namespace Web_App.Pages.Account
                 return Page();
             }
 
-            if (!userManager.CheckPassword(LoginFormModel.Email, LoginFormModel.Password))
+            var user = userManager.GetUserInfoByEmail(LoginFormModel.Email);
+
+            if (!userManager.CheckPassword(user, LoginFormModel.Password))
             {
                 ModelState.AddModelError(string.Empty, "Invalid password or User does not exist.");
                 return Page();
             }
-
-            var user = userManager.GetUserInfoByEmail(LoginFormModel.Email);
 
             var claims = new List<Claim>
             {

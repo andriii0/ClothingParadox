@@ -50,9 +50,8 @@ namespace BLLClassLibrary.Managers
             return userDAL.GetUserInfoByEmail(email);
         }
 
-        public bool CheckPassword(string email, string password)
+        public bool CheckPassword(User user, string password)
         {
-            User user = GetUserInfoByEmail(email);
             if (user == null)
             {
                 return false;

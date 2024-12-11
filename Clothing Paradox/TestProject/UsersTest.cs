@@ -106,7 +106,7 @@ namespace TestProject
             fakeUserDB.AddUser(user);
 
 
-            bool result = userManager.CheckPassword("test@example.com", "securepassword");
+            bool result = userManager.CheckPassword(user, "securepassword");
 
             Assert.IsTrue(result);
         }
@@ -128,7 +128,7 @@ namespace TestProject
             );
             fakeUserDB.AddUser(user);
 
-            bool result = userManager.CheckPassword("test@example.com", "wrongpassword");
+            bool result = userManager.CheckPassword(user, "wrongpassword");
 
             Assert.IsFalse(result);
         }

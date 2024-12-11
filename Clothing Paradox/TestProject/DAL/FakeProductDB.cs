@@ -45,6 +45,25 @@ namespace TestProject.DAL
             return new List<Product>(products);
         }
 
+        public List<Product> SearchProducts(string search)
+        {
+            if (string.IsNullOrEmpty(search))
+            {
+                return new List<Product>(products);
+            }
+
+            search = search.ToLower();
+
+            return products.Where(p =>
+                (p.Name != null && p.Name.ToLower().Contains(search)) ||
+                (p.Brand != null && p.Brand.ToLower().Contains(search)) ||
+                (p is DefaultProduct dp && dp.CollectionName != null && dp.CollectionName.ToLower().Contains(search)) ||
+                p.Price.ToString().Contains(search) ||
+                p.AmountInStock.ToString().Contains(search) ||
+                (p is VintageProduct vp && vp.Condition.ToString().ToLower().Contains(search))
+            ).ToList();
+        }
+
         public List<string> GetProductImages(int productId)
         {
             return new List<string> { "image1.jpg", "image2.jpg" };
