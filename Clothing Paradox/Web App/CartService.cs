@@ -48,6 +48,8 @@ namespace Web_App.Helpers
                 throw new InvalidOperationException($"Only {availableStock} items are available in stock.");
             }
 
+            productManager.UpdateProductStock(item.ProductId, -item.Quantity);
+
             if (existingItem != null)
             {
                 existingItem.Quantity += item.Quantity;
@@ -56,8 +58,6 @@ namespace Web_App.Helpers
             {
                 cart.Add(item);
             }
-
-            productManager.UpdateProductStock(item.ProductId, -item.Quantity);
 
             session.SaveCart(cart);
         }

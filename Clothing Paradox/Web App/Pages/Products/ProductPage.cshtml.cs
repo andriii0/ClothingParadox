@@ -11,7 +11,6 @@ namespace Web_App.Pages.Products
     {
         public ProductManager productManager;
 
-        [BindProperty]
         public ProductModel productModel { get; set; }
 
         [BindProperty]
@@ -59,11 +58,6 @@ namespace Web_App.Pages.Products
 
                 productModel = new ProductModel(product);
 
-                if (!ModelState.IsValid)
-                {
-                    return Page(); 
-                }
-
                 CartItem cartItem = new CartItem
                 {
                     ProductId = product.Id,
@@ -83,7 +77,7 @@ namespace Web_App.Pages.Products
                 ModelState.AddModelError("", "An unexpected error occurred. Please try again later.");
             }
 
-            return Page();
-        }
+            return OnGet(productId); //when returning just page it does not update amount in stock ; when returning RedirectToPage it does not shows model Errors
+        } // so i came up with onGet
     }
 }
