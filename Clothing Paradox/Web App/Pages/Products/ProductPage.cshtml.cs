@@ -13,6 +13,8 @@ namespace Web_App.Pages.Products
 
         public ProductModel productModel { get; set; }
 
+        public Product product;
+
         [BindProperty]
         public int SelectedQuantity { get; set; }
 
@@ -20,6 +22,9 @@ namespace Web_App.Pages.Products
         {
             this.productManager = productManager;
         }
+
+
+
         public IActionResult? OnGet(int? productId)
         {
             if (productId == null)
@@ -27,7 +32,7 @@ namespace Web_App.Pages.Products
                 ModelState.AddModelError("", "Product was not found.");
                 return RedirectToPage("/Products/Index");
             }
-            Product product = productManager.GetProductInfo((int)productId);
+            product = productManager.GetProductInfo((int)productId);
             if (product == null)
             {
                 ModelState.AddModelError("", "Product was not found.");
@@ -49,7 +54,6 @@ namespace Web_App.Pages.Products
                     return Page();
                 }
 
-                Product product = productManager.GetProductInfo((int)productId);
                 if (product == null)
                 {
                     ModelState.AddModelError("", "Product is not available.");
