@@ -50,7 +50,7 @@ namespace Desktop_App
                     return;
                 }
 
-                if (!userManager.CheckPassword(user.Email, password))
+                if (!userManager.CheckPassword(user, password))
                 {
                     MessageBox.Show("Incorrect credentials");
                     return;
