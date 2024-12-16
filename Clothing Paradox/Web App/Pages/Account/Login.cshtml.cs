@@ -57,8 +57,6 @@ namespace Web_App.Pages.Account
                 return Page();
             }
 
-            var user = userManager.GetUserInfoByEmail(LoginFormModel.Email);
-
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString())
