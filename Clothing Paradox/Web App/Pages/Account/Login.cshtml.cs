@@ -49,7 +49,9 @@ namespace Web_App.Pages.Account
                 return Page();
             }
 
-            if (!userManager.CheckPassword(LoginFormModel.Email, LoginFormModel.Password))
+            var user = userManager.GetUserInfoByEmail(LoginFormModel.Email, LoginFormModel.Password);
+
+            if (user == null)
             {
                 ModelState.AddModelError(string.Empty, "Invalid password or User does not exist.");
                 return Page();

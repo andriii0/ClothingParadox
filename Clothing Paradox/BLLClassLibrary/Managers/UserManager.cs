@@ -41,14 +41,21 @@ namespace BLLClassLibrary.Managers
             return userDAL.GetUserInfoByEmail(email);
         }
 
-        public bool CheckPassword(string email, string password)
+        public User GetUserInfoByEmail(string email, string password)
         {
-            User user = GetUserInfoByEmail(email);
-            if (user == null)
+            User user = userDAL.GetUserInfoByEmail(email);
+            bool passResult = CheckPassword(user, password);
+            if (user != null && passResult)
             {
-                return false;
+                return user;
             }
-
+            else
+            {
+                return null;
+            }
+        }
+        private bool CheckPassword(User user, string password)
+        {
             string hashedPassword = HashPassword(password);
             return user.PasswordHash == hashedPassword;
         }

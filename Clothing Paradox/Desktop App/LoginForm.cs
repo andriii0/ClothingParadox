@@ -42,17 +42,11 @@ namespace Desktop_App
             //exception handling for not connected db
             try
             {
-                User user = userManager.GetUserInfoByEmail(login);
+                User user = userManager.GetUserInfoByEmail(login, password);
 
                 if (user == null)
                 {
-                    MessageBox.Show("User not found");
-                    return;
-                }
-
-                if (!userManager.CheckPassword(user.Email, password))
-                {
-                    MessageBox.Show("Incorrect credentials");
+                    MessageBox.Show("User not found or Incorrect credentials");
                     return;
                 }
 
