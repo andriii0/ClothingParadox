@@ -14,49 +14,48 @@ namespace BLLClassLibrary.Managers
     {
         private IUserDAL userDAL;
 
-        public UserManager(IUserDAL userDAL)
+        public UserManager(IUserDAL userDAL) 
         {
             this.userDAL = userDAL;
         }
 
         public bool AddUser(User user, string? password)
         {
-            if (CheckIfUserExists(user.Email))
-            {
-                return false;
-            }
-
             user.PasswordHash = HashPassword(password);
             return userDAL.AddUser(user);
         }
-
         public void UpdateUser(User user)
         {
             userDAL.UpdateUser(user);
         }
-
         public void DeleteUser(User user)
         {
             userDAL.DeleteUser(user);
         }
-
         public User GetUserInfo(int id)
         {
             return userDAL.GetUserInfo(id);
         }
-
         public User GetUserInfoByEmail(string email)
         {
             return userDAL.GetUserInfoByEmail(email);
         }
 
-        public bool CheckPassword(User user, string password)
+        public User GetUserInfoByEmail(string email, string password)
         {
-            if (user == null)
+            User user = userDAL.GetUserInfoByEmail(email);
+            bool passResult = CheckPassword(user, password);
+            if (user != null && passResult)
             {
-                return false;
+                return user;
             }
-
+            else
+            {
+                return null;
+            }
+        }
+        private bool CheckPassword(User user, string password)
+        {
             string hashedPassword = HashPassword(password);
             return user.PasswordHash == hashedPassword;
         }
@@ -81,10 +80,11 @@ namespace BLLClassLibrary.Managers
             var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
             return Regex.IsMatch(email, emailPattern);
         }
-
-        private bool CheckIfUserExists(string email)
+        public bool CheckIfUserExists(string email)
         {
-            return userDAL.GetUserInfoByEmail(email) != null;
+            List<User> users = GetAllUsers();
+            return users.Any(user => user.Email == email);
         }
+
     }
 }

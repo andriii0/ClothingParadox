@@ -105,8 +105,7 @@ namespace TestProject
             );
             fakeUserDB.AddUser(user);
 
-
-            bool result = userManager.CheckPassword(user, "securepassword");
+            bool result = userManager.GetUserInfoByEmail(user.Email, "securepassword") != null;
 
             Assert.IsTrue(result);
         }
@@ -128,9 +127,9 @@ namespace TestProject
             );
             fakeUserDB.AddUser(user);
 
-            bool result = userManager.CheckPassword(user, "wrongpassword");
+            bool result = userManager.GetUserInfoByEmail(user.Email, "wrongpassword") == null;
 
-            Assert.IsFalse(result);
+            Assert.IsTrue(result);
         }
 
         [TestMethod]
@@ -167,6 +166,35 @@ namespace TestProject
             List<User> result = userManager.GetAllUsers();
 
             Assert.AreEqual(2, result.Count, "Expected two users in the result.");
+        }
+
+        [TestMethod]
+        public void CheckIfUserExists_ExistingUser_ReturnsTrue()
+        {
+            var user = new User(
+                id: 1,
+                name: "Test User",
+                dateOfBirth: new DateOnly(1990, 1, 1),
+                phoneNumber: "1234567890",
+                email: "test@example.com",
+                address: "Test Address",
+                passwordHash: "hashedPassword",
+                orders: new List<Order>(),
+                role: Role.Customer
+            );
+            fakeUserDB.AddUser(user);
+
+            bool result = userManager.CheckIfUserExists("test@example.com");
+
+            Assert.IsTrue(result);
+        }
+
+        [TestMethod]
+        public void CheckIfUserExists_NonExistingUser_ReturnsFalse()
+        {
+            bool result = userManager.CheckIfUserExists("nonexistent@example.com");
+
+            Assert.IsFalse(result);
         }
     }
 }
