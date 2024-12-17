@@ -17,13 +17,13 @@ namespace BLLClassLibrary.Managers
 
         private const int LOW_STOCK = 10;
         private const int LOW_STOCK_DISCOUNT = 10; //%
-        private const int LOW_POPULARITY_THRESHOLD = 5; 
+        private const int LOW_POPULARITY_THRESHOLD = 5;
         private const int LOW_POPULARITY_DISCOUNT = 15; //%
 
         public DiscountManager(IDiscountDAL discountDAL, DiscountStrategyFactory discountStrategyFactory)
         {
             this.discountDAL = discountDAL;
-            this.discountStrategyFactory = discountStrategyFactory; 
+            this.discountStrategyFactory = discountStrategyFactory;
         }
 
         public bool CreateDiscount(Discount discount)
@@ -68,6 +68,7 @@ namespace BLLClassLibrary.Managers
         {
             return discountDAL.GetDiscountByProductId(productId);
         }
+
         public void CreateLowStockDiscount(Product product)
         {
             if (product.AmountInStock < LOW_STOCK && GetDiscountByProductId(product.Id) == null)
@@ -83,6 +84,7 @@ namespace BLLClassLibrary.Managers
                 CreateDiscount(lowStockDiscount);
             }
         }
+
         public void CreateLowPopularityDiscount(Product product)
         {
             if (product.SalesCount < LOW_POPULARITY_THRESHOLD && GetDiscountByProductId(product.Id) == null)
@@ -117,6 +119,7 @@ namespace BLLClassLibrary.Managers
             }
 
         }
+    }
 }
 
 
