@@ -14,8 +14,8 @@ namespace BLLClassLibrary.Entities
 
         public DefaultProduct(string? collectionName, int id, string name, string brand, string description, string madeOf,
             string originCountry, Size size, int amountInStock, decimal price, List<Tag> tags,
-            List<string>? images, DateOnly? releaseDate)
-            : base(id, name, brand, description, madeOf, originCountry, size, amountInStock, price, tags, images, releaseDate)
+            List<string>? images, int salesCount, DateOnly? releaseDate)
+            : base(id, name, brand, description, madeOf, originCountry, size, amountInStock, price, tags, images, salesCount, releaseDate)
         {
             this.CollectionName = collectionName;
         }

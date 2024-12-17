@@ -17,6 +17,8 @@ namespace BLLClassLibrary.Managers
 
         private const int LOW_STOCK = 10;
         private const int LOW_STOCK_DISCOUNT = 10; //%
+        private const int LOW_POPULARITY_THRESHOLD = 5; 
+        private const int LOW_POPULARITY_DISCOUNT = 15; //%
 
         public DiscountManager(IDiscountDAL discountDAL, DiscountStrategyFactory discountStrategyFactory)
         {
@@ -43,6 +45,8 @@ namespace BLLClassLibrary.Managers
         {
             Discount? discount = GetDiscountByProductId(product.Id);
             CreateLowStockDiscount(product); // low stock discount
+            CreateLowPopularityDiscount(product);
+            RemoveInvalidDiscounts(product);
 
             IDiscountStrategy? strategy = discountStrategyFactory.GetStrategy(discount);
             product.discount = discount;
@@ -79,8 +83,40 @@ namespace BLLClassLibrary.Managers
                 CreateDiscount(lowStockDiscount);
             }
         }
+        public void CreateLowPopularityDiscount(Product product)
+        {
+            if (product.SalesCount < LOW_POPULARITY_THRESHOLD && GetDiscountByProductId(product.Id) == null)
+            {
+                Discount lowPopularityDiscount = new Discount(
+                    0,
+                    "Low Popularity Discount",
+                    LOW_POPULARITY_DISCOUNT,
+                    true,
+                    product.Id
+                );
 
-    }
+                CreateDiscount(lowPopularityDiscount);
+            }
+        }
+
+        public void RemoveInvalidDiscounts(Product product)
+        {
+            Discount? discount = GetDiscountByProductId(product.Id);
+
+            if (discount != null)
+            {
+                if (discount.Name == "Low Stock Discount" && product.AmountInStock >= LOW_STOCK)
+                {
+                    DeleteDiscount(discount.Id);
+                }
+
+                if (discount.Name == "Low Popularity Discount" && product.SalesCount >= LOW_POPULARITY_THRESHOLD)
+                {
+                    DeleteDiscount(discount.Id);
+                }
+            }
+
+        }
 }
 
 

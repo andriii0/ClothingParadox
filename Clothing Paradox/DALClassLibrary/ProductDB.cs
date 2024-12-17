@@ -10,8 +10,8 @@ namespace DAL
 {
     public class ProductDB : MainDB, IProductDAL
     {
-        private const string ADD_PRODUCT = "INSERT INTO Products (Name, Brand, Description, MadeOf, OriginCountry, Size, AmountInStock, IsVintage, Condition, CollectionName, Price, ReleaseDate) OUTPUT INSERTED.Id VALUES (@Name, @Brand, @Description, @MadeOf, @OriginCountry, @Size, @AmountInStock, @IsVintage, @Condition, @CollectionName, @Price, @ReleaseDate);";
-        private const string UPDATE_PRODUCT = "UPDATE Products SET Name = @Name, Brand = @Brand, Description = @Description, MadeOf = @MadeOf, OriginCountry = @OriginCountry, Size = @Size, AmountInStock = @AmountInStock, IsVintage = @IsVintage, Condition = @Condition, ReleaseDate = @ReleaseDate, CollectionName = @CollectionName, Price = @Price WHERE Id = @Id;";
+        private const string ADD_PRODUCT = "INSERT INTO Products (Name, Brand, Description, MadeOf, OriginCountry, Size, AmountInStock, IsVintage, Condition, CollectionName, Price, ReleaseDate, SalesCount) OUTPUT INSERTED.Id VALUES (@Name, @Brand, @Description, @MadeOf, @OriginCountry, @Size, @AmountInStock, @IsVintage, @Condition, @CollectionName, @Price, @ReleaseDate, @SalesCount);";
+        private const string UPDATE_PRODUCT = "UPDATE Products SET Name = @Name, Brand = @Brand, Description = @Description, MadeOf = @MadeOf, OriginCountry = @OriginCountry, Size = @Size, AmountInStock = @AmountInStock, IsVintage = @IsVintage, Condition = @Condition, ReleaseDate = @ReleaseDate, CollectionName = @CollectionName, Price = @Price, SalesCount = @SalesCount WHERE Id = @Id;";
         private const string DELETE_PRODUCT = "DELETE FROM Products WHERE Id = @Id;";
         private const string READ_PRODUCT = "SELECT * FROM Products WHERE Id = @Id;";
         private const string GET_ALL_PRODUCTS = "SELECT * FROM Products;";
@@ -26,8 +26,9 @@ namespace DAL
                  CollectionName LIKE '%' + @Search + '%' OR
                  CAST(Price AS NVARCHAR) LIKE '%' + @Search + '%' OR
                  CAST(Condition AS NVARCHAR) LIKE '%' + @Search + '%' OR
-                 CAST(AmountInStock AS NVARCHAR) LIKE '%' + @Search + '%'
+                 (@IsVintage IS NULL OR IsVintage = @IsVintage)
                 );";
+
 
         public bool AddProduct(Product product)
         {
@@ -47,6 +48,7 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Size", product.Size);
                     cmd.Parameters.AddWithValue("@AmountInStock", product.AmountInStock);
                     cmd.Parameters.AddWithValue("@Price", product.Price);
+                    cmd.Parameters.AddWithValue("@SalesCount", product.SalesCount);
                     cmd.Parameters.AddWithValue("@ReleaseDate", product.ReleaseDate.HasValue ? (object)product.ReleaseDate.Value.ToDateTime(TimeOnly.MinValue) : DBNull.Value);
 
                     if (product is VintageProduct vintageProduct)
@@ -94,15 +96,16 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Description", product.Description);
                     cmd.Parameters.AddWithValue("@MadeOf", product.MadeOf);
                     cmd.Parameters.AddWithValue("@OriginCountry", product.OriginCountry);
-                    cmd.Parameters.AddWithValue("@Size", product.Size);
+                    cmd.Parameters.AddWithValue("@Size", (int)product.Size);
                     cmd.Parameters.AddWithValue("@AmountInStock", product.AmountInStock);
                     cmd.Parameters.AddWithValue("@Price", product.Price);
+                    cmd.Parameters.AddWithValue("@SalesCount", product.SalesCount);
                     cmd.Parameters.AddWithValue("@ReleaseDate", product.ReleaseDate.HasValue ? (object)product.ReleaseDate.Value.ToDateTime(TimeOnly.MinValue) : DBNull.Value);
 
                     if (product is VintageProduct vintageProduct)
                     {
                         cmd.Parameters.AddWithValue("@IsVintage", true);
-                        cmd.Parameters.AddWithValue("@Condition", vintageProduct.Condition);
+                        cmd.Parameters.AddWithValue("@Condition", (int)vintageProduct.Condition);
                         cmd.Parameters.AddWithValue("@CollectionName", DBNull.Value);
                     }
                     else if (product is DefaultProduct newProduct)
@@ -127,6 +130,7 @@ namespace DAL
 
             return isUpdated;
         }
+
         public bool DeleteProduct(Product product)
         {
             bool isDeleted = false;
@@ -176,6 +180,7 @@ namespace DAL
                             int amountInStock = (int)reader["AmountInStock"];
                             decimal price = (decimal)reader["Price"];
                             bool isVintage = (bool)reader["IsVintage"];
+                            int salesCount = (int)reader["SalesCount"];
 
                             DateOnly? releaseDate = reader["ReleaseDate"] != DBNull.Value
                                 ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
@@ -185,12 +190,12 @@ namespace DAL
                             {
                                 string conditionString = reader["Condition"].ToString();
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
-                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
+                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
                             }
                             else
                             {
                                 string? collectionName = reader["CollectionName"].ToString();
-                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
+                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
                             }
                         }
                     }
@@ -207,6 +212,7 @@ namespace DAL
 
             return product;
         }
+
         public List<Product> GetAllProducts()
         {
             List<Product> products = new List<Product>();
@@ -231,6 +237,7 @@ namespace DAL
                             int amountInStock = (int)reader["AmountInStock"];
                             decimal price = (decimal)reader["Price"];
                             bool isVintage = (bool)reader["IsVintage"];
+                            int salesCount = (int)reader["SalesCount"];
 
                             DateOnly? releaseDate = reader["ReleaseDate"] != DBNull.Value
                                 ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
@@ -242,13 +249,13 @@ namespace DAL
                             {
                                 string conditionString = reader["Condition"].ToString();
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
-                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
+                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
                             }
 
                             else
                             {
                                 string? collectionName = reader["CollectionName"].ToString();
-                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
+                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
                             }
 
                             products.Add(product);
@@ -293,6 +300,7 @@ namespace DAL
                             int amountInStock = (int)reader["AmountInStock"];
                             decimal price = (decimal)reader["Price"];
                             bool isVintage = (bool)reader["IsVintage"];
+                            int salesCount = (int)reader["SalesCount"];
 
                             DateOnly? releaseDate = reader["ReleaseDate"] != DBNull.Value
                                 ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
@@ -304,12 +312,12 @@ namespace DAL
                             {
                                 string conditionString = reader["Condition"].ToString();
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
-                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
+                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
                             }
                             else
                             {
                                 string? collectionName = reader["CollectionName"].ToString();
-                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), releaseDate);
+                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
                             }
 
                             products.Add(product);
@@ -319,7 +327,7 @@ namespace DAL
             }
             catch (SqlException ex)
             {
-                throw new Exception("Error searching: ", ex);
+                throw new Exception("Error searching for products in database.", ex);
             }
             finally
             {
