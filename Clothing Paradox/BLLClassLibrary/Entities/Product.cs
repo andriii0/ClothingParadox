@@ -19,12 +19,13 @@ namespace BLLClassLibrary.Entities
         public decimal Price { get; set; }
         public List<Tag>? Tags { get; private set; }
         public List<string>? Images { get; set; }
+        public int SalesCount { get; set; }
         public DateOnly? ReleaseDate { get; private set; }
         public IDiscountStrategy? DiscountStrategy { get; set; }
         public Discount? discount { get; set; }
 
         public Product(int id, string name, string brand, string description, string madeOf, string originCountry, Size size,
-            int amountInStock, decimal price, List<Tag>? tags, List<string>? images, DateOnly? releaseDate)
+            int amountInStock, decimal price, List<Tag>? tags, List<string>? images, int salesCount, DateOnly? releaseDate)
         {
             this.Id = id;
             this.Name = name;
@@ -37,6 +38,7 @@ namespace BLLClassLibrary.Entities
             this.Price = price; 
             this.Tags = tags ?? new List<Tag>();
             this.Images = images ?? new List<string>();
+            this.SalesCount = salesCount;
             this.ReleaseDate = releaseDate;
             this.DiscountStrategy = null;
             this.discount = null;

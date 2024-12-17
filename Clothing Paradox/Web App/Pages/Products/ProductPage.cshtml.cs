@@ -23,8 +23,6 @@ namespace Web_App.Pages.Products
             this.productManager = productManager;
         }
 
-
-
         public IActionResult? OnGet(int? productId)
         {
             if (productId == null)
@@ -54,9 +52,16 @@ namespace Web_App.Pages.Products
                     return Page();
                 }
 
+                product = productManager.GetProductInfo((int)productId);
                 if (product == null)
                 {
                     ModelState.AddModelError("", "Product is not available.");
+                    return Page();
+                }
+
+                if (SelectedQuantity <= 0 || SelectedQuantity > product.AmountInStock)
+                {
+                    ModelState.AddModelError("", "Invalid quantity. Please choose a valid amount.");
                     return Page();
                 }
 
@@ -65,8 +70,6 @@ namespace Web_App.Pages.Products
                 CartItem cartItem = new CartItem
                 {
                     ProductId = product.Id,
-                    ProductName = product.Name,
-                    Price = product.GetPriceWithDiscount(),
                     Quantity = SelectedQuantity
                 };
 
