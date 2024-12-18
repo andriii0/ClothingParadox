@@ -8,35 +8,38 @@ namespace Web_App.Pages.Products
 {
     public class SearchPageModel : PageModel
     {
-        private readonly ProductManager productManager;
+        private ProductManager productManager;
         public const int ITEMS_PER_PAGE = 10;
 
         [BindProperty]
-        public SearchModel SearchModel { get; set; } = new SearchModel();
+        public SearchModel SearchModel { get; set; }
 
         public int Page { get; private set; }
-        public List<Product> Products { get; private set; } = new List<Product>();
+        public int TotalProducts { get; private set; }
+        public List<Product> Products { get; private set; }
 
         public SearchPageModel(ProductManager productManager)
         {
             this.productManager = productManager;
+            this.SearchModel = new SearchModel();
+            this.Products = new List<Product>();
         }
 
         public int CountProducts()
         {
-            return productManager.SearchProducts(SearchModel.Search).Count;
+            return productManager.CountProductsBySearch(SearchModel.Search, null);
         }
 
-        public IActionResult OnGet(string? search, int? searchPage)
+        public IActionResult? OnGet(int? searchPage, string? search)
         {
             Page = searchPage ?? 1;
             if (Page < 1) Page = 1;
 
             SearchModel.Search = search?.Trim() ?? string.Empty;
 
-            var allProducts = productManager.SearchProducts(SearchModel.Search);
+            TotalProducts = CountProducts();
 
-            Products = allProducts
+            Products = productManager.SearchProducts(SearchModel.Search, null)
                 .Skip((Page - 1) * ITEMS_PER_PAGE)
                 .Take(ITEMS_PER_PAGE)
                 .ToList();

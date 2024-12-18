@@ -54,9 +54,9 @@ namespace BLLClassLibrary.Managers
             return products;
         }
 
-        public List<Product> SearchProducts(string search)
+        public List<Product> SearchProducts(string search, bool? isVintage)
         {
-            List<Product> products = productDAL.SearchProducts(search);
+            List<Product> products = productDAL.SearchProducts(search, isVintage);
 
             foreach (Product product in products)
             {
@@ -64,6 +64,11 @@ namespace BLLClassLibrary.Managers
             }
 
             return products;
+        }
+
+        public int CountProductsBySearch(string search, bool? isVintage)
+        {
+            return productDAL.CountProductsBySearch(search, isVintage);
         }
 
         public void UpdateProductStock(int productId, int quantityChange)

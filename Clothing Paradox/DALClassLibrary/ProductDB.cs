@@ -18,16 +18,20 @@ namespace DAL
         private const string GET_PRODUCT_IMAGES = "SELECT * FROM ProductImages WHERE ProductId = @ProductId;";
         private const string ADD_PRODUCT_IMAGE = "INSERT INTO ProductImages (ProductId, ImageUrl) VALUES (@ProductId, @ImageUrl);";
         private const string SEARCH_PRODUCTS = @"
-            SELECT * FROM Products
+            SELECT * 
+            FROM Products
             WHERE 
                 (@Search IS NULL OR 
                  Name LIKE '%' + @Search + '%' OR 
                  Brand LIKE '%' + @Search + '%' OR
-                 CollectionName LIKE '%' + @Search + '%' OR
-                 CAST(Price AS NVARCHAR) LIKE '%' + @Search + '%' OR
-                 CAST(Condition AS NVARCHAR) LIKE '%' + @Search + '%' OR
-                 (@IsVintage IS NULL OR IsVintage = @IsVintage)
-                );";
+                 CollectionName LIKE '%' + @Search + '%')
+                AND 
+                (@IsVintage IS NULL OR IsVintage = @IsVintage);
+        ";
+
+
+
+        private const string COUNT_PRODUCTS_BY_SEARCH = "SELECT COUNT(*) FROM Products WHERE (@Search IS NULL OR Name LIKE @Search OR Brand LIKE @Search OR CollectionName LIKE @Search) AND (@IsVintage IS NULL OR IsVintage = @IsVintage);";
 
 
         public bool AddProduct(Product product)
@@ -275,7 +279,7 @@ namespace DAL
             return products;
         }
 
-        public List<Product> SearchProducts(string search)
+        public List<Product> SearchProducts(string search, bool? isVintage)
         {
             List<Product> products = new List<Product>();
 
@@ -284,7 +288,17 @@ namespace DAL
                 using (SqlCommand cmd = GetCommand(SEARCH_PRODUCTS))
                 {
                     OpenConnection();
-                    cmd.Parameters.AddWithValue("@Search", string.IsNullOrEmpty(search) ? (object)DBNull.Value : search);
+
+                    cmd.Parameters.AddWithValue("@Search", string.IsNullOrEmpty(search) ? (object)DBNull.Value : $"%{search}%");
+
+                    if (isVintage.HasValue)
+                    {
+                        cmd.Parameters.AddWithValue("@IsVintage", isVintage.Value);
+                    }
+                    else
+                    {
+                        cmd.Parameters.AddWithValue("@IsVintage", DBNull.Value);
+                    }
 
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
@@ -299,7 +313,7 @@ namespace DAL
                             Size size = (Size)(int)reader["Size"];
                             int amountInStock = (int)reader["AmountInStock"];
                             decimal price = (decimal)reader["Price"];
-                            bool isVintage = (bool)reader["IsVintage"];
+                            bool isVintageResult = (bool)reader["IsVintage"];
                             int salesCount = (int)reader["SalesCount"];
 
                             DateOnly? releaseDate = reader["ReleaseDate"] != DBNull.Value
@@ -308,7 +322,7 @@ namespace DAL
 
                             Product product;
 
-                            if (isVintage)
+                            if (isVintageResult)
                             {
                                 string conditionString = reader["Condition"].ToString();
                                 Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
@@ -336,6 +350,30 @@ namespace DAL
 
             return products;
         }
+        public int CountProductsBySearch(string search, bool? isVintage)
+        {
+            try
+            {
+                OpenConnection();
+
+                using (SqlCommand cmd = GetCommand(COUNT_PRODUCTS_BY_SEARCH))
+                {
+                    cmd.Parameters.AddWithValue("@Search", string.IsNullOrEmpty(search) ? (object)DBNull.Value : $"%{search}%");
+                    cmd.Parameters.AddWithValue("@IsVintage", isVintage.HasValue ? (object)isVintage.Value : DBNull.Value);
+
+                    return (int)cmd.ExecuteScalar();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while counting products: " + ex.Message);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+        }
+
         // Image management methods
         public List<string> GetProductImages(int productId)
         {
