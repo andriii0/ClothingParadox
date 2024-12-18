@@ -18,7 +18,7 @@
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <form method="get" asp-page="/Search" class="d-flex mb-0 mx-auto w-50">
+                <form method="get" asp-page="/Search" class="d-flex mb-0 mx-auto w-50" novalidate>
                     <div class="input-group">
                         <input type="text" name="search" class="form-control" placeholder="Search products..."
                                value="@Context.Request.Query["search"]" />

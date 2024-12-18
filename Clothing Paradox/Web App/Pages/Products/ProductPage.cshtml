@@ -77,7 +77,7 @@
             {
                 <p><strong>Collection:</strong> @Model.productModel.CollectionName</p>
             }
-            <form method="post" asp-page-handler="AddToCart" onclick="triggerCartAnimation(event)">
+            <form method="post" asp-page-handler="AddToCart" onclick="triggerCartAnimation(event)" novalidate>
                 <input type="hidden" name="productId" value="@Model.productModel.Id" />
                 <label for="quantity">Quantity:</label>
                 <input type="number" name="SelectedQuantity" id="quantity" value="1" min="1" class="form-control" />

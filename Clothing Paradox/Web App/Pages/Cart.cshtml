@@ -45,7 +45,7 @@
     </table>
     <h4>Total: $@Model.TotalPrice.ToString("F2")</h4>
 
-    <form method="post" asp-page-handler="Clear" onclick="triggerCartAnimation(event)">
+    <form method="post" asp-page-handler="Clear" onclick="triggerCartAnimation(event)" novalidate>
         <button type="submit" class="btn btn-warning">Clear Cart</button>
     </form>
 }
