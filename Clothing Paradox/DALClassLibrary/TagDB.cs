@@ -13,23 +13,26 @@ namespace DALClassLibrary
     {
         private const string ADD_PRODUCT_TAG  = "INSERT INTO ProductTags (ProductId, TagId) VALUES (@ProductId, @TagId)";
         private const string GET_PRODUCT_TAGS = "SELECT Tags.* FROM Tags INNER JOIN ProductTags ON Tags.Id = ProductTags.TagId WHERE ProductTags.ProductId = @ProductId;";
+        private const string GET_ALL_TAGS = "SELECT * FROM Tags;";
 
-        public void AddTag(Tag tag)
+        public bool AddTag(Tag tag)
         {
             throw new NotImplementedException();
         }
 
-        public void UpdateTag(Tag tag)
+        public bool UpdateTag(Tag tag)
         {
             throw new NotImplementedException();
         }
 
-        public void DeleteTag(Tag tag)
+        public bool DeleteTag(Tag tag)
         {
             throw new NotImplementedException();
         }
-        public void AddTagToProduct(int productId, int tagId)
+        public bool AddTagToProduct(int productId, int tagId)
         {
+            bool result = false;
+
             try
             {
                 using (SqlCommand cmd = GetCommand(ADD_PRODUCT_TAG))
@@ -39,7 +42,8 @@ namespace DALClassLibrary
                     cmd.Parameters.AddWithValue("@ProductId", productId);
                     cmd.Parameters.AddWithValue("@TagId", tagId);
 
-                    cmd.ExecuteNonQuery();
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    result = rowsAffected > 0; 
                 }
             }
             catch (SqlException ex)
@@ -50,7 +54,10 @@ namespace DALClassLibrary
             {
                 CloseConnection();
             }
+
+            return result;
         }
+
         public List<Tag> GetProductTags(int id)
         {
             List<Tag> tags = new List<Tag>();
@@ -85,6 +92,38 @@ namespace DALClassLibrary
 
             return tags;
         }
+        public List<Tag> GetAllTags()
+        {
+            List<Tag> tags = new List<Tag>();
 
+            try
+            {
+                using (SqlCommand cmd = GetCommand(GET_ALL_TAGS))
+                {
+                    OpenConnection();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int tagId = (int)reader["Id"];
+                            string tagName = reader["Name"].ToString();
+
+                            tags.Add(new Tag(tagId, tagName));
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error fetching all tags.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return tags;
+        }
     }
 }

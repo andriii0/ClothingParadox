@@ -9,11 +9,11 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
 {
     public interface ITagDAL
     {
-        public void AddTag(Tag tag);
-        public void UpdateTag(Tag tag);
-        public void DeleteTag(Tag tag);
-        public void AddTagToProduct(int productId, int tagId);
+        public bool AddTag(Tag tag);
+        public bool UpdateTag(Tag tag);
+        public bool DeleteTag(Tag tag);
+        public bool AddTagToProduct(int productId, int tagId);
         public List<Tag> GetProductTags(int id);
-
+        public List<Tag> GetAllTags();
     }
 }
