@@ -16,7 +16,6 @@ namespace DAL
         private const string READ_PRODUCT = "SELECT * FROM Products WHERE Id = @Id;";
         private const string GET_ALL_PRODUCTS = "SELECT * FROM Products;";
         private const string GET_PRODUCT_IMAGES = "SELECT * FROM ProductImages WHERE ProductId = @ProductId;";
-        private const string ADD_PRODUCT_IMAGE = "INSERT INTO ProductImages (ProductId, ImageUrl) VALUES (@ProductId, @ImageUrl);";
         private const string SEARCH_PRODUCTS = @"
             SELECT * 
             FROM Products
@@ -29,10 +28,11 @@ namespace DAL
                 (@IsVintage IS NULL OR IsVintage = @IsVintage);
         ";
 
-
-
         private const string COUNT_PRODUCTS_BY_SEARCH = "SELECT COUNT(*) FROM Products WHERE (@Search IS NULL OR Name LIKE @Search OR Brand LIKE @Search OR CollectionName LIKE @Search) AND (@IsVintage IS NULL OR IsVintage = @IsVintage);";
 
+        private const string ADD_PRODUCT_IMAGE = "INSERT INTO ProductImages (ProductId, ImageUrl) VALUES (@ProductId, @ImageUrl);";
+        private const string DELETE_PRODUCT_IMAGE = "DELETE FROM ProductImages WHERE Id = @ImageId;";
+        private const string GET_IMAGE_ID_BY_URL = "SELECT Id FROM ProductImages WHERE ImageUrl = @ImageUrl;";
 
         public bool AddProduct(Product product)
         {
@@ -428,5 +428,50 @@ namespace DAL
                 CloseConnection();
             }
         }
+        public void DeleteProductImage(int imageId)
+        {
+            try
+            {
+                using (SqlCommand cmd = GetCommand(DELETE_PRODUCT_IMAGE))
+                {
+                    OpenConnection();
+                    cmd.Parameters.AddWithValue("@ImageId", imageId);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error deleting product image from database.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+        }
+
+        public int GetImageIdByUrl(string imageUrl)
+        {
+            try
+            {
+                using (SqlCommand cmd = GetCommand(GET_IMAGE_ID_BY_URL))
+                {
+                    OpenConnection();
+                    cmd.Parameters.AddWithValue("@ImageUrl", imageUrl);
+
+                    object result = cmd.ExecuteScalar();
+                    return result != null ? Convert.ToInt32(result) : -1;
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error retrieving image ID from database.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+        }
+
+
     }
 }

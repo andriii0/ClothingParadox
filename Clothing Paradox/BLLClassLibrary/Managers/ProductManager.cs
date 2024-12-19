@@ -86,6 +86,20 @@ namespace BLLClassLibrary.Managers
             UpdateProduct(product);
         }
 
+        //images
+        public void AddProductImage(int productId, string imageUrl)
+        {
+            productDAL.AddProductImage(productId, imageUrl);
+        }
+        public void DeleteProductImage(int imageId)
+        {
+            productDAL.DeleteProductImage(imageId);
+        }
+
+        public int GetImageIdByUrl(string imageUrl)
+        {
+            return productDAL.GetImageIdByUrl(imageUrl);
+        }
 
         //algorithm for discount if product is low stock
         private void ApplyDiscountToProduct(Product product)

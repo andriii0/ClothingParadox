@@ -9,11 +9,11 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
 {
     public interface IDiscountDAL
     {
-        public bool CreateDiscount(Discount discount);
-        public bool UpdateDiscount(Discount discount);
-        public bool DeleteDiscount(int id);
-        public List<Discount> GetAllDiscounts();
-        public Discount? GetDiscountById(int id);
-        public Discount? GetDiscountByProductId(int productId);
+        bool CreateDiscount(Discount discount);
+        bool UpdateDiscount(Discount discount);
+        bool DeleteDiscount(int id);
+        List<Discount> GetAllDiscounts();
+        Discount? GetDiscountById(int id);
+        Discount? GetDiscountByProductId(int productId);
     }
 }

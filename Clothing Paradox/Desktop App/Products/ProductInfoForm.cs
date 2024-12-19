@@ -38,6 +38,8 @@ namespace Desktop_App.Products
 
         public event Action GoBackToProducts;
 
+        private bool isLoadingData = false;
+
         public ProductInfoForm(Product product, ProductManager productManager, TagManager tagManager)
         {
             InitializeComponent();
@@ -54,7 +56,6 @@ namespace Desktop_App.Products
                 currentConditionIndex = conditions.IndexOf(vintageProduct.Condition);
             }
 
-            ApproveChangesBtn.Visible = false;
             NameTxtBox.TextChanged += TextBox_TextChanged;
             DescriptionTxtBox.TextChanged += TextBox_TextChanged;
             BrandTxtBox.TextChanged += TextBox_TextChanged;
@@ -68,10 +69,13 @@ namespace Desktop_App.Products
 
             ConditionLbl.BringToFront();
             CollectionNameLbl.SendToBack();
+
+            ApproveChangesBtn.Visible = false;
         }
 
         private void CollectionNameTxtBox_TextChanged(object sender, EventArgs e)
         {
+            if (isLoadingData) return;
             ApproveChangesBtn.Visible = true;
             CollectionNameLbl.Content = $"Collection - {CollectionNameTxtBox.Text}";
         }
@@ -125,26 +129,27 @@ namespace Desktop_App.Products
                 CollectionNameTxtBox.Visible = true;
                 CollectionBorder.Visible = true;
             }
-
-            ApproveChangesBtn.Visible = true;
         }
 
 
         private void TextBox_TextChanged(object sender, EventArgs e)
         {
+            if (isLoadingData) return;
             ApproveChangesBtn.Visible = true;
         }
 
         private void OriginTxtBox_TextChanged(object sender, EventArgs e)
         {
+            if (isLoadingData) return;
             ApproveChangesBtn.Visible = true;
             OriginCountryLbl.Content = $"From {OriginTxtBox.Text}";
         }
 
         private void LoadProductData()
         {
+            isLoadingData = true;
             NameTxtBox.Text = product.Name;
-            DescriptionTxtBox.Text = product.Description.ToString();
+            DescriptionTxtBox.Text = product.Description;
             BrandTxtBox.Text = product.Brand;
             MadeOfTxtBox.Text = product.MadeOf;
             OriginTxtBox.Text = product.OriginCountry;
@@ -153,6 +158,11 @@ namespace Desktop_App.Products
             PriceNumeric.Value = product.Price;
             ReleaseDatePicker.Value = product.ReleaseDate?.ToDateTime(new TimeOnly(0, 0)) ?? DateTime.Now;
             StockNumeric.Value = product.AmountInStock;
+            LoadTagsToComboBox();
+
+            List<Tag> productTags = tagManager.GetProductTags(product.Id);
+            TagsLbl.Content = "Tags: " + string.Join(", ", productTags.Select(tag => tag.Name));
+
 
             if (product is DefaultProduct newProduct)
             {
@@ -184,6 +194,7 @@ namespace Desktop_App.Products
             {
                 LoadImage(product.Images[currentImageIndex]);
             }
+            isLoadingData = false;
         }
         private void LoadImage(string imageUrl)
         {
@@ -217,6 +228,16 @@ namespace Desktop_App.Products
         private void ApproveChangesBtn_Click(object sender, EventArgs e)
         {
             Product updatedProduct;
+
+            var selectedTag = TagsComboBox.SelectedItem?.ToString();
+            if (!string.IsNullOrEmpty(selectedTag))
+            {
+                Tag tag = tagManager.GetAllTags().FirstOrDefault(t => t.Name == selectedTag);
+                if (tag != null && !product.Tags.Contains(tag))
+                {
+                    product.Tags.Add(tag);
+                }
+            }
 
             if (product is DefaultProduct)
             {
@@ -288,7 +309,7 @@ namespace Desktop_App.Products
             GoBackToProducts?.Invoke();
         }
 
-        private void DeleteUserBtn_Click(object sender, EventArgs e)
+        private void DeleteProductBtn_Click(object sender, EventArgs e)
         {
             var result = MessageBox.Show(
                 "Are you sure you want to delete this product?",
@@ -343,6 +364,7 @@ namespace Desktop_App.Products
 
         private void StockNumeric_ValueChanged(object sender, EventArgs e)
         {
+            if (isLoadingData) return;
             ApproveChangesBtn.Visible = true;
         }
 
@@ -367,5 +389,82 @@ namespace Desktop_App.Products
         {
             MessageBox.Show($"Price with discount - {product.GetPriceWithDiscount()}");
         }
+
+        private void LoadTagsToComboBox()
+        {
+            try
+            {
+                List<Tag> tags = tagManager.GetAllTags();
+                TagsComboBox.Items.Clear();
+
+                foreach (var tag in tags)
+                {
+                    TagsComboBox.Items.Add(tag.Name);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while loading tags: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void TagsComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            var selectedTag = TagsComboBox.SelectedItem?.ToString();
+            if (!string.IsNullOrEmpty(selectedTag))
+            {
+                TagsLbl.Content = $"Selected Tag: {selectedTag}";
+                ApproveChangesBtn.Visible = true;
+            }
+        }
+
+        private void DeleteImageBtn_Click(object sender, EventArgs e)
+        {
+            if (product.Images == null || product.Images.Count == 0)
+            {
+                MessageBox.Show("No images to delete.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var result = MessageBox.Show(
+                "Are you sure you want to delete the current image?",
+                "Confirm Deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                try
+                {
+                    string imageUrl = product.Images[currentImageIndex];
+                    int imageId = productManager.GetImageIdByUrl(imageUrl);
+                    productManager.DeleteProductImage(imageId); 
+
+                    product.Images.RemoveAt(currentImageIndex);
+
+                    if (product.Images.Count > 0)
+                    {
+                        currentImageIndex = currentImageIndex % product.Images.Count;
+                        LoadImage(product.Images[currentImageIndex]);
+                    }
+                    else
+                    {
+                        product.Images.Add("https://blocks.astratic.com/img/general-img-landscape.png");
+                        currentImageIndex = 0;
+                        LoadImage(product.Images[currentImageIndex]);
+                        MessageBox.Show("All images are deleted. Only the standart one will be left.");
+                    }
+
+
+                    MessageBox.Show("Image deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("An error occurred while deleting the image: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
     }
 }

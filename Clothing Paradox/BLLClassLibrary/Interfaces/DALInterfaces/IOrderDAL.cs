@@ -9,9 +9,9 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
 {
     public interface IOrderDAL
     {
-        public void AddOrder(Order order, User user);
-        public void UpdateOrder(Order order);
-        public void DeleteOrder(Order order);
-        public string GetOrderInfo(int id);
+        void AddOrder(Order order, User user);
+        void UpdateOrder(Order order);
+        void DeleteOrder(Order order);
+        string GetOrderInfo(int id);
     }
 }

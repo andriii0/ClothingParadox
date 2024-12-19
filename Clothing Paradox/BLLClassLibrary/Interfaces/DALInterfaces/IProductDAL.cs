@@ -14,11 +14,13 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         bool DeleteProduct(Product product);
         Product GetProductInfo(int id);
         List<Product> GetAllProducts();
-        public List<Product> SearchProducts(string search, bool? isVintage);
-        public int CountProductsBySearch(string search, bool? isVintage);
+        List<Product> SearchProducts(string search, bool? isVintage);
+        int CountProductsBySearch(string search, bool? isVintage);
 
         // methods for images
         List<string> GetProductImages(int productId);
         void AddProductImage(int productId, string imageUrl);
+        void DeleteProductImage(int imageId);
+        int GetImageIdByUrl(string imageUrl);
     }
 }

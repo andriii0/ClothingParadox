@@ -32,7 +32,7 @@
             BtnClose = new Button();
             MinimizeBtn = new Button();
             BtnMaximize = new Button();
-            DeleteUserBtn = new CuoreUI.Controls.cuiPictureBox();
+            DeleteProductBtn = new CuoreUI.Controls.cuiPictureBox();
             GoBackBtn = new CuoreUI.Controls.cuiPictureBox();
             ApproveChangesBtn = new CuoreUI.Controls.cuiButton();
             cuiBorder9 = new CuoreUI.Controls.cuiBorder();
@@ -50,6 +50,8 @@
             cuiLabel1 = new CuoreUI.Controls.cuiLabel();
             PriceNumeric = new NumericUpDown();
             Panel = new CuoreUI.Controls.cuiBorder();
+            cuiBorder14 = new CuoreUI.Controls.cuiBorder();
+            DeleteImageBtn = new CuoreUI.Controls.cuiPictureBox();
             NextImg = new CuoreUI.Controls.cuiButton();
             PrevImg = new CuoreUI.Controls.cuiButton();
             pictureBox = new PictureBox();
@@ -82,6 +84,7 @@
             cuiBorder1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)PriceNumeric).BeginInit();
             Panel.SuspendLayout();
+            cuiBorder14.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox).BeginInit();
             cuiBorder6.SuspendLayout();
             cuiBorder7.SuspendLayout();
@@ -162,20 +165,20 @@
             BtnMaximize.Text = "🗖";
             BtnMaximize.UseVisualStyleBackColor = false;
             // 
-            // DeleteUserBtn
+            // DeleteProductBtn
             // 
-            DeleteUserBtn.BackColor = Color.Transparent;
-            DeleteUserBtn.BackgroundImage = Properties.Resources.icons8_мусор_50;
-            DeleteUserBtn.BackgroundImageLayout = ImageLayout.Center;
-            DeleteUserBtn.Content = null;
-            DeleteUserBtn.CornerRadius = 8;
-            DeleteUserBtn.ImageTint = Color.White;
-            DeleteUserBtn.Location = new Point(4, 3);
-            DeleteUserBtn.Margin = new Padding(4, 3, 4, 3);
-            DeleteUserBtn.Name = "DeleteUserBtn";
-            DeleteUserBtn.Size = new Size(57, 59);
-            DeleteUserBtn.TabIndex = 0;
-            DeleteUserBtn.Click += DeleteUserBtn_Click;
+            DeleteProductBtn.BackColor = Color.Transparent;
+            DeleteProductBtn.BackgroundImage = Properties.Resources.icons8_мусор_50;
+            DeleteProductBtn.BackgroundImageLayout = ImageLayout.Center;
+            DeleteProductBtn.Content = null;
+            DeleteProductBtn.CornerRadius = 8;
+            DeleteProductBtn.ImageTint = Color.White;
+            DeleteProductBtn.Location = new Point(4, 3);
+            DeleteProductBtn.Margin = new Padding(4, 3, 4, 3);
+            DeleteProductBtn.Name = "DeleteProductBtn";
+            DeleteProductBtn.Size = new Size(57, 59);
+            DeleteProductBtn.TabIndex = 0;
+            DeleteProductBtn.Click += DeleteProductBtn_Click;
             // 
             // GoBackBtn
             // 
@@ -224,7 +227,7 @@
             // 
             // cuiBorder9
             // 
-            cuiBorder9.Controls.Add(DeleteUserBtn);
+            cuiBorder9.Controls.Add(DeleteProductBtn);
             cuiBorder9.Location = new Point(831, 51);
             cuiBorder9.Name = "cuiBorder9";
             cuiBorder9.OutlineThickness = 1F;
@@ -408,6 +411,7 @@
             // 
             // Panel
             // 
+            Panel.Controls.Add(cuiBorder14);
             Panel.Controls.Add(NextImg);
             Panel.Controls.Add(PrevImg);
             Panel.Controls.Add(pictureBox);
@@ -419,6 +423,33 @@
             Panel.Rounding = new Padding(20);
             Panel.Size = new Size(434, 281);
             Panel.TabIndex = 30;
+            // 
+            // cuiBorder14
+            // 
+            cuiBorder14.Controls.Add(DeleteImageBtn);
+            cuiBorder14.Location = new Point(371, 233);
+            cuiBorder14.Name = "cuiBorder14";
+            cuiBorder14.OutlineThickness = 1F;
+            cuiBorder14.PanelColor = Color.FromArgb(235, 87, 87);
+            cuiBorder14.PanelOutlineColor = Color.FromArgb(235, 87, 87);
+            cuiBorder14.Rounding = new Padding(15);
+            cuiBorder14.Size = new Size(49, 45);
+            cuiBorder14.TabIndex = 30;
+            // 
+            // DeleteImageBtn
+            // 
+            DeleteImageBtn.BackColor = Color.Transparent;
+            DeleteImageBtn.BackgroundImage = Properties.Resources.icons8_мусор_50;
+            DeleteImageBtn.BackgroundImageLayout = ImageLayout.Zoom;
+            DeleteImageBtn.Content = null;
+            DeleteImageBtn.CornerRadius = 8;
+            DeleteImageBtn.ImageTint = Color.White;
+            DeleteImageBtn.Location = new Point(4, 3);
+            DeleteImageBtn.Margin = new Padding(4, 3, 4, 3);
+            DeleteImageBtn.Name = "DeleteImageBtn";
+            DeleteImageBtn.Size = new Size(41, 39);
+            DeleteImageBtn.TabIndex = 0;
+            DeleteImageBtn.Click += DeleteImageBtn_Click;
             // 
             // NextImg
             // 
@@ -568,7 +599,6 @@
             TagsLbl.Name = "TagsLbl";
             TagsLbl.Size = new Size(740, 36);
             TagsLbl.TabIndex = 28;
-            TagsLbl.Visible = false;
             // 
             // cuiBorder11
             // 
@@ -593,6 +623,7 @@
             TagsComboBox.Size = new Size(196, 40);
             TagsComboBox.TabIndex = 1;
             TagsComboBox.Text = "Tags";
+            TagsComboBox.SelectedIndexChanged += TagsComboBox_SelectedIndexChanged;
             // 
             // ReleaseDatePicker
             // 
@@ -783,6 +814,7 @@
             cuiBorder1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)PriceNumeric).EndInit();
             Panel.ResumeLayout(false);
+            cuiBorder14.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox).EndInit();
             cuiBorder6.ResumeLayout(false);
             cuiBorder6.PerformLayout();
@@ -808,7 +840,7 @@
         private Button BtnClose;
         private Button MinimizeBtn;
         private Button BtnMaximize;
-        private CuoreUI.Controls.cuiPictureBox DeleteUserBtn;
+        private CuoreUI.Controls.cuiPictureBox DeleteProductBtn;
         private CuoreUI.Controls.cuiPictureBox GoBackBtn;
         private CuoreUI.Controls.cuiButton ApproveChangesBtn;
         private CuoreUI.Controls.cuiBorder cuiBorder9;
@@ -849,5 +881,7 @@
         private NumericUpDown StockNumeric;
         private CuoreUI.Controls.cuiLabel cuiLabel1;
         private CuoreUI.Controls.cuiLabel cuiLabel2;
+        private CuoreUI.Controls.cuiBorder cuiBorder14;
+        private CuoreUI.Controls.cuiPictureBox DeleteImageBtn;
     }
 }
