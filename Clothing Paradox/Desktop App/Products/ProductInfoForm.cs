@@ -93,6 +93,7 @@ namespace Desktop_App.Products
                     price: product.Price,
                     tags: product.Tags,
                     images: product.Images,
+                    salesCount: product.SalesCount,
                     releaseDate: product.ReleaseDate
                 );
 
@@ -116,6 +117,7 @@ namespace Desktop_App.Products
                     price: product.Price,
                     tags: product.Tags,
                     images: product.Images,
+                    salesCount: product.SalesCount,
                     releaseDate: product.ReleaseDate
                 );
 
@@ -231,6 +233,7 @@ namespace Desktop_App.Products
                     price: PriceNumeric.Value,
                     tags: product.Tags,
                     images: product.Images,
+                    salesCount: product.SalesCount,
                     releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
                 );
 
@@ -250,6 +253,7 @@ namespace Desktop_App.Products
                     price: PriceNumeric.Value,
                     tags: product.Tags,
                     images: product.Images,
+                    salesCount: product.SalesCount,
                     releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
                 );
             }

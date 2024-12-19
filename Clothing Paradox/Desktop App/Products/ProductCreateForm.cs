@@ -170,6 +170,7 @@ namespace Desktop_App.Products
                     price: PriceNumeric.Value,
                     tags: new List<Tag>(),
                     images: new List<string>(),
+                    salesCount: 0,
                     releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
                 );
             }
@@ -188,6 +189,7 @@ namespace Desktop_App.Products
                     price: PriceNumeric.Value,
                     tags: new List<Tag>(),
                     images: new List<string>(),
+                    salesCount: 0,
                     releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
                 );
             }
