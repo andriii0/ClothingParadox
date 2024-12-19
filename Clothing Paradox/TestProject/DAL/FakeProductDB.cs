@@ -45,16 +45,24 @@ namespace TestProject.DAL
             return new List<Product>(products);
         }
 
-        public List<Product> SearchProducts(string search)
+        public List<Product> SearchProducts(string search, bool? isVintage)
         {
+            List<Product> filteredProducts = new List<Product>(products);
+
+            if (isVintage.HasValue)
+            {
+                filteredProducts = filteredProducts.Where(p =>
+                    (isVintage.Value && p is VintageProduct) || (!isVintage.Value && p is DefaultProduct)).ToList();
+            }
+
             if (string.IsNullOrEmpty(search))
             {
-                return new List<Product>(products);
+                return filteredProducts;
             }
 
             search = search.ToLower();
 
-            return products.Where(p =>
+            return filteredProducts.Where(p =>
                 (p.Name != null && p.Name.ToLower().Contains(search)) ||
                 (p.Brand != null && p.Brand.ToLower().Contains(search)) ||
                 (p is DefaultProduct dp && dp.CollectionName != null && dp.CollectionName.ToLower().Contains(search)) ||
@@ -63,6 +71,28 @@ namespace TestProject.DAL
                 (p is VintageProduct vp && vp.Condition.ToString().ToLower().Contains(search))
             ).ToList();
         }
+
+        public int CountProductsBySearch(string search, bool? isVintage)
+        {
+            if (string.IsNullOrEmpty(search) && !isVintage.HasValue)
+            {
+                return products.Count;
+            }
+
+            search = search?.ToLower();
+
+            return products.Count(p =>
+                (string.IsNullOrEmpty(search) ||
+                 (p.Name != null && p.Name.ToLower().Contains(search)) ||
+                 (p.Brand != null && p.Brand.ToLower().Contains(search)) ||
+                 (p is DefaultProduct dp && dp.CollectionName != null && dp.CollectionName.ToLower().Contains(search)) ||
+                 p.Price.ToString().Contains(search) ||
+                 p.AmountInStock.ToString().Contains(search) ||
+                 (p is VintageProduct vp && vp.Condition.ToString().ToLower().Contains(search))) &&
+                (!isVintage.HasValue || (p is VintageProduct && isVintage.Value) || (p is DefaultProduct && !isVintage.Value))
+            );
+        }
+
 
         public List<string> GetProductImages(int productId)
         {
