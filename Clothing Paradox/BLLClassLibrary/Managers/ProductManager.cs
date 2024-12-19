@@ -54,9 +54,9 @@ namespace BLLClassLibrary.Managers
             return products;
         }
 
-        public List<Product> SearchProducts(string search)
+        public List<Product> SearchProducts(string search, bool? isVintage)
         {
-            List<Product> products = productDAL.SearchProducts(search);
+            List<Product> products = productDAL.SearchProducts(search, isVintage);
 
             foreach (Product product in products)
             {
@@ -64,6 +64,11 @@ namespace BLLClassLibrary.Managers
             }
 
             return products;
+        }
+
+        public int CountProductsBySearch(string search, bool? isVintage)
+        {
+            return productDAL.CountProductsBySearch(search, isVintage);
         }
 
         public void UpdateProductStock(int productId, int quantityChange)
@@ -81,6 +86,20 @@ namespace BLLClassLibrary.Managers
             UpdateProduct(product);
         }
 
+        //images
+        public void AddProductImage(int productId, string imageUrl)
+        {
+            productDAL.AddProductImage(productId, imageUrl);
+        }
+        public void DeleteProductImage(int imageId)
+        {
+            productDAL.DeleteProductImage(imageId);
+        }
+
+        public int GetImageIdByUrl(string imageUrl)
+        {
+            return productDAL.GetImageIdByUrl(imageUrl);
+        }
 
         //algorithm for discount if product is low stock
         private void ApplyDiscountToProduct(Product product)

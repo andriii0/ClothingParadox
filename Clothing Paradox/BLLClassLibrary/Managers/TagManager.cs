@@ -16,24 +16,42 @@ namespace BLLClassLibrary.Managers
             this.tagDAL = tagDAL;
         }
 
-        public void AddTag(Tag tag)
+        public bool AddTag(Tag tag)
         {
-            tagDAL.AddTag(tag);
+            return tagDAL.AddTag(tag);
         }
 
-        public void UpdateTag(Tag tag)
+        public bool UpdateTag(Tag tag)
         {
-            tagDAL.UpdateTag(tag);
+            return tagDAL.UpdateTag(tag);
         }
 
-        public void DeleteTag(Tag tag)
+        public bool DeleteTag(Tag tag)
         {
-            tagDAL.DeleteTag(tag);
+            return tagDAL.DeleteTag(tag);
         }
 
-        public void AddTagToProduct(int productId, int tagId)
+        public bool AddTagToProduct(int productId, int tagId)
         {
-            tagDAL.AddTagToProduct(productId, tagId);
+            return tagDAL.AddTagToProduct(productId, tagId);
+        }
+        public bool RemoveTagFromProduct(int productId, int tagId)
+        {
+            return tagDAL.RemoveTagFromProduct(productId, tagId);
+        }
+        public List<Tag> GetProductTags(int id)
+        {
+            return tagDAL.GetProductTags(id);
+        }
+
+        public List<Tag> GetAllTags()
+        {
+            return tagDAL.GetAllTags();
+        }
+
+        public bool IsTagAssignedToProduct(int productId, int tagId)
+        {
+            return tagDAL.IsTagAssignedToProduct(productId, tagId);
         }
     }
 }

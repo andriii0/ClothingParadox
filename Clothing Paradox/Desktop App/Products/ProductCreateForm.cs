@@ -11,6 +11,8 @@ using System.Windows.Forms;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
+using DAL;
+using Desktop_App.Tags;
 using Size = BLLClassLibrary.Enums.Size;
 
 
@@ -170,6 +172,7 @@ namespace Desktop_App.Products
                     price: PriceNumeric.Value,
                     tags: new List<Tag>(),
                     images: new List<string>(),
+                    salesCount: 0,
                     releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
                 );
             }
@@ -188,6 +191,7 @@ namespace Desktop_App.Products
                     price: PriceNumeric.Value,
                     tags: new List<Tag>(),
                     images: new List<string>(),
+                    salesCount: 0,
                     releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
                 );
             }
@@ -261,6 +265,24 @@ namespace Desktop_App.Products
             {
                 MessageBox.Show(OriginCountryLbl.Text);
             }
+        }
+
+        private void DeleteImageBtn_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void TagsLbl_Click(object sender, EventArgs e)
+        {
+            ProductManageTags productManageTags = new ProductManageTags(product, tagManager);
+            productManageTags.ShowDialog();
+            productManageTags.Closed += (s, args) => UpdateTags();
+        }
+
+        private void UpdateTags()
+        {
+            List<Tag> productTags = tagManager.GetProductTags(product.Id);
+            TagsLbl.Content = "Tags: " + string.Join(", ", productTags.Select(tag => tag.Name));
         }
     }
 }

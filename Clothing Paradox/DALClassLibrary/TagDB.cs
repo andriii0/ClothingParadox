@@ -11,25 +11,79 @@ namespace DALClassLibrary
 {
     public class TagDB: MainDB, ITagDAL
     {
+        private const string ADD_TAG = "INSERT INTO Tags (Name) VALUES (@Name)";
+        private const string DELETE_TAG = "DELETE FROM Tags WHERE Id = @Id";
         private const string ADD_PRODUCT_TAG  = "INSERT INTO ProductTags (ProductId, TagId) VALUES (@ProductId, @TagId)";
+        private const string REMOVE_PRODUCT_TAG = "DELETE FROM ProductTags WHERE ProductId = @ProductId AND TagId = @TagId";
         private const string GET_PRODUCT_TAGS = "SELECT Tags.* FROM Tags INNER JOIN ProductTags ON Tags.Id = ProductTags.TagId WHERE ProductTags.ProductId = @ProductId;";
+        private const string GET_ALL_TAGS = "SELECT * FROM Tags;";
+        private const string IS_TAG_ASSIGNED_TO_PRODUCT = "SELECT COUNT(*) FROM ProductTags WHERE ProductId = @ProductId AND TagId = @TagId";
 
-        public void AddTag(Tag tag)
+        public bool AddTag(Tag tag)
+        {
+            bool result = false;
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(ADD_TAG))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@Name", tag.Name);
+
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    result = rowsAffected > 0;
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error adding a tag.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return result;
+        }
+
+        public bool UpdateTag(Tag tag)
         {
             throw new NotImplementedException();
         }
 
-        public void UpdateTag(Tag tag)
+        public bool DeleteTag(Tag tag)
         {
-            throw new NotImplementedException();
+            bool result = false;
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(DELETE_TAG))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@Id", tag.Id);
+
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    result = rowsAffected > 0;
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error deleting the tag.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return result;
         }
 
-        public void DeleteTag(Tag tag)
+        public bool AddTagToProduct(int productId, int tagId)
         {
-            throw new NotImplementedException();
-        }
-        public void AddTagToProduct(int productId, int tagId)
-        {
+            bool result = false;
+
             try
             {
                 using (SqlCommand cmd = GetCommand(ADD_PRODUCT_TAG))
@@ -39,7 +93,8 @@ namespace DALClassLibrary
                     cmd.Parameters.AddWithValue("@ProductId", productId);
                     cmd.Parameters.AddWithValue("@TagId", tagId);
 
-                    cmd.ExecuteNonQuery();
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    result = rowsAffected > 0; 
                 }
             }
             catch (SqlException ex)
@@ -50,7 +105,39 @@ namespace DALClassLibrary
             {
                 CloseConnection();
             }
+
+            return result;
         }
+
+        public bool RemoveTagFromProduct(int productId, int tagId)
+        {
+            bool result = false;
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(REMOVE_PRODUCT_TAG))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@ProductId", productId);
+                    cmd.Parameters.AddWithValue("@TagId", tagId);
+
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    result = rowsAffected > 0;
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error removing the tag from the product.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return result;
+        }
+
         public List<Tag> GetProductTags(int id)
         {
             List<Tag> tags = new List<Tag>();
@@ -85,6 +172,66 @@ namespace DALClassLibrary
 
             return tags;
         }
+        public List<Tag> GetAllTags()
+        {
+            List<Tag> tags = new List<Tag>();
 
+            try
+            {
+                using (SqlCommand cmd = GetCommand(GET_ALL_TAGS))
+                {
+                    OpenConnection();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int tagId = (int)reader["Id"];
+                            string tagName = reader["Name"].ToString();
+
+                            tags.Add(new Tag(tagId, tagName));
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error fetching all tags.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return tags;
+        }
+        public bool IsTagAssignedToProduct(int productId, int tagId)
+        {
+            bool isAssigned = false;
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(IS_TAG_ASSIGNED_TO_PRODUCT))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@ProductId", productId);
+                    cmd.Parameters.AddWithValue("@TagId", tagId);
+
+                    int count = (int)cmd.ExecuteScalar();
+                    isAssigned = count > 0;
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error checking if the tag is assigned to the product.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return isAssigned;
+        }
     }
 }
