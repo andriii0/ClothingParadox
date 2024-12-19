@@ -61,8 +61,6 @@
             MadeOfTxtBox = new TextBox();
             cuiBorder3 = new CuoreUI.Controls.cuiBorder();
             TagsLbl = new CuoreUI.Controls.cuiLabel();
-            cuiBorder11 = new CuoreUI.Controls.cuiBorder();
-            TagsComboBox = new ComboBox();
             ReleaseDatePicker = new DateTimePicker();
             releaseBorder = new CuoreUI.Controls.cuiBorder();
             cuiBorder8 = new CuoreUI.Controls.cuiBorder();
@@ -89,7 +87,6 @@
             cuiBorder6.SuspendLayout();
             cuiBorder7.SuspendLayout();
             cuiBorder3.SuspendLayout();
-            cuiBorder11.SuspendLayout();
             releaseBorder.SuspendLayout();
             cuiBorder8.SuspendLayout();
             cuiBorder12.SuspendLayout();
@@ -599,31 +596,7 @@
             TagsLbl.Name = "TagsLbl";
             TagsLbl.Size = new Size(740, 36);
             TagsLbl.TabIndex = 28;
-            // 
-            // cuiBorder11
-            // 
-            cuiBorder11.Controls.Add(TagsComboBox);
-            cuiBorder11.Location = new Point(13, 543);
-            cuiBorder11.Name = "cuiBorder11";
-            cuiBorder11.OutlineThickness = 1F;
-            cuiBorder11.PanelColor = Color.FromArgb(247, 247, 247);
-            cuiBorder11.PanelOutlineColor = Color.FromArgb(247, 247, 247);
-            cuiBorder11.Rounding = new Padding(15);
-            cuiBorder11.Size = new Size(217, 47);
-            cuiBorder11.TabIndex = 22;
-            // 
-            // TagsComboBox
-            // 
-            TagsComboBox.BackColor = Color.FromArgb(247, 247, 247);
-            TagsComboBox.Font = new Font("Segoe UI", 18F);
-            TagsComboBox.ForeColor = Color.FromArgb(60, 60, 60);
-            TagsComboBox.FormattingEnabled = true;
-            TagsComboBox.Location = new Point(8, 3);
-            TagsComboBox.Name = "TagsComboBox";
-            TagsComboBox.Size = new Size(196, 40);
-            TagsComboBox.TabIndex = 1;
-            TagsComboBox.Text = "Tags";
-            TagsComboBox.SelectedIndexChanged += TagsComboBox_SelectedIndexChanged;
+            TagsLbl.Click += TagsLbl_Click;
             // 
             // ReleaseDatePicker
             // 
@@ -702,7 +675,7 @@
             IsVintageCheckBox.AutoSize = true;
             IsVintageCheckBox.Font = new Font("Segoe UI Black", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
             IsVintageCheckBox.ForeColor = Color.FromArgb(60, 60, 60);
-            IsVintageCheckBox.Location = new Point(740, 392);
+            IsVintageCheckBox.Location = new Point(16, 549);
             IsVintageCheckBox.Name = "IsVintageCheckBox";
             IsVintageCheckBox.Size = new Size(157, 36);
             IsVintageCheckBox.TabIndex = 35;
@@ -784,7 +757,6 @@
             Controls.Add(cuiBorder12);
             Controls.Add(cuiBorder8);
             Controls.Add(releaseBorder);
-            Controls.Add(cuiBorder11);
             Controls.Add(cuiBorder3);
             Controls.Add(cuiBorder7);
             Controls.Add(cuiBorder6);
@@ -821,7 +793,6 @@
             cuiBorder7.ResumeLayout(false);
             cuiBorder7.PerformLayout();
             cuiBorder3.ResumeLayout(false);
-            cuiBorder11.ResumeLayout(false);
             releaseBorder.ResumeLayout(false);
             cuiBorder8.ResumeLayout(false);
             cuiBorder8.PerformLayout();
@@ -862,8 +833,6 @@
         private TextBox MadeOfTxtBox;
         private CuoreUI.Controls.cuiBorder cuiBorder3;
         private CuoreUI.Controls.cuiLabel TagsLbl;
-        private CuoreUI.Controls.cuiBorder cuiBorder11;
-        private ComboBox TagsComboBox;
         private CuoreUI.Controls.cuiLabel SizeLbl;
         private CuoreUI.Controls.cuiLabel ConditionLbl;
         private DateTimePicker ReleaseDatePicker;

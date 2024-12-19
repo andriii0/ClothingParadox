@@ -16,5 +16,6 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         bool RemoveTagFromProduct(int productId, int tagId);
         List<Tag> GetProductTags(int id);
         List<Tag> GetAllTags();
+        bool IsTagAssignedToProduct(int productId, int tagId);
     }
 }

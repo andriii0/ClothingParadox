@@ -20,6 +20,7 @@ using BLLClassLibrary.Managers;
 using BLLClassLibrary.Enums;
 using Size = BLLClassLibrary.Enums.Size;
 using System.Security.Policy;
+using Desktop_App.Tags;
 
 namespace Desktop_App.Products
 {
@@ -158,7 +159,6 @@ namespace Desktop_App.Products
             PriceNumeric.Value = product.Price;
             ReleaseDatePicker.Value = product.ReleaseDate?.ToDateTime(new TimeOnly(0, 0)) ?? DateTime.Now;
             StockNumeric.Value = product.AmountInStock;
-            LoadTagsToComboBox();
 
             List<Tag> productTags = tagManager.GetProductTags(product.Id);
             TagsLbl.Content = "Tags: " + string.Join(", ", productTags.Select(tag => tag.Name));
@@ -228,16 +228,6 @@ namespace Desktop_App.Products
         private void ApproveChangesBtn_Click(object sender, EventArgs e)
         {
             Product updatedProduct;
-
-            var selectedTag = TagsComboBox.SelectedItem?.ToString();
-            if (!string.IsNullOrEmpty(selectedTag))
-            {
-                Tag tag = tagManager.GetAllTags().FirstOrDefault(t => t.Name == selectedTag);
-                if (tag != null && !product.Tags.Contains(tag))
-                {
-                    product.Tags.Add(tag);
-                }
-            }
 
             if (product is DefaultProduct)
             {
@@ -390,34 +380,6 @@ namespace Desktop_App.Products
             MessageBox.Show($"Price with discount - {product.GetPriceWithDiscount()}");
         }
 
-        private void LoadTagsToComboBox()
-        {
-            try
-            {
-                List<Tag> tags = tagManager.GetAllTags();
-                TagsComboBox.Items.Clear();
-
-                foreach (var tag in tags)
-                {
-                    TagsComboBox.Items.Add(tag.Name);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("An error occurred while loading tags: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void TagsComboBox_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            var selectedTag = TagsComboBox.SelectedItem?.ToString();
-            if (!string.IsNullOrEmpty(selectedTag))
-            {
-                TagsLbl.Content = $"Selected Tag: {selectedTag}";
-                ApproveChangesBtn.Visible = true;
-            }
-        }
-
         private void DeleteImageBtn_Click(object sender, EventArgs e)
         {
             if (product.Images == null || product.Images.Count == 0)
@@ -439,7 +401,7 @@ namespace Desktop_App.Products
                 {
                     string imageUrl = product.Images[currentImageIndex];
                     int imageId = productManager.GetImageIdByUrl(imageUrl);
-                    productManager.DeleteProductImage(imageId); 
+                    productManager.DeleteProductImage(imageId);
 
                     product.Images.RemoveAt(currentImageIndex);
 
@@ -466,5 +428,10 @@ namespace Desktop_App.Products
             }
         }
 
+        private void TagsLbl_Click(object sender, EventArgs e)
+        {
+            ProductManageTags productManageTags = new ProductManageTags(product, tagManager);
+            productManageTags.ShowDialog();
+        }
     }
 }

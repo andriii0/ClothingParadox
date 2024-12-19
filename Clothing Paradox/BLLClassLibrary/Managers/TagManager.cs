@@ -35,7 +35,10 @@ namespace BLLClassLibrary.Managers
         {
             return tagDAL.AddTagToProduct(productId, tagId);
         }
-
+        public bool RemoveTagFromProduct(int productId, int tagId)
+        {
+            return tagDAL.RemoveTagFromProduct(productId, tagId);
+        }
         public List<Tag> GetProductTags(int id)
         {
             return tagDAL.GetProductTags(id);
@@ -44,6 +47,11 @@ namespace BLLClassLibrary.Managers
         public List<Tag> GetAllTags()
         {
             return tagDAL.GetAllTags();
+        }
+
+        public bool IsTagAssignedToProduct(int productId, int tagId)
+        {
+            return tagDAL.IsTagAssignedToProduct(productId, tagId);
         }
     }
 }
