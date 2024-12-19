@@ -67,9 +67,16 @@ namespace DAL
                         cmd.Parameters.AddWithValue("@Condition", DBNull.Value);
                         cmd.Parameters.AddWithValue("@CollectionName", newProduct.CollectionName ?? (object)DBNull.Value);
                     }
+                    int productId = (int)cmd.ExecuteScalar();
+                    isAdded = productId > 0;
 
-                    int rowsAffected = cmd.ExecuteNonQuery();
-                    isAdded = rowsAffected > 0;
+                    if (isAdded && product.Images != null)
+                    {
+                        foreach (var imageUrl in product.Images)
+                        {
+                            AddProductImage(productId, imageUrl);
+                        }
+                    }
                 }
             }
             catch (SqlException ex)
@@ -83,6 +90,7 @@ namespace DAL
 
             return isAdded;
         }
+
 
         public bool UpdateProduct(Product product)
         {
@@ -407,7 +415,7 @@ namespace DAL
             return images;
         }
 
-        public void AddProductImage(int productId, string imageUrl)
+        public void AddProductImage(int productId, string imageUrl) 
         {
             try
             {

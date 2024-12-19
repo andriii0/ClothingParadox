@@ -35,6 +35,8 @@
             cuiBorder6 = new CuoreUI.Controls.cuiBorder();
             BrandTxtBox = new TextBox();
             Panel = new CuoreUI.Controls.cuiBorder();
+            cuiBorder1 = new CuoreUI.Controls.cuiBorder();
+            DeleteImageBtn = new CuoreUI.Controls.cuiPictureBox();
             NextImg = new CuoreUI.Controls.cuiButton();
             PrevImg = new CuoreUI.Controls.cuiButton();
             pictureBox = new PictureBox();
@@ -42,8 +44,6 @@
             MadeOfTxtBox = new TextBox();
             cuiBorder3 = new CuoreUI.Controls.cuiBorder();
             TagsLbl = new CuoreUI.Controls.cuiLabel();
-            cuiBorder11 = new CuoreUI.Controls.cuiBorder();
-            TagsComboBox = new ComboBox();
             StockNumeric = new NumericUpDown();
             ReleaseDatePicker = new DateTimePicker();
             cuiBorder8 = new CuoreUI.Controls.cuiBorder();
@@ -74,10 +74,10 @@
             TopBarPanel.SuspendLayout();
             cuiBorder6.SuspendLayout();
             Panel.SuspendLayout();
+            cuiBorder1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox).BeginInit();
             cuiBorder7.SuspendLayout();
             cuiBorder3.SuspendLayout();
-            cuiBorder11.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)StockNumeric).BeginInit();
             cuiBorder8.SuspendLayout();
             cuiBorder12.SuspendLayout();
@@ -185,6 +185,7 @@
             // 
             // Panel
             // 
+            Panel.Controls.Add(cuiBorder1);
             Panel.Controls.Add(NextImg);
             Panel.Controls.Add(PrevImg);
             Panel.Controls.Add(pictureBox);
@@ -196,6 +197,33 @@
             Panel.Rounding = new Padding(20);
             Panel.Size = new Size(434, 281);
             Panel.TabIndex = 54;
+            // 
+            // cuiBorder1
+            // 
+            cuiBorder1.Controls.Add(DeleteImageBtn);
+            cuiBorder1.Location = new Point(371, 224);
+            cuiBorder1.Name = "cuiBorder1";
+            cuiBorder1.OutlineThickness = 1F;
+            cuiBorder1.PanelColor = Color.FromArgb(235, 87, 87);
+            cuiBorder1.PanelOutlineColor = Color.FromArgb(235, 87, 87);
+            cuiBorder1.Rounding = new Padding(15);
+            cuiBorder1.Size = new Size(49, 45);
+            cuiBorder1.TabIndex = 31;
+            // 
+            // DeleteImageBtn
+            // 
+            DeleteImageBtn.BackColor = Color.Transparent;
+            DeleteImageBtn.BackgroundImage = Properties.Resources.icons8_мусор_50;
+            DeleteImageBtn.BackgroundImageLayout = ImageLayout.Zoom;
+            DeleteImageBtn.Content = null;
+            DeleteImageBtn.CornerRadius = 8;
+            DeleteImageBtn.ImageTint = Color.White;
+            DeleteImageBtn.Location = new Point(4, 3);
+            DeleteImageBtn.Margin = new Padding(4, 3, 4, 3);
+            DeleteImageBtn.Name = "DeleteImageBtn";
+            DeleteImageBtn.Size = new Size(41, 39);
+            DeleteImageBtn.TabIndex = 0;
+            DeleteImageBtn.Click += DeleteImageBtn_Click;
             // 
             // NextImg
             // 
@@ -322,30 +350,7 @@
             TagsLbl.Size = new Size(740, 36);
             TagsLbl.TabIndex = 28;
             TagsLbl.Visible = false;
-            // 
-            // cuiBorder11
-            // 
-            cuiBorder11.Controls.Add(TagsComboBox);
-            cuiBorder11.Location = new Point(12, 544);
-            cuiBorder11.Name = "cuiBorder11";
-            cuiBorder11.OutlineThickness = 1F;
-            cuiBorder11.PanelColor = Color.FromArgb(247, 247, 247);
-            cuiBorder11.PanelOutlineColor = Color.FromArgb(247, 247, 247);
-            cuiBorder11.Rounding = new Padding(15);
-            cuiBorder11.Size = new Size(217, 47);
-            cuiBorder11.TabIndex = 50;
-            // 
-            // TagsComboBox
-            // 
-            TagsComboBox.BackColor = Color.FromArgb(247, 247, 247);
-            TagsComboBox.Font = new Font("Segoe UI", 18F);
-            TagsComboBox.ForeColor = Color.FromArgb(60, 60, 60);
-            TagsComboBox.FormattingEnabled = true;
-            TagsComboBox.Location = new Point(8, 3);
-            TagsComboBox.Name = "TagsComboBox";
-            TagsComboBox.Size = new Size(196, 40);
-            TagsComboBox.TabIndex = 1;
-            TagsComboBox.Text = "Tags";
+            TagsLbl.Click += TagsLbl_Click;
             // 
             // StockNumeric
             // 
@@ -423,7 +428,7 @@
             IsVintageCheckBox.AutoSize = true;
             IsVintageCheckBox.Font = new Font("Segoe UI Black", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
             IsVintageCheckBox.ForeColor = Color.FromArgb(60, 60, 60);
-            IsVintageCheckBox.Location = new Point(739, 393);
+            IsVintageCheckBox.Location = new Point(35, 555);
             IsVintageCheckBox.Name = "IsVintageCheckBox";
             IsVintageCheckBox.Size = new Size(157, 36);
             IsVintageCheckBox.TabIndex = 57;
@@ -449,7 +454,7 @@
             cuiLabel2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
             cuiLabel2.ForeColor = Color.FromArgb(60, 60, 60);
             cuiLabel2.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            cuiLabel2.Location = new Point(735, 471);
+            cuiLabel2.Location = new Point(744, 415);
             cuiLabel2.Margin = new Padding(4, 3, 4, 3);
             cuiLabel2.Name = "cuiLabel2";
             cuiLabel2.Size = new Size(152, 18);
@@ -459,7 +464,7 @@
             // 
             cuiBorder13.Controls.Add(StockNumeric);
             cuiBorder13.ForeColor = Color.FromArgb(60, 60, 60);
-            cuiBorder13.Location = new Point(726, 495);
+            cuiBorder13.Location = new Point(732, 442);
             cuiBorder13.Name = "cuiBorder13";
             cuiBorder13.OutlineThickness = 1F;
             cuiBorder13.PanelColor = Color.FromArgb(247, 247, 247);
@@ -715,7 +720,6 @@
             Controls.Add(Panel);
             Controls.Add(cuiBorder7);
             Controls.Add(cuiBorder3);
-            Controls.Add(cuiBorder11);
             Controls.Add(cuiBorder8);
             Controls.Add(cuiBorder12);
             Controls.Add(IsVintageCheckBox);
@@ -740,11 +744,11 @@
             cuiBorder6.ResumeLayout(false);
             cuiBorder6.PerformLayout();
             Panel.ResumeLayout(false);
+            cuiBorder1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox).EndInit();
             cuiBorder7.ResumeLayout(false);
             cuiBorder7.PerformLayout();
             cuiBorder3.ResumeLayout(false);
-            cuiBorder11.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)StockNumeric).EndInit();
             cuiBorder8.ResumeLayout(false);
             cuiBorder8.PerformLayout();
@@ -780,8 +784,6 @@
         private TextBox MadeOfTxtBox;
         private CuoreUI.Controls.cuiBorder cuiBorder3;
         private CuoreUI.Controls.cuiLabel TagsLbl;
-        private CuoreUI.Controls.cuiBorder cuiBorder11;
-        private ComboBox TagsComboBox;
         private NumericUpDown StockNumeric;
         private DateTimePicker ReleaseDatePicker;
         private CuoreUI.Controls.cuiBorder cuiBorder8;
@@ -809,5 +811,7 @@
         private CuoreUI.Controls.cuiBorder cuiBorder4;
         private CuoreUI.Controls.cuiBorder cuiBorder14;
         private CuoreUI.Controls.cuiSeparator cuiSeparator1;
+        private CuoreUI.Controls.cuiBorder cuiBorder1;
+        private CuoreUI.Controls.cuiPictureBox DeleteImageBtn;
     }
 }

@@ -424,7 +424,7 @@
             // cuiBorder14
             // 
             cuiBorder14.Controls.Add(DeleteImageBtn);
-            cuiBorder14.Location = new Point(371, 233);
+            cuiBorder14.Location = new Point(371, 224);
             cuiBorder14.Name = "cuiBorder14";
             cuiBorder14.OutlineThickness = 1F;
             cuiBorder14.PanelColor = Color.FromArgb(235, 87, 87);
@@ -710,7 +710,7 @@
             // 
             cuiBorder13.Controls.Add(StockNumeric);
             cuiBorder13.ForeColor = Color.FromArgb(60, 60, 60);
-            cuiBorder13.Location = new Point(727, 494);
+            cuiBorder13.Location = new Point(736, 438);
             cuiBorder13.Name = "cuiBorder13";
             cuiBorder13.OutlineThickness = 1F;
             cuiBorder13.PanelColor = Color.FromArgb(247, 247, 247);
@@ -738,7 +738,7 @@
             cuiLabel2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
             cuiLabel2.ForeColor = Color.FromArgb(60, 60, 60);
             cuiLabel2.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
-            cuiLabel2.Location = new Point(736, 470);
+            cuiLabel2.Location = new Point(745, 414);
             cuiLabel2.Margin = new Padding(4, 3, 4, 3);
             cuiLabel2.Name = "cuiLabel2";
             cuiLabel2.Size = new Size(152, 18);
