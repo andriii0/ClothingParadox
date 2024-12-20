@@ -272,17 +272,17 @@ namespace Desktop_App.Products
 
         }
 
-        private void TagsLbl_Click(object sender, EventArgs e)
-        {
-            ProductManageTags productManageTags = new ProductManageTags(product, tagManager);
-            productManageTags.ShowDialog();
-            productManageTags.Closed += (s, args) => UpdateTags();
-        }
+        //private void TagsLbl_Click(object sender, EventArgs e)
+        //{
+        //    ProductManageTags productManageTags = new ProductManageTags(product, tagManager);
+        //    productManageTags.ShowDialog();
+        //    productManageTags.Closed += (s, args) => UpdateTags();
+        //}
 
-        private void UpdateTags()
-        {
-            List<Tag> productTags = tagManager.GetProductTags(product.Id);
-            TagsLbl.Content = "Tags: " + string.Join(", ", productTags.Select(tag => tag.Name));
-        }
+        //private void UpdateTags()
+        //{
+        //    List<Tag> productTags = tagManager.GetProductTags(product.Id);
+        //    TagsLbl.Content = "Tags: " + string.Join(", ", productTags.Select(tag => tag.Name));
+        //}
     }
 }
