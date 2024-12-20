@@ -111,12 +111,11 @@ namespace InsertDBConsole
             return countries[RandomGenerator.Next(countries.Length)];
         }
 
-        private static DateOnly? GetRandomReleaseDate()
+        private static DateOnly GetRandomReleaseDate()
         {
-            return RandomGenerator.Next(0, 2) == 0
-                ? DateOnly.FromDateTime(DateTime.Now.AddDays(-RandomGenerator.Next(1, 1000)))
-                : null;
+            return DateOnly.FromDateTime(DateTime.Now.AddDays(-RandomGenerator.Next(1, 10000)));
         }
+
 
         private static List<Tag> GetRandomTags()
         {

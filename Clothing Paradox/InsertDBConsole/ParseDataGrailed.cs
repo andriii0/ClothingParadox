@@ -28,7 +28,7 @@ class ParseDataGrailed
 
                 if (!string.IsNullOrEmpty(brand) && !string.IsNullOrEmpty(name) && images.Count > 0)
                 {
-                    string description = await GenerateDescription(brand, name); 
+                    string description = await GenerateDescription(brand, name, price); 
 
                     products.Add(new ParsedProduct
                     {
@@ -78,14 +78,13 @@ class ParseDataGrailed
                     int previousCount = 0;
                     int retries = 0;
 
-                    while (productLinks.Count < limit && retries < 10) // Ограничение на количество итераций
+                    while (productLinks.Count < limit && retries < 10) 
                     {
-                        // Находим все элементы ссылок
                         var linkElements = driver.FindElements(By.CssSelector("#CategoryPage > div.FiltersInstantSearch > div.feed-and-filters > div.right > div a"));
                         foreach (var element in linkElements)
                         {
                             var href = element.GetAttribute("href");
-                            if (!string.IsNullOrEmpty(href) && !href.EndsWith("/similar")) // Игнорируем ссылки, оканчивающиеся на /similar
+                            if (!string.IsNullOrEmpty(href) && !href.EndsWith("/similar")) 
                             {
                                 productLinks.Add(href);
                                 if (productLinks.Count == limit)
@@ -93,16 +92,15 @@ class ParseDataGrailed
                             }
                         }
 
-                        // Если больше ссылок не загрузилось, пробуем прокрутить страницу
                         if (productLinks.Count == previousCount)
                         {
                             retries++;
                             ((IJavaScriptExecutor)driver).ExecuteScript("window.scrollBy(0, document.body.scrollHeight);");
-                            Thread.Sleep(2000); // Ожидание, чтобы сайт успел загрузить контент
+                            Thread.Sleep(2000); 
                         }
                         else
                         {
-                            retries = 0; // Сбрасываем счетчик, если новые элементы появились
+                            retries = 0; 
                         }
 
                         previousCount = productLinks.Count;
@@ -115,7 +113,7 @@ class ParseDataGrailed
             Console.WriteLine($"Selenium error: {ex.Message}");
         }
 
-        return productLinks.ToList(); // Преобразуем HashSet в список перед возвратом
+        return productLinks.ToList(); 
     }
 
 
@@ -211,9 +209,9 @@ class ParseDataGrailed
         return (imageUrls, productBrand, productName, productPrice);
     }
 
-    private static async Task<string> GenerateDescription(string brand, string name)
+    private static async Task<string> GenerateDescription(string brand, string name, string price)
     {
-        string prompt = "Generate a 2-sentence product description for a product named '{productName}' from the brand '{brandName}', directly describing its features and appeal without any introductory phrases.";
+        string prompt = $"Generate a 2-sentence product description for a product named {name} from the brand {brand} that costs {price}, directly describing its features and appeal without any introductory phrases.";
 
         var apiKey =
             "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";

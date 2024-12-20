@@ -25,12 +25,10 @@ class Program
 
         try
         {
-            // Получение данных о продуктах
             var productData = await ParseDataGrailed.FetchProductData(baseUrl, productLimit, imageLimit);
 
             Console.WriteLine("\nОбработка данных и создание объектов продуктов...");
 
-            // Преобразование данных в объекты Product и добавление в базу данных
             var createdProducts = GetEntityData.CreateProductsFromParsedData(productData);
 
             Console.WriteLine("\nСозданные продукты:");
