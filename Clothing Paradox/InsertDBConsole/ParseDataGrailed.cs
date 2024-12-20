@@ -17,7 +17,11 @@ class ParseDataGrailed
         try
         {
             var productLinks = GetProductLinksWithSelenium(baseUrl, productLimit);
-
+            Console.WriteLine("Ссылки найдены:");
+            foreach (var link in productLinks)
+            {
+                Console.WriteLine(link);
+            }
             foreach (var productLink in productLinks)
             {
                 var (images, brand, name, price) = GetProductDetailsWithSelenium(productLink, imageLimit);
@@ -55,8 +59,7 @@ class ParseDataGrailed
         options.AddArgument("--disable-blink-features=AutomationControlled");
         options.AddArgument(
             "user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36");
-
-        var productLinks = new List<string>();
+        var productLinks = new HashSet<string>(); // Используем HashSet, чтобы исключить дубликаты
 
         try
         {
@@ -72,16 +75,37 @@ class ParseDataGrailed
                     var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(20));
                     wait.Until(d => d.FindElements(By.CssSelector("#CategoryPage > div.FiltersInstantSearch > div.feed-and-filters > div.right > div a")).Count > 0);
 
-                    var linkElements = driver.FindElements(By.CssSelector("#CategoryPage > div.FiltersInstantSearch > div.feed-and-filters > div.right > div a"));
-                    foreach (var element in linkElements)
+                    int previousCount = 0;
+                    int retries = 0;
+
+                    while (productLinks.Count < limit && retries < 10) // Ограничение на количество итераций
                     {
-                        var href = element.GetAttribute("href");
-                        if (!string.IsNullOrEmpty(href))
+                        // Находим все элементы ссылок
+                        var linkElements = driver.FindElements(By.CssSelector("#CategoryPage > div.FiltersInstantSearch > div.feed-and-filters > div.right > div a"));
+                        foreach (var element in linkElements)
                         {
-                            productLinks.Add(href);
-                            if (productLinks.Count == limit)
-                                break;
+                            var href = element.GetAttribute("href");
+                            if (!string.IsNullOrEmpty(href) && !href.EndsWith("/similar")) // Игнорируем ссылки, оканчивающиеся на /similar
+                            {
+                                productLinks.Add(href);
+                                if (productLinks.Count == limit)
+                                    break;
+                            }
                         }
+
+                        // Если больше ссылок не загрузилось, пробуем прокрутить страницу
+                        if (productLinks.Count == previousCount)
+                        {
+                            retries++;
+                            ((IJavaScriptExecutor)driver).ExecuteScript("window.scrollBy(0, document.body.scrollHeight);");
+                            Thread.Sleep(2000); // Ожидание, чтобы сайт успел загрузить контент
+                        }
+                        else
+                        {
+                            retries = 0; // Сбрасываем счетчик, если новые элементы появились
+                        }
+
+                        previousCount = productLinks.Count;
                     }
                 }
             }
@@ -91,7 +115,7 @@ class ParseDataGrailed
             Console.WriteLine($"Selenium error: {ex.Message}");
         }
 
-        return productLinks;
+        return productLinks.ToList(); // Преобразуем HashSet в список перед возвратом
     }
 
 
