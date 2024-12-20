@@ -36,7 +36,7 @@ namespace TestProject
             Product product = new DefaultProduct("Spring Collection", 1, "Sneakers", "Nike", "Comfortable shoes",
                 "Leather", "USA", Size.M, 10, 99.99M, new List<Tag>(), new List<string>(), 5, DateOnly.FromDateTime(DateTime.Now));
 
-            bool result = productManager.AddProduct(product);
+            bool result = productManager.AddProduct(product, null);
 
             Assert.IsTrue(result);
             Assert.AreEqual(1, fakeProductDB.GetAllProducts().Count);

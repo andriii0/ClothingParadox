@@ -34,7 +34,14 @@ namespace DAL
         private const string DELETE_PRODUCT_IMAGE = "DELETE FROM ProductImages WHERE Id = @ImageId;";
         private const string GET_IMAGE_ID_BY_URL = "SELECT Id FROM ProductImages WHERE ImageUrl = @ImageUrl;";
 
-        public bool AddProduct(Product product)
+        private ITagDAL tagDb;
+
+        public ProductDB(ITagDAL tagDb)
+        {
+            this.tagDb = tagDb;
+        }
+
+        public bool AddProduct(Product product, List<Tag>? tags)
         {
             bool isAdded = false;
 
@@ -72,9 +79,17 @@ namespace DAL
 
                     if (isAdded && product.Images != null)
                     {
-                        foreach (var imageUrl in product.Images)
+                        foreach (string imageUrl in product.Images)
                         {
                             AddProductImage(productId, imageUrl);
+                        }
+
+                        if (tags != null)
+                        {
+                            foreach (Tag tag in tags)
+                            {
+                                tagDb.AddTagToProduct(productId, tag.Id);
+                            }
                         }
                     }
                 }
@@ -155,6 +170,14 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Id", product.Id);
                     int rowsAffected = cmd.ExecuteNonQuery();
                     isDeleted = rowsAffected > 0;
+
+                    if (isDeleted && product.Tags != null)
+                    {
+                        foreach (Tag tag in product.Tags)
+                        {
+                            tagDb.RemoveTagFromProduct(product.Id, tag.Id);
+                        }
+                    }
                 }
             }
             catch (SqlException ex)

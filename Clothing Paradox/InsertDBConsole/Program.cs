@@ -16,7 +16,7 @@ class Program
     static async Task Main(string[] args)
     {
         const string baseUrl = "https://www.grailed.com/categories/all";
-        const int productLimit = 5; 
+        const int productLimit = 100; 
         const int imageLimit = 2;   
         string prompt =
             $"Generate a short (2 sentences) product description for a product from the brand 'nike' called fancy gangsta shee'.";

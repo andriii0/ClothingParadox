@@ -19,9 +19,9 @@ namespace BLLClassLibrary.Managers
             this.discountManager = discountManager;
         }
 
-        public bool AddProduct(Product product)
+        public bool AddProduct(Product product, List<Tag>? tags)
         {
-            return productDAL.AddProduct(product);
+            return productDAL.AddProduct(product, tags);
         }
 
         public bool UpdateProduct(Product product)

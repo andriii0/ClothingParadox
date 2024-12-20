@@ -70,9 +70,9 @@ class ParseDataGrailed
                     driver.Navigate().GoToUrl(url);
 
                     var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(20));
-                    wait.Until(d => d.FindElements(By.CssSelector("a.listing-item-link")).Count > 0);
+                    wait.Until(d => d.FindElements(By.CssSelector("#CategoryPage > div.FiltersInstantSearch > div.feed-and-filters > div.right > div a")).Count > 0);
 
-                    var linkElements = driver.FindElements(By.CssSelector("a.listing-item-link"));
+                    var linkElements = driver.FindElements(By.CssSelector("#CategoryPage > div.FiltersInstantSearch > div.feed-and-filters > div.right > div a"));
                     foreach (var element in linkElements)
                     {
                         var href = element.GetAttribute("href");
@@ -93,6 +93,7 @@ class ParseDataGrailed
 
         return productLinks;
     }
+
 
     private static (List<string>, string, string, string) GetProductDetailsWithSelenium(string url, int limit)
     {

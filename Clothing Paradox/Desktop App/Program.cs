@@ -18,13 +18,13 @@ namespace Desktop_App
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             IUserDAL userDal = new UserDB();
+            ITagDAL tagDal = new TagDB();
             UserManager userManager = new UserManager(userDal);
             DiscountStrategyFactory discountStrategyFactory = new DiscountStrategyFactory();
             IDiscountDAL discountDal = new DiscountDB();
             DiscountManager discountManager = new DiscountManager(discountDal, discountStrategyFactory);
-            IProductDAL productDal = new ProductDB();
+            IProductDAL productDal = new ProductDB(tagDal);
             ProductManager productManager = new ProductManager(productDal, discountManager);
-            ITagDAL tagDal = new TagDB();
             TagManager tagManager = new TagManager(tagDal);
 
             ApplicationConfiguration.Initialize();
