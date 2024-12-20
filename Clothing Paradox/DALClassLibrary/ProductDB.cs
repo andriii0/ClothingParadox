@@ -41,7 +41,7 @@ namespace DAL
             this.tagDb = tagDb;
         }
 
-        public bool AddProduct(Product product, List<Tag>? tags)
+        public bool AddProduct(Product product)
         {
             bool isAdded = false;
 
@@ -83,10 +83,9 @@ namespace DAL
                         {
                             AddProductImage(productId, imageUrl);
                         }
-
-                        if (tags != null)
+                        if (product.Tags != null)
                         {
-                            foreach (Tag tag in tags)
+                            foreach (Tag tag in product.Tags)
                             {
                                 tagDb.AddTagToProduct(productId, tag.Id);
                             }

@@ -210,7 +210,7 @@ namespace Desktop_App.Products
 
             try
             {
-                if (productManager.AddProduct(newProduct, null))
+                if (productManager.AddProduct(newProduct))
                 {
                     MessageBox.Show("New product has been successfully created.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     GoBackToProducts?.Invoke();
