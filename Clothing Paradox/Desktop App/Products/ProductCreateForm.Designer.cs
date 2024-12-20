@@ -350,7 +350,6 @@
             TagsLbl.Size = new Size(740, 36);
             TagsLbl.TabIndex = 28;
             TagsLbl.Visible = false;
-            TagsLbl.Click += TagsLbl_Click;
             // 
             // StockNumeric
             // 

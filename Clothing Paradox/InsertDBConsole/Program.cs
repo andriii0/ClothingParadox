@@ -18,7 +18,7 @@ class Program
     static async Task Main(string[] args)
     {
         const string baseUrl = "https://www.grailed.com/categories/all";
-        const int productLimit = 2;
+        const int productLimit = 5;
         const int imageLimit = 2;
 
         Console.WriteLine("Начинаем сбор данных о продуктах...");

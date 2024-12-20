@@ -9,7 +9,7 @@ namespace Web_App.Pages.Products
     public class SearchPageModel : PageModel
     {
         private ProductManager productManager;
-        public const int ITEMS_PER_PAGE = 10;
+        public const int ITEMS_PER_PAGE = 12; //4 products per 3 lines
 
         [BindProperty]
         public SearchModel SearchModel { get; set; }

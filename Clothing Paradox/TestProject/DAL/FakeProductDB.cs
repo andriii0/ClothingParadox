@@ -71,6 +71,11 @@ namespace TestProject.DAL
                 (p is VintageProduct vp && vp.Condition.ToString().ToLower().Contains(search))
             ).ToList();
         }
+        public bool ProductExists(string name, string brand)
+        {
+            return products.Any(p => p.Name?.Equals(name, StringComparison.OrdinalIgnoreCase) == true &&
+                                     p.Brand?.Equals(brand, StringComparison.OrdinalIgnoreCase) == true);
+        }
 
         public int CountProductsBySearch(string search, bool? isVintage)
         {
@@ -103,5 +108,16 @@ namespace TestProject.DAL
         {
             // no need to store the image in this fake class.
         }
+        public void DeleteProductImage(int imageId)
+        {
+            // Method intentionally left blank as this is a fake database implementation.
+        }
+
+        public int GetImageIdByUrl(string imageUrl)
+        {
+            // Return a mock ID for the provided image URL.
+            return 1; // Assuming 1 is a valid mock ID.
+        }
+
     }
 }

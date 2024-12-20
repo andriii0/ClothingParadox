@@ -10,6 +10,8 @@ using OpenQA.Selenium.Support.UI;
 
 class ParseDataGrailed
 {
+    private static int n = 1;
+
     public static async Task<List<ParsedProduct>> FetchProductData(string baseUrl, int productLimit, int imageLimit)
     {
         var products = new List<ParsedProduct>();
@@ -211,7 +213,7 @@ class ParseDataGrailed
 
     private static async Task<string> GenerateDescription(string brand, string name, string price)
     {
-        string prompt = $"Generate a 2-sentence product description for a product named {name} from the brand {brand} that costs {price}, directly describing its features and appeal without any introductory phrases.";
+       string prompt = $"Generate a 2-sentence product description for a product named {name} from the brand {brand} that costs {price}, directly describing its features and appeal without any introductory phrases.";
 
         var apiKey =
             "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";
@@ -231,6 +233,8 @@ class ParseDataGrailed
                 }
             };
             var result = await groqApi.CreateChatCompletionAsync(request);
+            Console.WriteLine(n);
+            n++;
             return (result?["choices"]?[0]?["message"]?["content"]?.ToString());
         }
         catch (Exception ex)

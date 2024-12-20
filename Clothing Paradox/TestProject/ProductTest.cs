@@ -133,6 +133,30 @@ namespace TestProject
             Assert.AreEqual(1, result.Count);
             Assert.AreEqual("Boots", result[0].Name);
         }
+        [TestMethod]
+        public void ProductExists_ShouldReturnTrueIfProductExists()
+        {
+            Product product = new DefaultProduct("Spring Collection", 1, "Sneakers", "Nike", "Comfortable shoes",
+                "Leather", "USA", Size.M, 10, 99.99M, new List<Tag>(), new List<string>(), 5, DateOnly.FromDateTime(DateTime.Now));
+            fakeProductDB.AddProduct(product);
+
+            bool exists = fakeProductDB.ProductExists("Sneakers", "Nike");
+
+            Assert.IsTrue(exists);
+        }
+
+        [TestMethod]
+        public void ProductExists_ShouldReturnFalseIfProductDoesNotExist()
+        {
+            Product product = new DefaultProduct("Spring Collection", 1, "Sneakers", "Nike", "Comfortable shoes",
+                "Leather", "USA", Size.M, 10, 99.99M, new List<Tag>(), new List<string>(), 5, DateOnly.FromDateTime(DateTime.Now));
+            fakeProductDB.AddProduct(product);
+
+            bool exists = fakeProductDB.ProductExists("Boots", "Adidas");
+
+            Assert.IsFalse(exists);
+        }
+
 
         [TestMethod]
         public void CountProductsBySearch_ShouldReturnCorrectCount()
