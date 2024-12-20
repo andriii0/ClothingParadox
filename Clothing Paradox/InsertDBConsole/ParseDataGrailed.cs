@@ -213,8 +213,8 @@ class ParseDataGrailed
 
     private static async Task<string> GenerateDescription(string brand, string name)
     {
-        string prompt =
-            $"Generate a SHORT (2 sentences) product description for a product from the brand: '{brand}' called '{name}'";
+        string prompt = "Generate a 2-sentence product description for a product named '{productName}' from the brand '{brandName}', directly describing its features and appeal without any introductory phrases.";
+
         var apiKey =
             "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";
         try

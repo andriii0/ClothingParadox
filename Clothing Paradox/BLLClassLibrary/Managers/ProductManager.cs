@@ -66,6 +66,12 @@ namespace BLLClassLibrary.Managers
             return products;
         }
 
+        public bool ProductExists(string name, string brand)
+        {
+            return productDAL.ProductExists(name, brand);
+        }
+
+
         public int CountProductsBySearch(string search, bool? isVintage)
         {
             return productDAL.CountProductsBySearch(search, isVintage);

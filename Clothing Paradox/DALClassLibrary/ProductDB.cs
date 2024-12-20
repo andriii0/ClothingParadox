@@ -28,6 +28,12 @@ namespace DAL
                 (@IsVintage IS NULL OR IsVintage = @IsVintage);
         ";
 
+        private const string PRODUCT_EXISTS = @"
+            SELECT COUNT(*)
+            FROM Products
+            WHERE Name = @Name AND Brand = @Brand;
+        ";
+
         private const string COUNT_PRODUCTS_BY_SEARCH = "SELECT COUNT(*) FROM Products WHERE (@Search IS NULL OR Name LIKE @Search OR Brand LIKE @Search OR CollectionName LIKE @Search) AND (@IsVintage IS NULL OR IsVintage = @IsVintage);";
 
         private const string ADD_PRODUCT_IMAGE = "INSERT INTO ProductImages (ProductId, ImageUrl) VALUES (@ProductId, @ImageUrl);";
@@ -380,6 +386,31 @@ namespace DAL
 
             return products;
         }
+        public bool ProductExists(string name, string brand)
+        {
+            try
+            {
+                using (SqlCommand cmd = GetCommand(PRODUCT_EXISTS))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@Name", name);
+                    cmd.Parameters.AddWithValue("@Brand", brand);
+
+                    int productCount = (int)cmd.ExecuteScalar();
+                    return productCount > 0;
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error checking product existence in the database.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+        }
+
         public int CountProductsBySearch(string search, bool? isVintage)
         {
             try
