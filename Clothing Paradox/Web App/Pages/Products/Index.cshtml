@@ -5,7 +5,7 @@
     ViewData["Title"] = "Clothing Paradox";
 }
 
-<section class="hero-section" style="position: relative; height: 80vh; background: url('/images/hero/winter_discount.jpg') no-repeat center center; background-size: cover;">
+<section class="hero-section" style="position: relative; height: 80vh; background: url('https://i.pinimg.com/736x/64/d8/ee/64d8eec3140d07ec92fdf9fb10ae1a71.jpg') no-repeat center center; background-size: cover;">
     <div class="container h-100 d-flex align-items-center justify-content-center">
         <div class="text-center text-white">
             <h1 class="display-4 fw-bold">Winter Discount</h1>
@@ -15,16 +15,16 @@
     </div>
 </section>
 
-<section class="categories-section py-5">
+<section class="categories-section py-5 bg-light">
     <div class="container">
         <h2 class="text-center mb-4">Explore Categories</h2>
         <div class="row row-cols-2 row-cols-md-4 g-4">
             @foreach (var category in Model.TopCategories)
             {
                 <div class="col">
-                    <div class="category-card"
-                         style="@(!string.IsNullOrEmpty(category.ImageUrl) ? $"background-image: url('{category.ImageUrl}');" : "")">
-                        <div class="category-content">
+                    <div class="category-card position-relative overflow-hidden rounded shadow"
+                         style="@(!string.IsNullOrEmpty(category.ImageUrl) ? $"background-image: url('{category.ImageUrl}'); background-size: cover; background-position: center;" : "") height: 150px;">
+                        <div class="category-content position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-50 text-white p-2 text-center">
                             <h5 class="card-title">@category.Name</h5>
                         </div>
                     </div>
@@ -34,46 +34,79 @@
     </div>
 </section>
 
-<section id="last-products-section" class="py-5">
+<section id="last-products-section" class="py-5 bg-light">
     <div class="container">
-        <h2 class="text-center mb-4">Last Products</h2>
-        <div id="last-products-container" class="row row-cols-2 row-cols-md-4 g-4"></div>
-        <div class="text-center mt-4">
-            <button id="load-more" class="btn btn-primary">Load More</button>
+        <h2 class="text-center mb-4">Latest Products</h2>
+        <div id="last-products-container" class="row row-cols-2 row-cols-md-4 g-4">
+        </div>
+        <div id="loading-indicator" class="text-center mt-4" style="display: none;">
+            <p>Loading...</p>
         </div>
     </div>
 </section>
+
 
 <script>
     let skip = 0;
     const take = 8;
     let search = '';
+    let isLoading = false;
 
-    document.getElementById('load-more').addEventListener('click', () => {
+    function loadProducts() {
+        if (isLoading) return;
+        isLoading = true;
+
+        document.getElementById('loading-indicator').style.display = 'block';
+
         fetch(`/Products/Index?handler=LazyLoadProducts&search=${search}&skip=${skip}&take=${take}`)
             .then(response => response.json())
             .then(data => {
                 const container = document.getElementById('last-products-container');
+
                 data.products.forEach(product => {
                     const productCard = document.createElement('div');
                     productCard.className = 'col';
                     productCard.innerHTML = `
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">${product.Name}</h5>
-                            <p class="card-text">Price: $${product.Price}</p>
+                    <div class="card h-100 product-card"> 
+                        <img src="${product.imageUrl}" class="card-img-top product-image" alt="${product.name}" /> 
+                        <div class="card-body d-flex flex-column"> 
+                            <h5 class="card-title">${product.name}</h5>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between align-items-center">
+                            <strong class="product-price">$${product.price}</strong> 
+                            <a href="/ProductPage${product.id}" class="btn btn-primary">View Details</a> 
                         </div>
                     </div>`;
+
                     container.appendChild(productCard);
                 });
 
                 skip += take;
 
                 if (data.products.length < take) {
-                    document.getElementById('load-more').style.display = 'none';
+                    window.removeEventListener('scroll', handleScroll);
                 }
+
+                isLoading = false;
+                document.getElementById('loading-indicator').style.display = 'none';
             })
-            .catch(error => console.error('Error loading products:', error));
-    });
+            .catch(error => {
+                console.error('Error loading products:', error);
+                isLoading = false;
+                document.getElementById('loading-indicator').style.display = 'none';
+            });
+    }
+
+    function handleScroll() {
+        const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+        if (scrollTop + clientHeight >= scrollHeight - 10) {
+            loadProducts();
+        }
+    }
+
+    window.addEventListener('scroll', handleScroll);
+
+    loadProducts();
 </script>
+
 

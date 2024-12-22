@@ -41,10 +41,12 @@ namespace Web_App.Pages.Products
                 {
                     product.Id,
                     product.Name,
-                    product.Price
+                    product.Price,
+                    ImageUrl = product.Images?.FirstOrDefault() 
                 });
 
             return new JsonResult(new { products });
         }
+
     }
 }
