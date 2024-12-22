@@ -28,6 +28,21 @@ namespace DAL
                 (@IsVintage IS NULL OR IsVintage = @IsVintage);
         ";
 
+        private const string SEARCH_PRODUCTS_PAGED = @"
+            SELECT * 
+            FROM Products
+            WHERE 
+                (@Search IS NULL OR 
+                 Name LIKE '%' + @Search + '%' OR 
+                 Brand LIKE '%' + @Search + '%' OR
+                 CollectionName LIKE '%' + @Search + '%')
+                AND 
+                (@IsVintage IS NULL OR IsVintage = @IsVintage)
+            ORDER BY Id
+            OFFSET @Skip ROWS FETCH NEXT @Take ROWS ONLY;
+        ";
+
+
         private const string PRODUCT_EXISTS = @"
             SELECT COUNT(*)
             FROM Products
@@ -378,6 +393,71 @@ namespace DAL
             catch (SqlException ex)
             {
                 throw new Exception("Error searching for products in database.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return products;
+        }
+        public List<Product> SearchProductsPaged(string search, bool? isVintage, int skip, int take)
+        {
+            List<Product> products = new List<Product>();
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(SEARCH_PRODUCTS_PAGED))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@Search", string.IsNullOrEmpty(search) ? (object)DBNull.Value : $"%{search}%");
+                    cmd.Parameters.AddWithValue("@IsVintage", isVintage.HasValue ? (object)isVintage.Value : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Skip", skip);
+                    cmd.Parameters.AddWithValue("@Take", take);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int id = (int)reader["Id"];
+                            string name = reader["Name"].ToString();
+                            string brand = reader["Brand"].ToString();
+                            string description = reader["Description"].ToString();
+                            string madeOf = reader["MadeOf"].ToString();
+                            string originCountry = reader["OriginCountry"].ToString();
+                            Size size = (Size)(int)reader["Size"];
+                            int amountInStock = (int)reader["AmountInStock"];
+                            decimal price = (decimal)reader["Price"];
+                            bool isVintageResult = (bool)reader["IsVintage"];
+                            int salesCount = (int)reader["SalesCount"];
+
+                            DateOnly? releaseDate = reader["ReleaseDate"] != DBNull.Value
+                                ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
+                                : null;
+
+                            Product product;
+
+                            if (isVintageResult)
+                            {
+                                string conditionString = reader["Condition"].ToString();
+                                Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
+                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
+                            }
+                            else
+                            {
+                                string? collectionName = reader["CollectionName"].ToString();
+                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
+                            }
+
+                            products.Add(product);
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error searching for paged products in database.", ex);
             }
             finally
             {

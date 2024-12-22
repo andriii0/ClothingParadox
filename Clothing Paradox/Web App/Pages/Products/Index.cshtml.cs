@@ -4,6 +4,7 @@ using DAL;
 using System.Collections.Generic;
 using BLLClassLibrary.Managers;
 using Microsoft.AspNetCore.Mvc;
+using Web_App.ViewModels;
 
 namespace Web_App.Pages.Products
 {
@@ -11,37 +12,39 @@ namespace Web_App.Pages.Products
     {
         private readonly ProductManager productManager;
 
-        public int ITEMS_PER_PAGE { get; } = 20;
-        private const int LATEST_PRODUCTS = 10;
-        public int Page { get; private set; }
-        public List<Product> Products { get; private set; } = new List<Product>();
-        public List<Product> LatestProducts { get; private set; } = new List<Product>();
-        public Product? MostExpensiveProduct { get; private set; }
+        public List<CategoryViewModel> TopCategories { get; private set; }
 
         public IndexModel(ProductManager productManager)
         {
             this.productManager = productManager;
+
+            TopCategories = new List<CategoryViewModel>
+            {
+                new CategoryViewModel { Name = "Topwear" },
+                new CategoryViewModel { Name = "Bottomwear" },
+                new CategoryViewModel { Name = "Footwear" },
+                new CategoryViewModel { Name = "Accessories" },
+                new CategoryViewModel { Name = "Outerwear" },
+                new CategoryViewModel { Name = "Unisex" },
+                new CategoryViewModel { Name = "Men" },
+                new CategoryViewModel { Name = "Women" }
+            };
         }
 
-        public void OnGet(int? page)
+        public void OnGet()
         {
-            Page = page ?? 1;
+        }
+        public JsonResult OnGetLazyLoadProducts(string? search, int skip, int take)
+        {
+            var products = productManager.SearchProductsPaged(search, null, skip, take)
+                .Select(product => new
+                {
+                    product.Id,
+                    product.Name,
+                    product.Price
+                });
 
-            var allProducts = productManager.GetAllProducts().ToList();
-
-            Products = allProducts
-                .Skip((Page - 1) * ITEMS_PER_PAGE)
-                .Take(ITEMS_PER_PAGE)
-                .ToList();
-
-            LatestProducts = allProducts
-                .OrderByDescending(p => p.Id)
-                .Take(LATEST_PRODUCTS)
-                .ToList();
-
-            MostExpensiveProduct = allProducts
-                .OrderByDescending(p => p.Price)
-                .FirstOrDefault();
+            return new JsonResult(new { products });
         }
     }
 }

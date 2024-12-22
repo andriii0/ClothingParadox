@@ -100,3 +100,70 @@ body {
 .cart-animation {
     animation: cart-bounce 0.5s ease;
 }
+
+.hero-section {
+    position: relative;
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.hero-section h1 {
+    font-size: 4rem;
+}
+
+.hero-section p {
+    font-size: 1.5rem;
+}
+
+.category-card {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #f8f9fa; 
+    background-size: cover; 
+    background-position: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+    .category-card:hover {
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+
+.category-content {
+    background: rgba(0, 0, 0, 0.6); 
+    padding: 10px 15px;
+    border-radius: 5px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+}
+
+.category-card:not([style*="background-image"]) .category-content {
+    color: #333;
+    background: none;
+}
+
+
+.category-card img {
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+
+.empty-section {
+    min-height: 200px;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
