@@ -12,6 +12,12 @@
         </div>
 
         <div class="col-md-6 d-flex flex-column justify-content-center">
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-success" role="alert">
+                    @ViewData.ModelState[string.Empty]?.Errors.FirstOrDefault()?.ErrorMessage
+                </div>
+            }
             <div class="profile-card text-center">
                 <div class="profile-header">
                     <h2>@Model.ProfileFormModel.Name</h2>
@@ -21,9 +27,10 @@
                 <div class="profile-details mt-4">
                     <p><strong>Email:</strong> @Model.ProfileFormModel.Email</p>
                     <p><strong>Phone Number:</strong> @Model.ProfileFormModel.PhoneNumber</p>
-                    <p><strong>Date of Birth:</strong> 
-                        @(Model.ProfileFormModel.DateOfBirth.HasValue 
-                            ? Model.ProfileFormModel.DateOfBirth.Value.ToString("yyyy-MM-dd") 
+                    <p><strong>Phone Number:</strong> @Model.ProfileFormModel.Address</p>
+                    <p><strong>Date of Birth:</strong>
+                        @(Model.ProfileFormModel.DateOfBirth.HasValue
+                            ? Model.ProfileFormModel.DateOfBirth.Value.ToString("yyyy-MM-dd")
                             : "Not Provided")
                     </p>
                 </div>
@@ -31,6 +38,8 @@
                 <form method="post" asp-page-handler="Logout" class="mt-4" novalidate>
                     <button type="submit" class="btn btn-danger w-50">Logout</button>
                 </form>
+
+                <a href="@Url.Page("/Account/UpdateProfile")" class="btn btn-primary w-50 mt-3">Edit Profile</a>
             </div>
         </div>
     </div>

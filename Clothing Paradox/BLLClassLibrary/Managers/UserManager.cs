@@ -24,23 +24,46 @@ namespace BLLClassLibrary.Managers
             user.PasswordHash = HashPassword(password);
             return userDAL.AddUser(user);
         }
-        public void UpdateUser(User user)
+        public bool UpdateUser(User user)
         {
-            userDAL.UpdateUser(user);
+            return userDAL.UpdateUser(user);
         }
-        public void DeleteUser(User user)
+        public bool UpdateUser(User user, string currentPassword, string newPassword)
         {
-            userDAL.DeleteUser(user);
+            if (!CheckPassword(user, currentPassword))
+            {
+                return false; 
+            }
+
+            user.PasswordHash = HashPassword(newPassword);
+
+            return UpdateUser(user);
+        }
+        public bool DeleteUser(User user)
+        {
+            return userDAL.DeleteUser(user);
         }
         public User GetUserInfo(int id)
         {
             return userDAL.GetUserInfo(id);
         }
+        public User GetUserInfo(int id, string password)
+        {
+            User user = userDAL.GetUserInfo(id);
+            bool passResult = CheckPassword(user, password);
+            if (user != null && passResult)
+            {
+                return user;
+            }
+            else
+            {
+                return null;
+            }
+        }
         public User GetUserInfoByEmail(string email)
         {
             return userDAL.GetUserInfoByEmail(email);
         }
-
         public User GetUserInfoByEmail(string email, string password)
         {
             User user = userDAL.GetUserInfoByEmail(email);
