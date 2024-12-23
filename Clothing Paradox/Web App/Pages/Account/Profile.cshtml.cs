@@ -35,11 +35,16 @@ namespace Web_App.Pages.Account
             return this.userManager.GetUserInfo(id);
         }
 
-        public IActionResult OnGet()
+        public IActionResult OnGet(string? message)
         {
             User? user = this.GetUserByCookie();
 
             this.ProfileFormModel = new ProfileFormModel(user);
+
+            if (!string.IsNullOrEmpty(message))
+            {
+                ModelState.AddModelError(string.Empty, message); 
+            }
 
             return Page();
         }

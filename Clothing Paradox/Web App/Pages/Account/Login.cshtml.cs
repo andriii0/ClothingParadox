@@ -66,7 +66,7 @@ namespace Web_App.Pages.Account
             var authProperties = new AuthenticationProperties { IsPersistent = true };
 
             HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
-            return RedirectToPage("/Products/Index");
+            return RedirectToPage("Profile", new { message = "Logged in successfully." });
         }
 
     }

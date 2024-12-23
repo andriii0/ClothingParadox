@@ -12,7 +12,7 @@ namespace Web_App.DTO
         public DateTime? DateOfBirth { get; set; }
 
         [Required]
-        [Phone]
+        [DataType(DataType.PhoneNumber)]
         public string PhoneNumber { get; set; }
 
         [Required]
