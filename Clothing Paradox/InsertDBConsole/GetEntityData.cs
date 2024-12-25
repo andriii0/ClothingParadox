@@ -15,12 +15,13 @@ namespace InsertDBConsole
     {
         private static readonly Random RandomGenerator = new Random();
         private static readonly ITagDAL TagDal = new TagDB();
+        private static readonly IProductImageDAL imageDal = new ProductImageDB();
         private static readonly TagManager TagManager = new TagManager(TagDal);
         private static readonly DiscountStrategyFactory discountStrategyFactory = new DiscountStrategyFactory();
         private static readonly IDiscountDAL discountDal = new DiscountDB();
         private static readonly DiscountManager discountManager = new DiscountManager(discountDal, discountStrategyFactory);
-        private static readonly IProductDAL productDal = new ProductDB(TagDal);
-        private static readonly ProductManager productManager = new ProductManager(productDal, discountManager);
+        private static readonly IProductDAL productDal = new ProductDB(TagDal, imageDal);
+        private static readonly ProductManager productManager = new ProductManager(productDal, imageDal, discountManager);
 
         public static List<Product> CreateProductsFromParsedData(List<ParsedProduct> parsedProducts)
         {

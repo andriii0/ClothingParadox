@@ -97,27 +97,5 @@ namespace TestProject.DAL
                 (!isVintage.HasValue || (p is VintageProduct && isVintage.Value) || (p is DefaultProduct && !isVintage.Value))
             );
         }
-
-
-        public List<string> GetProductImages(int productId)
-        {
-            return new List<string> { "image1.jpg", "image2.jpg" };
-        }
-
-        public void AddProductImage(int productId, string imageUrl)
-        {
-            // no need to store the image in this fake class.
-        }
-        public void DeleteProductImage(int imageId)
-        {
-            // Method intentionally left blank as this is a fake database implementation.
-        }
-
-        public int GetImageIdByUrl(string imageUrl)
-        {
-            // Return a mock ID for the provided image URL.
-            return 1; // Assuming 1 is a valid mock ID.
-        }
-
     }
 }

@@ -37,6 +37,8 @@
             cuiBorder1 = new CuoreUI.Controls.cuiBorder();
             SearchTxtBox = new TextBox();
             ProductsPanel = new CuoreUI.Controls.cuiBorder();
+            NextPage = new CuoreUI.Controls.cuiButton();
+            PrevPage = new CuoreUI.Controls.cuiButton();
             AddProductBtn = new CuoreUI.Controls.cuiPictureBox();
             cuiBorder3 = new CuoreUI.Controls.cuiBorder();
             TopBarPanel.SuspendLayout();
@@ -137,6 +139,7 @@
             SearchBtn.Name = "SearchBtn";
             SearchBtn.Size = new Size(39, 34);
             SearchBtn.TabIndex = 0;
+            SearchBtn.Click += SearchBtn_Click;
             // 
             // cuiBorder1
             // 
@@ -174,6 +177,72 @@
             ProductsPanel.Size = new Size(910, 573);
             ProductsPanel.TabIndex = 10;
             // 
+            // NextPage
+            // 
+            NextPage.CheckButton = false;
+            NextPage.Checked = false;
+            NextPage.CheckedBackground = Color.FromArgb(228, 228, 228);
+            NextPage.CheckedImageTint = Color.FromArgb(228, 228, 228);
+            NextPage.CheckedOutline = Color.FromArgb(228, 228, 228);
+            NextPage.Content = ">";
+            NextPage.DialogResult = DialogResult.None;
+            NextPage.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            NextPage.ForeColor = Color.Black;
+            NextPage.HoverBackground = Color.FromArgb(247, 247, 247);
+            NextPage.HoveredImageTint = Color.White;
+            NextPage.HoverOutline = Color.Empty;
+            NextPage.Image = null;
+            NextPage.ImageAutoCenter = true;
+            NextPage.ImageExpand = new Point(0, 0);
+            NextPage.ImageOffset = new Point(0, 0);
+            NextPage.ImageTint = Color.White;
+            NextPage.Location = new Point(639, 48);
+            NextPage.Name = "NextPage";
+            NextPage.NormalBackground = Color.FromArgb(247, 247, 247);
+            NextPage.NormalOutline = Color.Empty;
+            NextPage.OutlineThickness = 1.6F;
+            NextPage.PressedBackground = Color.FromArgb(41, 41, 41);
+            NextPage.PressedImageTint = Color.White;
+            NextPage.PressedOutline = Color.Empty;
+            NextPage.Rounding = new Padding(20);
+            NextPage.Size = new Size(42, 43);
+            NextPage.TabIndex = 15;
+            NextPage.TextOffset = new Point(0, 0);
+            NextPage.Click += NextPage_Click;
+            // 
+            // PrevPage
+            // 
+            PrevPage.CheckButton = false;
+            PrevPage.Checked = false;
+            PrevPage.CheckedBackground = Color.FromArgb(228, 228, 228);
+            PrevPage.CheckedImageTint = Color.FromArgb(228, 228, 228);
+            PrevPage.CheckedOutline = Color.FromArgb(228, 228, 228);
+            PrevPage.Content = "<";
+            PrevPage.DialogResult = DialogResult.None;
+            PrevPage.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            PrevPage.ForeColor = Color.Black;
+            PrevPage.HoverBackground = Color.FromArgb(247, 247, 247);
+            PrevPage.HoveredImageTint = Color.White;
+            PrevPage.HoverOutline = Color.Empty;
+            PrevPage.Image = null;
+            PrevPage.ImageAutoCenter = true;
+            PrevPage.ImageExpand = new Point(0, 0);
+            PrevPage.ImageOffset = new Point(0, 0);
+            PrevPage.ImageTint = Color.White;
+            PrevPage.Location = new Point(591, 48);
+            PrevPage.Name = "PrevPage";
+            PrevPage.NormalBackground = Color.FromArgb(247, 247, 247);
+            PrevPage.NormalOutline = Color.Empty;
+            PrevPage.OutlineThickness = 1.6F;
+            PrevPage.PressedBackground = Color.FromArgb(41, 41, 41);
+            PrevPage.PressedImageTint = Color.White;
+            PrevPage.PressedOutline = Color.Empty;
+            PrevPage.Rounding = new Padding(20);
+            PrevPage.Size = new Size(42, 43);
+            PrevPage.TabIndex = 14;
+            PrevPage.TextOffset = new Point(0, 0);
+            PrevPage.Click += PrevPage_Click;
+            // 
             // AddProductBtn
             // 
             AddProductBtn.BackColor = Color.Transparent;
@@ -207,7 +276,9 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
+            Controls.Add(NextPage);
             Controls.Add(cuiBorder3);
+            Controls.Add(PrevPage);
             Controls.Add(cuiBorder2);
             Controls.Add(cuiBorder1);
             Controls.Add(ProductsPanel);
@@ -216,7 +287,6 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "ProductsForm";
             Text = "Employees";
-            Load += ProductsForm_Load;
             TopBarPanel.ResumeLayout(false);
             cuiBorder2.ResumeLayout(false);
             cuiBorder1.ResumeLayout(false);
@@ -238,5 +308,7 @@
         private CuoreUI.Controls.cuiBorder ProductsPanel;
         private CuoreUI.Controls.cuiPictureBox AddProductBtn;
         private CuoreUI.Controls.cuiBorder cuiBorder3;
+        private CuoreUI.Controls.cuiButton NextPage;
+        private CuoreUI.Controls.cuiButton PrevPage;
     }
 }
