@@ -11,11 +11,13 @@ namespace BLLClassLibrary.Managers
     public class ProductManager
     {
         private IProductDAL productDAL;
+        private IProductImageDAL imageDal;
         private DiscountManager discountManager;
 
-        public ProductManager(IProductDAL productDAL, DiscountManager discountManager)
+        public ProductManager(IProductDAL productDAL, IProductImageDAL imageDal, DiscountManager discountManager)
         {
             this.productDAL = productDAL;
+            this.imageDal = imageDal;
             this.discountManager = discountManager;
         }
 
@@ -107,16 +109,16 @@ namespace BLLClassLibrary.Managers
         //images
         public void AddProductImage(int productId, string imageUrl)
         {
-            productDAL.AddProductImage(productId, imageUrl);
+            imageDal.AddProductImage(productId, imageUrl);
         }
         public void DeleteProductImage(int imageId)
         {
-            productDAL.DeleteProductImage(imageId);
+            imageDal.DeleteProductImage(imageId);
         }
 
         public int GetImageIdByUrl(string imageUrl)
         {
-            return productDAL.GetImageIdByUrl(imageUrl);
+            return imageDal.GetImageIdByUrl(imageUrl);
         }
 
         //algorithm for discount if product is low stock

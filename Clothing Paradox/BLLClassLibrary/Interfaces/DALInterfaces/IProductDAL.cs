@@ -18,11 +18,5 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         List<Product> SearchProductsPaged(string search, bool? isVintage, int skip, int take);
         bool ProductExists(string name, string brand);
         int CountProductsBySearch(string search, bool? isVintage);
-
-        // methods for images
-        List<string> GetProductImages(int productId);
-        void AddProductImage(int productId, string imageUrl);
-        void DeleteProductImage(int imageId);
-        int GetImageIdByUrl(string imageUrl);
     }
 }

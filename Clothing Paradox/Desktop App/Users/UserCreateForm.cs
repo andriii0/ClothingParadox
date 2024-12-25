@@ -85,6 +85,7 @@ namespace Desktop_App.Users
                 email: EmailTxtBox.Text,
                 address: AddressTxtBox.Text,
                 passwordHash: "", // Password is hashed in userManager.AddUser method
+                passwordSalt: "", //same with hash
                 orders: null,
                 role: Role.Customer // by default
             );

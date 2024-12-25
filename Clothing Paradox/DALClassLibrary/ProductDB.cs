@@ -15,7 +15,6 @@ namespace DAL
         private const string DELETE_PRODUCT = "DELETE FROM Products WHERE Id = @Id;";
         private const string READ_PRODUCT = "SELECT * FROM Products WHERE Id = @Id;";
         private const string GET_ALL_PRODUCTS = "SELECT * FROM Products;";
-        private const string GET_PRODUCT_IMAGES = "SELECT * FROM ProductImages WHERE ProductId = @ProductId;";
         private const string SEARCH_PRODUCTS = @"
             SELECT * 
             FROM Products
@@ -51,15 +50,74 @@ namespace DAL
 
         private const string COUNT_PRODUCTS_BY_SEARCH = "SELECT COUNT(*) FROM Products WHERE (@Search IS NULL OR Name LIKE @Search OR Brand LIKE @Search OR CollectionName LIKE @Search) AND (@IsVintage IS NULL OR IsVintage = @IsVintage);";
 
-        private const string ADD_PRODUCT_IMAGE = "INSERT INTO ProductImages (ProductId, ImageUrl) VALUES (@ProductId, @ImageUrl);";
-        private const string DELETE_PRODUCT_IMAGE = "DELETE FROM ProductImages WHERE Id = @ImageId;";
-        private const string GET_IMAGE_ID_BY_URL = "SELECT Id FROM ProductImages WHERE ImageUrl = @ImageUrl;";
-
         private ITagDAL tagDb;
+        private IProductImageDAL imageDal;
 
-        public ProductDB(ITagDAL tagDb)
+        public ProductDB(ITagDAL tagDb, IProductImageDAL imageDal)
         {
             this.tagDb = tagDb;
+            this.imageDal = imageDal;
+        }
+
+        private Product CreateProductFromReader(SqlDataReader reader)
+        {
+            int id = (int)reader["Id"];
+            string name = reader["Name"].ToString();
+            string brand = reader["Brand"].ToString();
+            string description = reader["Description"].ToString();
+            string madeOf = reader["MadeOf"].ToString();
+            string originCountry = reader["OriginCountry"].ToString();
+            Size size = (Size)(int)reader["Size"];
+            int amountInStock = (int)reader["AmountInStock"];
+            decimal price = (decimal)reader["Price"];
+            bool isVintageResult = (bool)reader["IsVintage"];
+            int salesCount = (int)reader["SalesCount"];
+
+            DateOnly? releaseDate = reader["ReleaseDate"] != DBNull.Value
+                ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
+                : null;
+
+            if (isVintageResult)
+            {
+                string conditionString = reader["Condition"].ToString();
+                Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
+                return new VintageProduct(
+                    condition,
+                    id,
+                    name,
+                    brand,
+                    description,
+                    madeOf,
+                    originCountry,
+                    size,
+                    amountInStock,
+                    price,
+                    tagDb.GetProductTags(id),
+                    imageDal.GetProductImages(id),
+                    salesCount,
+                    releaseDate
+                );
+            }
+            else
+            {
+                string? collectionName = reader["CollectionName"].ToString();
+                return new DefaultProduct(
+                    collectionName,
+                    id,
+                    name,
+                    brand,
+                    description,
+                    madeOf,
+                    originCountry,
+                    size,
+                    amountInStock,
+                    price,
+                    tagDb.GetProductTags(id),
+                    imageDal.GetProductImages(id),
+                    salesCount,
+                    releaseDate
+                );
+            }
         }
 
         public bool AddProduct(Product product)
@@ -102,7 +160,7 @@ namespace DAL
                     {
                         foreach (string imageUrl in product.Images)
                         {
-                            AddProductImage(productId, imageUrl);
+                            imageDal.AddProductImage(productId, imageUrl);
                         }
                         if (product.Tags != null)
                         {
@@ -226,32 +284,7 @@ namespace DAL
                     {
                         if (reader.Read())
                         {
-                            string name = reader["Name"].ToString();
-                            string brand = reader["Brand"].ToString();
-                            string description = reader["Description"].ToString();
-                            string madeOf = reader["MadeOf"].ToString();
-                            string originCountry = reader["OriginCountry"].ToString();
-                            Size size = (Size)(int)reader["Size"];
-                            int amountInStock = (int)reader["AmountInStock"];
-                            decimal price = (decimal)reader["Price"];
-                            bool isVintage = (bool)reader["IsVintage"];
-                            int salesCount = (int)reader["SalesCount"];
-
-                            DateOnly? releaseDate = reader["ReleaseDate"] != DBNull.Value
-                                ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
-                                : null;
-
-                            if (isVintage)
-                            {
-                                string conditionString = reader["Condition"].ToString();
-                                Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
-                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
-                            }
-                            else
-                            {
-                                string? collectionName = reader["CollectionName"].ToString();
-                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
-                            }
+                            product = CreateProductFromReader(reader);
                         }
                     }
                 }
@@ -282,38 +315,7 @@ namespace DAL
                     {
                         while (reader.Read())
                         {
-                            int id = (int)reader["Id"];
-                            string name = reader["Name"].ToString();
-                            string brand = reader["Brand"].ToString();
-                            string description = reader["Description"].ToString();
-                            string madeOf = reader["MadeOf"].ToString();
-                            string originCountry = reader["OriginCountry"].ToString();
-                            Size size = (Size)(int)reader["Size"];
-                            int amountInStock = (int)reader["AmountInStock"];
-                            decimal price = (decimal)reader["Price"];
-                            bool isVintage = (bool)reader["IsVintage"];
-                            int salesCount = (int)reader["SalesCount"];
-
-                            DateOnly? releaseDate = reader["ReleaseDate"] != DBNull.Value
-                                ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
-                                : null;
-
-                            Product product;
-
-                            if (isVintage)
-                            {
-                                string conditionString = reader["Condition"].ToString();
-                                Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
-                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
-                            }
-
-                            else
-                            {
-                                string? collectionName = reader["CollectionName"].ToString();
-                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
-                            }
-
-                            products.Add(product);
+                            products.Add(CreateProductFromReader(reader));
                         }
                     }
                 }
@@ -341,51 +343,13 @@ namespace DAL
                     OpenConnection();
 
                     cmd.Parameters.AddWithValue("@Search", string.IsNullOrEmpty(search) ? (object)DBNull.Value : $"%{search}%");
-
-                    if (isVintage.HasValue)
-                    {
-                        cmd.Parameters.AddWithValue("@IsVintage", isVintage.Value);
-                    }
-                    else
-                    {
-                        cmd.Parameters.AddWithValue("@IsVintage", DBNull.Value);
-                    }
+                    cmd.Parameters.AddWithValue("@IsVintage", isVintage.HasValue ? (object)isVintage.Value : DBNull.Value);
 
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
                         while (reader.Read())
                         {
-                            int id = (int)reader["Id"];
-                            string name = reader["Name"].ToString();
-                            string brand = reader["Brand"].ToString();
-                            string description = reader["Description"].ToString();
-                            string madeOf = reader["MadeOf"].ToString();
-                            string originCountry = reader["OriginCountry"].ToString();
-                            Size size = (Size)(int)reader["Size"];
-                            int amountInStock = (int)reader["AmountInStock"];
-                            decimal price = (decimal)reader["Price"];
-                            bool isVintageResult = (bool)reader["IsVintage"];
-                            int salesCount = (int)reader["SalesCount"];
-
-                            DateOnly? releaseDate = reader["ReleaseDate"] != DBNull.Value
-                                ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
-                                : null;
-
-                            Product product;
-
-                            if (isVintageResult)
-                            {
-                                string conditionString = reader["Condition"].ToString();
-                                Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
-                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
-                            }
-                            else
-                            {
-                                string? collectionName = reader["CollectionName"].ToString();
-                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
-                            }
-
-                            products.Add(product);
+                            products.Add(CreateProductFromReader(reader));
                         }
                     }
                 }
@@ -401,6 +365,7 @@ namespace DAL
 
             return products;
         }
+
         public List<Product> SearchProductsPaged(string search, bool? isVintage, int skip, int take)
         {
             List<Product> products = new List<Product>();
@@ -420,37 +385,7 @@ namespace DAL
                     {
                         while (reader.Read())
                         {
-                            int id = (int)reader["Id"];
-                            string name = reader["Name"].ToString();
-                            string brand = reader["Brand"].ToString();
-                            string description = reader["Description"].ToString();
-                            string madeOf = reader["MadeOf"].ToString();
-                            string originCountry = reader["OriginCountry"].ToString();
-                            Size size = (Size)(int)reader["Size"];
-                            int amountInStock = (int)reader["AmountInStock"];
-                            decimal price = (decimal)reader["Price"];
-                            bool isVintageResult = (bool)reader["IsVintage"];
-                            int salesCount = (int)reader["SalesCount"];
-
-                            DateOnly? releaseDate = reader["ReleaseDate"] != DBNull.Value
-                                ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
-                                : null;
-
-                            Product product;
-
-                            if (isVintageResult)
-                            {
-                                string conditionString = reader["Condition"].ToString();
-                                Condition condition = (Condition)Enum.Parse(typeof(Condition), conditionString);
-                                product = new VintageProduct(condition, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
-                            }
-                            else
-                            {
-                                string? collectionName = reader["CollectionName"].ToString();
-                                product = new DefaultProduct(collectionName, id, name, brand, description, madeOf, originCountry, size, amountInStock, price, new List<Tag>(), GetProductImages(id), salesCount, releaseDate);
-                            }
-
-                            products.Add(product);
+                            products.Add(CreateProductFromReader(reader));
                         }
                     }
                 }
@@ -514,105 +449,5 @@ namespace DAL
                 CloseConnection();
             }
         }
-
-        // Image management methods
-        public List<string> GetProductImages(int productId)
-        {
-            List<string> images = new List<string>();
-
-            try
-            {
-                using (SqlCommand cmd = GetCommand(GET_PRODUCT_IMAGES))
-                {
-                    OpenConnection();
-                    cmd.Parameters.AddWithValue("@ProductId", productId);
-
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            images.Add(reader["ImageUrl"].ToString());
-                        }
-                    }
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw new Exception("Error retrieving product images from database.", ex);
-            }
-            finally
-            {
-                CloseConnection();
-            }
-
-            return images;
-        }
-
-        public void AddProductImage(int productId, string imageUrl) 
-        {
-            try
-            {
-                using (SqlCommand cmd = GetCommand(ADD_PRODUCT_IMAGE))
-                {
-                    OpenConnection();
-                    cmd.Parameters.AddWithValue("@ProductId", productId);
-                    cmd.Parameters.AddWithValue("@ImageUrl", imageUrl);
-                    cmd.ExecuteNonQuery();
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw new Exception("Error adding product image to database.", ex);
-            }
-            finally
-            {
-                CloseConnection();
-            }
-        }
-        public void DeleteProductImage(int imageId)
-        {
-            try
-            {
-                using (SqlCommand cmd = GetCommand(DELETE_PRODUCT_IMAGE))
-                {
-                    OpenConnection();
-                    cmd.Parameters.AddWithValue("@ImageId", imageId);
-                    cmd.ExecuteNonQuery();
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw new Exception("Error deleting product image from database.", ex);
-            }
-            finally
-            {
-                CloseConnection();
-            }
-        }
-
-        public int GetImageIdByUrl(string imageUrl)
-        {
-            try
-            {
-                using (SqlCommand cmd = GetCommand(GET_IMAGE_ID_BY_URL))
-                {
-                    OpenConnection();
-                    cmd.Parameters.AddWithValue("@ImageUrl", imageUrl);
-
-                    object result = cmd.ExecuteScalar();
-                    return result != null ? Convert.ToInt32(result) : -1;
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw new Exception("Error retrieving image ID from database.", ex);
-            }
-            finally
-            {
-                CloseConnection();
-            }
-        }
-
-
     }
 }

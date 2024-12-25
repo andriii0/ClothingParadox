@@ -44,12 +44,6 @@ namespace Desktop_App
             {
                 User user = userManager.GetUserInfoByEmail(login, password);
 
-                if (user == null)
-                {
-                    MessageBox.Show("User not found or Incorrect credentials");
-                    return;
-                }
-
                 if (user.Role == Role.Admin || user.Role == Role.SalesManager)
                 {
                     mainForm = new MainPage(user, userManager, this, productManager, tagManager);
@@ -65,6 +59,10 @@ namespace Desktop_App
                 {
                     MessageBox.Show("Unknown role");
                 }
+            }
+            catch (NullReferenceException ex)
+            {
+                MessageBox.Show("User not found or Incorrect credentials");
             }
             catch (Exception ex)
             {

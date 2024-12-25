@@ -19,12 +19,13 @@ namespace Desktop_App
             // see https://aka.ms/applicationconfiguration.
             IUserDAL userDal = new UserDB();
             ITagDAL tagDal = new TagDB();
+            IProductImageDAL imageDal = new ProductImageDB();
             UserManager userManager = new UserManager(userDal);
             DiscountStrategyFactory discountStrategyFactory = new DiscountStrategyFactory();
             IDiscountDAL discountDal = new DiscountDB();
             DiscountManager discountManager = new DiscountManager(discountDal, discountStrategyFactory);
-            IProductDAL productDal = new ProductDB(tagDal);
-            ProductManager productManager = new ProductManager(productDal, discountManager);
+            IProductDAL productDal = new ProductDB(tagDal, imageDal);
+            ProductManager productManager = new ProductManager(productDal, imageDal, discountManager);
             TagManager tagManager = new TagManager(tagDal);
 
             ApplicationConfiguration.Initialize();

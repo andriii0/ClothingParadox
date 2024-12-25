@@ -10,6 +10,7 @@ namespace DALClassLibrary
     public class OrderDB : MainDB, IOrderDAL
     {
         private IProductDAL productDal;
+        private IProductImageDAL imageDal;
 
         private const string ADD_ORDER = @"
             INSERT INTO Orders (CustomerId, OrderDate, OrderStatus) 
@@ -42,9 +43,10 @@ namespace DALClassLibrary
             WHERE op.OrderId = @OrderId;
         ";
 
-        public OrderDB(IProductDAL productDal)
+        public OrderDB(IProductDAL productDal, IProductImageDAL imageDal)
         {
             this.productDal = productDal;
+            this.imageDal = imageDal;
         }
 
         public void AddOrder(Order order, User user)
@@ -192,7 +194,7 @@ namespace DALClassLibrary
                                 ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
                                 : null;
 
-                            List<string> images = productDal.GetProductImages(productId);
+                            List<string> images = imageDal.GetProductImages(productId);
 
                             Product product;
 

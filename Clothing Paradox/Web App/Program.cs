@@ -27,6 +27,7 @@ builder.Services.AddTransient<IDiscountDAL, DiscountDB>();
 builder.Services.AddTransient<DiscountManager>();
 builder.Services.AddTransient<ITagDAL, TagDB>();
 builder.Services.AddTransient<TagManager>();
+builder.Services.AddTransient<IProductImageDAL, ProductImageDB>();
 builder.Services.AddTransient<IProductDAL, ProductDB>();
 builder.Services.AddTransient<ProductManager>();
 builder.Services.AddTransient<IUserDAL, UserDB>();

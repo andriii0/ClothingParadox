@@ -15,7 +15,7 @@ namespace DAL
         private const string READ_USER_BY_EMAIL = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, PasswordSalt, Role FROM Users WHERE Email = @Email;";
         private const string UPDATE_USER = "UPDATE Users SET Name = @Name, DateOfBirth = @DateOfBirth, PhoneNumber = @PhoneNumber, Email = @Email, Address = @Address, Role = @Role, Password = @Password, PasswordSalt = @PasswordSalt WHERE Id = @Id;";
         private const string DELETE_USER = "DELETE FROM Users WHERE Id = @Id;";
-        private const string GET_ALL_USERS = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role FROM Users;";
+        private const string GET_ALL_USERS = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, PasswordSalt, Role FROM Users;";
 
         public bool AddUser(User user)
         {
@@ -186,10 +186,7 @@ namespace DAL
             string passwordSalt = reader["PasswordSalt"].ToString();
             Role role = (Role)Enum.Parse(typeof(Role), reader["Role"].ToString());
 
-            return new User(id, name, dateOfBirth, phoneNumber, email, address, passwordHash, null, role)
-            {
-                PasswordSalt = passwordSalt
-            };
+            return new User(id, name, dateOfBirth, phoneNumber, email, address, passwordHash, passwordSalt, null, role);
         }
     }
 }
