@@ -111,7 +111,7 @@ namespace DAL
                     {
                         if (reader.Read())
                         {
-                            user = CreateUserFromReader(reader);
+                            user = CreateUserFromReader(reader, true);
                         }
                     }
                 }
@@ -137,7 +137,7 @@ namespace DAL
                     {
                         if (reader.Read())
                         {
-                            user = CreateUserFromReader(reader);
+                            user = CreateUserFromReader(reader, true);
                         }
                     }
                 }
@@ -162,7 +162,7 @@ namespace DAL
                     {
                         while (reader.Read())
                         {
-                            users.Add(CreateUserFromReader(reader));
+                            users.Add(CreateUserFromReader(reader, false));
                         }
                     }
                 }
@@ -174,7 +174,7 @@ namespace DAL
             return users;
         }
 
-        private User CreateUserFromReader(SqlDataReader reader)
+        private User CreateUserFromReader(SqlDataReader reader, bool includePasswordData)
         {
             int id = (int)reader["Id"];
             string name = reader["Name"].ToString();
@@ -182,11 +182,19 @@ namespace DAL
             string phoneNumber = reader["PhoneNumber"].ToString();
             string email = reader["Email"].ToString();
             string address = reader["Address"] != DBNull.Value ? reader["Address"].ToString() : null;
-            string passwordHash = reader["Password"].ToString();
-            string passwordSalt = reader["PasswordSalt"].ToString();
             Role role = (Role)Enum.Parse(typeof(Role), reader["Role"].ToString());
 
-            return new User(id, name, dateOfBirth, phoneNumber, email, address, passwordHash, passwordSalt, null, role);
+            if (includePasswordData)
+            {
+                string passwordHash = reader["Password"].ToString();
+                string passwordSalt = reader["PasswordSalt"].ToString();
+                return new User(id, name, dateOfBirth, phoneNumber, email, address, passwordHash, passwordSalt, null, role);
+            }
+            else
+            {
+                return new User(id, name, dateOfBirth, phoneNumber, email, address, null, null, null, role);
+
+            }
         }
     }
 }

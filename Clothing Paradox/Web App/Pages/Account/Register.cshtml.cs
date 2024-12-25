@@ -46,6 +46,7 @@ namespace Web_App.Pages.Account
                 email: RegisterFormModel.Email,
                 address: RegisterFormModel.Address,
                 passwordHash: string.Empty, 
+                passwordSalt: string.Empty,
                 orders: null,
                 role: Role.Customer // standart one
             );

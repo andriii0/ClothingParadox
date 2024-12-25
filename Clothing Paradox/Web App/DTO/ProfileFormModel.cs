@@ -23,7 +23,7 @@ namespace Web_App.DTO
         {
             Name = user.Name;
             Email = user.Email;
-            Address = string.IsNullOrEmpty(user.Address) ? "No address..." : user.Address;
+            Address = string.IsNullOrEmpty(user.Address) ? "No address" : user.Address;
             DateOfBirth = user.DateOfBirth;
             PhoneNumber = user.PhoneNumber;
             Role = user.Role;
