@@ -19,6 +19,7 @@ namespace BLLClassLibrary.Entities
         public string Email { get; set; }
         public string? Address { get; set; }
         public string PasswordHash { get; set; } //saving hashed password so set is public 
+        public string PasswordSalt { get; set; }
         public List<Order>? orders { get; private set; }
         public Role Role { get; set; }
 

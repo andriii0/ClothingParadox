@@ -21,7 +21,9 @@ namespace BLLClassLibrary.Managers
 
         public bool AddUser(User user, string? password)
         {
-            user.PasswordHash = HashPassword(password);
+            string salt = GenerateSalt();
+            user.PasswordSalt = salt;
+            user.PasswordHash = HashPassword(password, salt);
             return userDAL.AddUser(user);
         }
         public bool UpdateUser(User user)
@@ -35,7 +37,9 @@ namespace BLLClassLibrary.Managers
                 return false; 
             }
 
-            user.PasswordHash = HashPassword(newPassword);
+            string salt = GenerateSalt();
+            user.PasswordSalt = salt;
+            user.PasswordHash = HashPassword(newPassword, salt);
 
             return UpdateUser(user);
         }
@@ -49,7 +53,7 @@ namespace BLLClassLibrary.Managers
         }
         public User GetUserInfo(int id, string password)
         {
-            User user = userDAL.GetUserInfo(id);
+            User user = GetUserInfo(id);
             bool passResult = CheckPassword(user, password);
             if (user != null && passResult)
             {
@@ -66,7 +70,7 @@ namespace BLLClassLibrary.Managers
         }
         public User GetUserInfoByEmail(string email, string password)
         {
-            User user = userDAL.GetUserInfoByEmail(email);
+            User user = GetUserInfoByEmail(email);
             bool passResult = CheckPassword(user, password);
             if (user != null && passResult)
             {
@@ -79,18 +83,27 @@ namespace BLLClassLibrary.Managers
         }
         private bool CheckPassword(User user, string password)
         {
-            string hashedPassword = HashPassword(password);
+            string hashedPassword = HashPassword(password, user.PasswordSalt);
             return user.PasswordHash == hashedPassword;
         }
 
-        private string HashPassword(string password)
+        private string HashPassword(string password, string salt)
         {
             using (var sha256 = SHA256.Create())
             {
-                var bytes = Encoding.UTF8.GetBytes(password);
-                var hash = sha256.ComputeHash(bytes);
+                var combinedBytes = Encoding.UTF8.GetBytes(password + salt);
+                var hash = sha256.ComputeHash(combinedBytes);
                 return Convert.ToBase64String(hash);
             }
+        }
+        private string GenerateSalt()
+        {
+            byte[] saltBytes = new byte[16];
+            using (var rng = RandomNumberGenerator.Create())
+            {
+                rng.GetBytes(saltBytes);
+            }
+            return Convert.ToBase64String(saltBytes);
         }
 
         public List<User> GetAllUsers()

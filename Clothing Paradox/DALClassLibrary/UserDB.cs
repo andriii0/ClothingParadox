@@ -10,11 +10,11 @@ namespace DAL
 {
     public class UserDB : MainDB, IUserDAL
     {
-        private const string CREATE_USER = "INSERT INTO Users (Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role) OUTPUT INSERTED.Id VALUES (@Name, @DateOfBirth, @PhoneNumber, @Email, @Address, @Password, @Role);";
-        private const string READ_USER = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role FROM Users WHERE Id = @Id;";
-        private const string UPDATE_USER = "UPDATE Users SET Name = @Name, DateOfBirth = @DateOfBirth, PhoneNumber = @PhoneNumber, Email = @Email, Address = @Address, Role = @Role, Password = @Password WHERE Id = @Id;";
+        private const string CREATE_USER = "INSERT INTO Users (Name, DateOfBirth, PhoneNumber, Email, Address, Password, PasswordSalt, Role) OUTPUT INSERTED.Id VALUES (@Name, @DateOfBirth, @PhoneNumber, @Email, @Address, @Password, @PasswordSalt, @Role);";
+        private const string READ_USER = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, PasswordSalt, Role FROM Users WHERE Id = @Id;";
+        private const string READ_USER_BY_EMAIL = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, PasswordSalt, Role FROM Users WHERE Email = @Email;";
+        private const string UPDATE_USER = "UPDATE Users SET Name = @Name, DateOfBirth = @DateOfBirth, PhoneNumber = @PhoneNumber, Email = @Email, Address = @Address, Role = @Role, Password = @Password, PasswordSalt = @PasswordSalt WHERE Id = @Id;";
         private const string DELETE_USER = "DELETE FROM Users WHERE Id = @Id;";
-        private const string READ_USER_BY_EMAIL = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role FROM Users WHERE Email = @Email;";
         private const string GET_ALL_USERS = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, Password, Role FROM Users;";
 
         public bool AddUser(User user)
@@ -32,6 +32,7 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Email", user.Email);
                     cmd.Parameters.AddWithValue("@Address", (object)user.Address ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@Password", user.PasswordHash);
+                    cmd.Parameters.AddWithValue("@PasswordSalt", user.PasswordSalt);
                     cmd.Parameters.AddWithValue("@Role", user.Role.ToString());
 
                     int rowsAffected = cmd.ExecuteNonQuery();
@@ -62,6 +63,7 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Address", (object)user.Address ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@Role", user.Role.ToString());
                     cmd.Parameters.AddWithValue("@Password", user.PasswordHash);
+                    cmd.Parameters.AddWithValue("@PasswordSalt", user.PasswordSalt); 
 
                     int rowsAffected = cmd.ExecuteNonQuery();
                     success = rowsAffected > 0;
@@ -181,9 +183,13 @@ namespace DAL
             string email = reader["Email"].ToString();
             string address = reader["Address"] != DBNull.Value ? reader["Address"].ToString() : null;
             string passwordHash = reader["Password"].ToString();
+            string passwordSalt = reader["PasswordSalt"].ToString();
             Role role = (Role)Enum.Parse(typeof(Role), reader["Role"].ToString());
 
-            return new User(id, name, dateOfBirth, phoneNumber, email, address, passwordHash, null, role);
+            return new User(id, name, dateOfBirth, phoneNumber, email, address, passwordHash, null, role)
+            {
+                PasswordSalt = passwordSalt
+            };
         }
     }
 }

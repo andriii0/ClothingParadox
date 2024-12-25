@@ -147,8 +147,11 @@ namespace Desktop_App.Users
 
         private void DeleteUserBtn_Click(object sender, EventArgs e)
         {
-            userManager.DeleteUser(user);
-            MessageBox.Show("User was succesfully deleted!");
+            bool succes = userManager.DeleteUser(user);
+            if (succes)
+            {
+                MessageBox.Show("User was succesfully deleted!");
+            }
             UserDeleted?.Invoke();
         }
     }
