@@ -28,6 +28,7 @@ namespace Desktop_App.Products
         private int currentPage = 0;
         private string currentSearch = null;
         private const int pageSize = 8;
+        private int totalPages = 0;
 
         public ProductsForm(ProductManager productManager, TagManager tagManager)
         {
@@ -50,6 +51,7 @@ namespace Desktop_App.Products
             CreateProduct?.Invoke();
         }
 
+
         private void LoadPage(int pageNumber)
         {
             ProductsPanel.Controls.Clear();
@@ -60,6 +62,11 @@ namespace Desktop_App.Products
                 pageNumber * pageSize,
                 pageSize
             );
+
+            int totalProducts = productManager.SearchProductsPaged(currentSearch, null, 0, int.MaxValue).Count;
+            totalPages = (int)Math.Ceiling((double)totalProducts / pageSize);
+
+            UpdatePageComboBox();
 
             if (products.Count == 0 && pageNumber > 0)
             {
@@ -90,15 +97,13 @@ namespace Desktop_App.Products
 
                 ProductsPanel.Controls.Add(productUC);
 
-                // Track max width and total height for accurate scroll size
                 maxWidth = Math.Max(maxWidth, productUC.Location.X + productUC.Width);
                 totalHeight = Math.Max(totalHeight, productUC.Location.Y + productUC.Height);
             }
 
-            currentPage = pageNumber;
-
-            // Calculate AutoScrollMinSize based on max width and total height of the controls
             ProductsPanel.AutoScrollMinSize = new Size(maxWidth + margin, totalHeight + margin);
+
+            currentPage = pageNumber;
         }
 
 
@@ -127,6 +132,25 @@ namespace Desktop_App.Products
         private void NextPage_Click(object sender, EventArgs e)
         {
             LoadPage(currentPage + 1);
+        }
+        private void UpdatePageComboBox()
+        {
+            PageComboBox.Items.Clear();
+            for (int i = 0; i < totalPages; i++)
+            {
+                PageComboBox.Items.Add(i + 1);
+            }
+
+            if (currentPage >= 0 && currentPage < PageComboBox.Items.Count)
+            {
+                PageComboBox.SelectedIndex = currentPage;
+            }
+        }
+
+        private void PageComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int selectedPage = PageComboBox.SelectedIndex;
+            LoadPage(selectedPage);
         }
     }
 }

@@ -41,6 +41,7 @@
             PrevPage = new CuoreUI.Controls.cuiButton();
             AddProductBtn = new CuoreUI.Controls.cuiPictureBox();
             cuiBorder3 = new CuoreUI.Controls.cuiBorder();
+            PageComboBox = new ComboBox();
             TopBarPanel.SuspendLayout();
             cuiBorder2.SuspendLayout();
             cuiBorder1.SuspendLayout();
@@ -174,7 +175,7 @@
             ProductsPanel.PanelColor = Color.FromArgb(228, 228, 228);
             ProductsPanel.PanelOutlineColor = Color.FromArgb(228, 228, 228);
             ProductsPanel.Rounding = new Padding(8);
-            ProductsPanel.Size = new Size(910, 573);
+            ProductsPanel.Size = new Size(910, 524);
             ProductsPanel.TabIndex = 10;
             // 
             // NextPage
@@ -196,7 +197,7 @@
             NextPage.ImageExpand = new Point(0, 0);
             NextPage.ImageOffset = new Point(0, 0);
             NextPage.ImageTint = Color.White;
-            NextPage.Location = new Point(639, 48);
+            NextPage.Location = new Point(467, 624);
             NextPage.Name = "NextPage";
             NextPage.NormalBackground = Color.FromArgb(247, 247, 247);
             NextPage.NormalOutline = Color.Empty;
@@ -229,7 +230,7 @@
             PrevPage.ImageExpand = new Point(0, 0);
             PrevPage.ImageOffset = new Point(0, 0);
             PrevPage.ImageTint = Color.White;
-            PrevPage.Location = new Point(591, 48);
+            PrevPage.Location = new Point(408, 624);
             PrevPage.Name = "PrevPage";
             PrevPage.NormalBackground = Color.FromArgb(247, 247, 247);
             PrevPage.NormalOutline = Color.Empty;
@@ -270,12 +271,25 @@
             cuiBorder3.Size = new Size(47, 40);
             cuiBorder3.TabIndex = 13;
             // 
+            // PageComboBox
+            // 
+            PageComboBox.BackColor = Color.FromArgb(247, 247, 247);
+            PageComboBox.Font = new Font("Segoe UI", 12F);
+            PageComboBox.ForeColor = Color.Black;
+            PageComboBox.FormattingEnabled = true;
+            PageComboBox.Location = new Point(24, 632);
+            PageComboBox.Name = "PageComboBox";
+            PageComboBox.Size = new Size(121, 29);
+            PageComboBox.TabIndex = 16;
+            PageComboBox.SelectedIndexChanged += PageComboBox_SelectedIndexChanged;
+            // 
             // ProductsForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
+            Controls.Add(PageComboBox);
             Controls.Add(NextPage);
             Controls.Add(cuiBorder3);
             Controls.Add(PrevPage);
@@ -310,5 +324,6 @@
         private CuoreUI.Controls.cuiBorder cuiBorder3;
         private CuoreUI.Controls.cuiButton NextPage;
         private CuoreUI.Controls.cuiButton PrevPage;
+        private ComboBox PageComboBox;
     }
 }
