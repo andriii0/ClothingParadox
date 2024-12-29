@@ -15,23 +15,21 @@ namespace Desktop_App.Tags
     public partial class ProductManageTags : Form
     {
         private const int MaxTagsAllowed = 5; // Maximum tags allowed for a product
-        private Product product;
         private TagManager tagManager;
+        public List<Tag> assignedTags { get; set; }
 
-        public ProductManageTags(Product product, TagManager tagManager)
+        public ProductManageTags(TagManager tagManager, List<Tag> assignedTags)
         {
             InitializeComponent();
-            this.product = product;
-            this.tagManager = tagManager;
 
+            this.tagManager = tagManager;
+            this.assignedTags = new List<Tag>(assignedTags);
 
             LoadTags();
         }
-
         private void LoadTags()
         {
             List<Tag> allTags = tagManager.GetAllTags();
-            List<Tag> assignedTags = tagManager.GetProductTags(product.Id);
 
             TagsBorder.Controls.Clear();
             AssignedTagsBorder.Controls.Clear();
@@ -54,13 +52,13 @@ namespace Desktop_App.Tags
                 {
                     tagUC.Location = new Point(assignedTagsBorderCenterX, assignedTagsYOffset);
                     AssignedTagsBorder.Controls.Add(tagUC);
-                    assignedTagsYOffset += tagUC.Height + 5; 
+                    assignedTagsYOffset += tagUC.Height + 5;
                 }
                 else
                 {
                     tagUC.Location = new Point(tagsBorderCenterX, tagsYOffset);
                     TagsBorder.Controls.Add(tagUC);
-                    tagsYOffset += tagUC.Height + 5; 
+                    tagsYOffset += tagUC.Height + 5;
                 }
             }
 
@@ -72,16 +70,11 @@ namespace Desktop_App.Tags
 
             UpdateTagPanels(assignedTags.Count);
         }
-
-
-
         private void TagUC_TagClicked(object sender, Tag tag)
         {
-            List<Tag> assignedTags = tagManager.GetProductTags(product.Id);
-
-            if (tagManager.IsTagAssignedToProduct(product.Id, tag.Id))
+            if (assignedTags.Contains(tag))
             {
-                tagManager.RemoveTagFromProduct(product.Id, tag.Id);
+                assignedTags.Remove(tag);
             }
             else
             {
@@ -91,11 +84,12 @@ namespace Desktop_App.Tags
                     return;
                 }
 
-                tagManager.AddTagToProduct(product.Id, tag.Id);
+                assignedTags.Add(tag);
             }
 
             LoadTags();
         }
+
 
         private void UpdateTagPanels(int assignedTagsCount)
         {
@@ -105,7 +99,7 @@ namespace Desktop_App.Tags
             }
             else
             {
-                TagsBorder.PanelColor = Color.White; 
+                TagsBorder.PanelColor = Color.White;
             }
         }
     }

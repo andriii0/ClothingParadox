@@ -264,7 +264,7 @@
             // cuiBorder3
             // 
             cuiBorder3.Controls.Add(AddProductBtn);
-            cuiBorder3.Location = new Point(722, 51);
+            cuiBorder3.Location = new Point(711, 51);
             cuiBorder3.Name = "cuiBorder3";
             cuiBorder3.OutlineThickness = 1F;
             cuiBorder3.PanelColor = Color.FromArgb(247, 247, 247);
@@ -279,7 +279,7 @@
             PageComboBox.Font = new Font("Segoe UI", 18F);
             PageComboBox.ForeColor = Color.Black;
             PageComboBox.FormattingEnabled = true;
-            PageComboBox.Location = new Point(776, 51);
+            PageComboBox.Location = new Point(764, 51);
             PageComboBox.Name = "PageComboBox";
             PageComboBox.Size = new Size(121, 40);
             PageComboBox.TabIndex = 16;

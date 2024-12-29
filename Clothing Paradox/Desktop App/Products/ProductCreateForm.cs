@@ -353,9 +353,9 @@ namespace Desktop_App.Products
 
         private void TagsLbl_Click(object sender, EventArgs e)
         {
-            ProductCreateTags productCreateTags = new ProductCreateTags(tagManager, productTags);
-            productCreateTags.ShowDialog();
-            productTags = productCreateTags.assignedTags;
+            ProductManageTags productManageTags = new ProductManageTags(tagManager, productTags);
+            productManageTags.ShowDialog();
+            productTags = productManageTags.assignedTags;
             UpdateTags();
         }
 

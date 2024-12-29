@@ -17,7 +17,7 @@ namespace BLLClassLibrary.Entities
         public Size Size { get; private set; }
         public int AmountInStock { get; set; } //public set due to cart service
         public decimal Price { get; set; }
-        public List<Tag>? Tags { get; private set; }
+        public List<Tag>? Tags { get; set; }
         public List<string>? Images { get; set; }
         public int SalesCount { get; set; }
         public DateOnly? ReleaseDate { get; private set; }

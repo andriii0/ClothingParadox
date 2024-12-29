@@ -40,6 +40,8 @@ namespace Desktop_App.Products
         public event Action GoBackToProducts;
 
         private bool isLoadingData = false;
+        private bool tagsChanged = false;
+
 
         public ProductInfoForm(Product product, ProductManager productManager, TagManager tagManager)
         {
@@ -278,6 +280,7 @@ namespace Desktop_App.Products
                 if (productManager.UpdateProduct(updatedProduct) == true)
                 {
                     product = updatedProduct;
+                    tagsChanged = false;
                     MessageBox.Show("Product changes have been approved and saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     ApproveChangesBtn.Visible = false;
 
@@ -429,14 +432,25 @@ namespace Desktop_App.Products
 
         private void TagsLbl_Click(object sender, EventArgs e)
         {
-            ProductManageTags productManageTags = new ProductManageTags(product, tagManager);
+            ProductManageTags productManageTags = new ProductManageTags(tagManager, product.Tags);
             productManageTags.ShowDialog();
-            productManageTags.Closed += (s, args) => LoadTags(product.Tags);
+
+            if (product.Tags != productManageTags.assignedTags)
+            {
+                product.Tags = productManageTags.assignedTags;
+                tagsChanged = true;
+                LoadTags(product.Tags);
+            }
         }
+
 
         private void LoadTags(List<Tag> productTags)
         {
             TagsLbl.Content = "Tags: " + string.Join(", ", productTags.Select(tag => tag.Name)) + " (Click to edit)";
+            if (tagsChanged)
+            {
+                ApproveChangesBtn.Visible = true; 
+            }
         }
 
         private void AddImageBtn_Click(object sender, EventArgs e)
