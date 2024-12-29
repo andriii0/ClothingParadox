@@ -29,6 +29,7 @@ namespace Desktop_App.Products
         private string currentSearch = null;
         private const int pageSize = 8;
         private int totalPages = 0;
+        private int lastPage = 0;
 
         public ProductsForm(ProductManager productManager, TagManager tagManager)
         {
@@ -52,14 +53,21 @@ namespace Desktop_App.Products
         }
 
 
-        private void LoadPage(int pageNumber)
+        public void LoadPage(int? pageNumber)
         {
+            if (pageNumber == null) {
+                pageNumber = lastPage;
+            }
+            else
+            {
+                lastPage = pageNumber.Value;
+            }
             ProductsPanel.Controls.Clear();
 
             List<Product> products = productManager.SearchProductsPaged(
                 currentSearch,
                 null,
-                pageNumber * pageSize,
+                pageNumber.Value * pageSize,
                 pageSize
             );
 
@@ -102,7 +110,7 @@ namespace Desktop_App.Products
 
             ProductsPanel.AutoScrollMinSize = new Size(maxWidth + margin, totalHeight + margin);
 
-            currentPage = pageNumber;
+            currentPage = pageNumber.Value;
             UpdatePageComboBox();
         }
 

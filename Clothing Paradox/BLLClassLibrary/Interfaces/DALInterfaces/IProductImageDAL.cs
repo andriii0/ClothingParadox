@@ -9,8 +9,10 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
     public interface IProductImageDAL
     {
         List<string> GetProductImages(int productId);
-        void AddProductImage(int productId, string imageUrl);
-        void DeleteProductImage(int imageId);
+        bool AddProductImage(int productId, string imageUrl);
+        bool DeleteProductImage(int imageId);
+        bool DeleteProductImages(int productId);
+
         int GetImageIdByUrl(string imageUrl);
     }
 }

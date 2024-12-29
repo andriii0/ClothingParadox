@@ -242,20 +242,23 @@ namespace DAL
 
             try
             {
+                OpenConnection();
+
+                if (product.Tags != null && product.Tags.Count > 0)
+                {
+                    foreach (Tag tag in product.Tags)
+                    {
+                        tagDb.RemoveTagFromProduct(product.Id, tag.Id);
+                    }
+                }
+
+                imageDal.DeleteProductImages(product.Id);
+
                 using (SqlCommand cmd = GetCommand(DELETE_PRODUCT))
                 {
-                    OpenConnection();
                     cmd.Parameters.AddWithValue("@Id", product.Id);
                     int rowsAffected = cmd.ExecuteNonQuery();
                     isDeleted = rowsAffected > 0;
-
-                    if (isDeleted && product.Tags != null)
-                    {
-                        foreach (Tag tag in product.Tags)
-                        {
-                            tagDb.RemoveTagFromProduct(product.Id, tag.Id);
-                        }
-                    }
                 }
             }
             catch (SqlException ex)
@@ -269,6 +272,7 @@ namespace DAL
 
             return isDeleted;
         }
+
         public Product GetProductInfo(int id)
         {
             Product product = null;

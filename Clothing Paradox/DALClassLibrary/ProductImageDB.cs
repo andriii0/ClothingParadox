@@ -12,6 +12,7 @@ namespace DALClassLibrary
     {
         private const string ADD_PRODUCT_IMAGE = "INSERT INTO ProductImages (ProductId, ImageUrl) VALUES (@ProductId, @ImageUrl);";
         private const string DELETE_PRODUCT_IMAGE = "DELETE FROM ProductImages WHERE Id = @ImageId;";
+        private const string DELETE_PRODUCT_IMAGES = "DELETE FROM ProductImages WHERE ProductId = @ProductId;";
         private const string GET_IMAGE_ID_BY_URL = "SELECT Id FROM ProductImages WHERE ImageUrl = @ImageUrl;";
         private const string GET_PRODUCT_IMAGES = "SELECT * FROM ProductImages WHERE ProductId = @ProductId;";
 
@@ -47,8 +48,9 @@ namespace DALClassLibrary
             return images;
         }
 
-        public void AddProductImage(int productId, string imageUrl)
+        public bool AddProductImage(int productId, string imageUrl)
         {
+            bool IsAdded = false;
             try
             {
                 using (SqlCommand cmd = GetCommand(ADD_PRODUCT_IMAGE))
@@ -56,7 +58,8 @@ namespace DALClassLibrary
                     OpenConnection();
                     cmd.Parameters.AddWithValue("@ProductId", productId);
                     cmd.Parameters.AddWithValue("@ImageUrl", imageUrl);
-                    cmd.ExecuteNonQuery();
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    IsAdded = rowsAffected > 0;
                 }
             }
             catch (SqlException ex)
@@ -67,16 +70,20 @@ namespace DALClassLibrary
             {
                 CloseConnection();
             }
+
+            return IsAdded;
         }
-        public void DeleteProductImage(int imageId)
+        public bool DeleteProductImage(int imageId)
         {
+            bool isDeleted = false;
             try
             {
                 using (SqlCommand cmd = GetCommand(DELETE_PRODUCT_IMAGE))
                 {
                     OpenConnection();
                     cmd.Parameters.AddWithValue("@ImageId", imageId);
-                    cmd.ExecuteNonQuery();
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    isDeleted = rowsAffected > 0;
                 }
             }
             catch (SqlException ex)
@@ -87,6 +94,32 @@ namespace DALClassLibrary
             {
                 CloseConnection();
             }
+
+            return isDeleted;
+        }
+        public bool DeleteProductImages(int productId)
+        {
+            bool isDeleted = false;
+            try
+            {
+                using (SqlCommand cmd = GetCommand(DELETE_PRODUCT_IMAGES))
+                {
+                    OpenConnection();
+                    cmd.Parameters.AddWithValue("@ProductId", productId);
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    isDeleted = rowsAffected > 0;
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error deleting product image from database.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return isDeleted;
         }
 
         public int GetImageIdByUrl(string imageUrl)
