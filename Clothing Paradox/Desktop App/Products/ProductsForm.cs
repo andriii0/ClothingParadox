@@ -63,10 +63,9 @@ namespace Desktop_App.Products
                 pageSize
             );
 
-            int totalProducts = productManager.SearchProductsPaged(currentSearch, null, 0, int.MaxValue).Count;
+            int totalProducts = productManager.CountProductsBySearch(currentSearch, null);
             totalPages = (int)Math.Ceiling((double)totalProducts / pageSize);
 
-            UpdatePageComboBox();
 
             if (products.Count == 0 && pageNumber > 0)
             {
@@ -104,6 +103,7 @@ namespace Desktop_App.Products
             ProductsPanel.AutoScrollMinSize = new Size(maxWidth + margin, totalHeight + margin);
 
             currentPage = pageNumber;
+            UpdatePageComboBox();
         }
 
 
@@ -135,22 +135,27 @@ namespace Desktop_App.Products
         }
         private void UpdatePageComboBox()
         {
-            PageComboBox.Items.Clear();
-            for (int i = 0; i < totalPages; i++)
-            {
-                PageComboBox.Items.Add(i + 1);
-            }
 
-            if (currentPage >= 0 && currentPage < PageComboBox.Items.Count)
+            if (PageComboBox.Items.Count != totalPages)
             {
-                PageComboBox.SelectedIndex = currentPage;
+                PageComboBox.Items.Clear();
+                for (int i = 0; i < totalPages; i++)
+                {
+                    PageComboBox.Items.Add(i + 1);
+                }
             }
+            PageComboBox.SelectedIndex = currentPage;
         }
 
         private void PageComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             int selectedPage = PageComboBox.SelectedIndex;
-            LoadPage(selectedPage);
+
+            if (selectedPage != currentPage) 
+            {
+                LoadPage(selectedPage);
+            }
+
         }
     }
 }

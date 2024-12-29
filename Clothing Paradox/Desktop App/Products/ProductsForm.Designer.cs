@@ -175,7 +175,7 @@
             ProductsPanel.PanelColor = Color.FromArgb(228, 228, 228);
             ProductsPanel.PanelOutlineColor = Color.FromArgb(228, 228, 228);
             ProductsPanel.Rounding = new Padding(8);
-            ProductsPanel.Size = new Size(910, 524);
+            ProductsPanel.Size = new Size(910, 509);
             ProductsPanel.TabIndex = 10;
             // 
             // NextPage
@@ -197,7 +197,7 @@
             NextPage.ImageExpand = new Point(0, 0);
             NextPage.ImageOffset = new Point(0, 0);
             NextPage.ImageTint = Color.White;
-            NextPage.Location = new Point(467, 624);
+            NextPage.Location = new Point(448, 609);
             NextPage.Name = "NextPage";
             NextPage.NormalBackground = Color.FromArgb(247, 247, 247);
             NextPage.NormalOutline = Color.Empty;
@@ -206,7 +206,7 @@
             NextPage.PressedImageTint = Color.White;
             NextPage.PressedOutline = Color.Empty;
             NextPage.Rounding = new Padding(20);
-            NextPage.Size = new Size(42, 43);
+            NextPage.Size = new Size(52, 46);
             NextPage.TabIndex = 15;
             NextPage.TextOffset = new Point(0, 0);
             NextPage.Click += NextPage_Click;
@@ -230,7 +230,7 @@
             PrevPage.ImageExpand = new Point(0, 0);
             PrevPage.ImageOffset = new Point(0, 0);
             PrevPage.ImageTint = Color.White;
-            PrevPage.Location = new Point(408, 624);
+            PrevPage.Location = new Point(374, 609);
             PrevPage.Name = "PrevPage";
             PrevPage.NormalBackground = Color.FromArgb(247, 247, 247);
             PrevPage.NormalOutline = Color.Empty;
@@ -239,7 +239,7 @@
             PrevPage.PressedImageTint = Color.White;
             PrevPage.PressedOutline = Color.Empty;
             PrevPage.Rounding = new Padding(20);
-            PrevPage.Size = new Size(42, 43);
+            PrevPage.Size = new Size(52, 46);
             PrevPage.TabIndex = 14;
             PrevPage.TextOffset = new Point(0, 0);
             PrevPage.Click += PrevPage_Click;
@@ -274,12 +274,12 @@
             // PageComboBox
             // 
             PageComboBox.BackColor = Color.FromArgb(247, 247, 247);
-            PageComboBox.Font = new Font("Segoe UI", 12F);
+            PageComboBox.Font = new Font("Segoe UI", 15F);
             PageComboBox.ForeColor = Color.Black;
             PageComboBox.FormattingEnabled = true;
-            PageComboBox.Location = new Point(24, 632);
+            PageComboBox.Location = new Point(775, 619);
             PageComboBox.Name = "PageComboBox";
-            PageComboBox.Size = new Size(121, 29);
+            PageComboBox.Size = new Size(121, 36);
             PageComboBox.TabIndex = 16;
             PageComboBox.SelectedIndexChanged += PageComboBox_SelectedIndexChanged;
             // 
