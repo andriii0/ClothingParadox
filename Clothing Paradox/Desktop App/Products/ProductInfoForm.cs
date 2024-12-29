@@ -160,8 +160,7 @@ namespace Desktop_App.Products
             ReleaseDatePicker.Value = product.ReleaseDate?.ToDateTime(new TimeOnly(0, 0)) ?? DateTime.Now;
             StockNumeric.Value = product.AmountInStock;
 
-            List<Tag> productTags = tagManager.GetProductTags(product.Id);
-            TagsLbl.Content = "Tags: " + string.Join(", ", productTags.Select(tag => tag.Name));
+            LoadTags(product.Tags);
 
 
             if (product is DefaultProduct newProduct)
@@ -432,13 +431,27 @@ namespace Desktop_App.Products
         {
             ProductManageTags productManageTags = new ProductManageTags(product, tagManager);
             productManageTags.ShowDialog();
-            productManageTags.Closed += (s, args) => UpdateTags();
+            productManageTags.Closed += (s, args) => LoadTags(product.Tags);
         }
 
-        private void UpdateTags()
+        private void LoadTags(List<Tag> productTags)
         {
-            List<Tag> productTags = tagManager.GetProductTags(product.Id);
-            TagsLbl.Content = "Tags: " + string.Join(", ", productTags.Select(tag => tag.Name));
+            TagsLbl.Content = "Tags: " + string.Join(", ", productTags.Select(tag => tag.Name)) + " (Click to edit)";
+        }
+
+        private void AddImageBtn_Click(object sender, EventArgs e)
+        {
+            ProductImageAdd productImageAdd = new ProductImageAdd();
+            productImageAdd.ShowDialog();
+
+            if (!string.IsNullOrWhiteSpace(productImageAdd.imageLink))
+            {
+                string link = productImageAdd.imageLink;
+                product.Images.Add(link);
+                currentImageIndex = product.Images.Count - 1;
+                MessageBox.Show($"Image link added: {link}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadImage(link);
+            }
         }
     }
 }

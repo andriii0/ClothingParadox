@@ -25,6 +25,8 @@ namespace Desktop_App.Products
 
         private List<Size> sizes;
         private List<Condition> conditions;
+        private List<string> imageLinks = new List<string>();
+        private List<Tag> productTags = new List<Tag>();
 
         private int currentImageIndex = 0;
         private int currentSizeIndex = 0;
@@ -170,8 +172,8 @@ namespace Desktop_App.Products
                     size: sizes[currentSizeIndex],
                     amountInStock: (int)StockNumeric.Value,
                     price: PriceNumeric.Value,
-                    tags: new List<Tag>(),
-                    images: new List<string>(),
+                    tags: productTags,
+                    images: imageLinks,
                     salesCount: 0,
                     releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
                 );
@@ -189,8 +191,8 @@ namespace Desktop_App.Products
                     size: sizes[currentSizeIndex],
                     amountInStock: (int)StockNumeric.Value,
                     price: PriceNumeric.Value,
-                    tags: new List<Tag>(),
-                    images: new List<string>(),
+                    tags: productTags,
+                    images: imageLinks,
                     salesCount: 0,
                     releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
                 );
@@ -269,20 +271,97 @@ namespace Desktop_App.Products
 
         private void DeleteImageBtn_Click(object sender, EventArgs e)
         {
+            if (imageLinks == null || imageLinks.Count == 0)
+            {
+                MessageBox.Show("No images to delete.");
+                return;
+            }
 
+            imageLinks.RemoveAt(currentImageIndex);
+
+            if (imageLinks.Count > 0)
+            {
+                currentImageIndex = (currentImageIndex == 0) ? 0 : currentImageIndex - 1;
+                UpdatePictureBox(); 
+            }
+            else
+            {
+                pictureBox.Image = null;
+                MessageBox.Show("No images left.");
+            }
         }
 
-        //private void TagsLbl_Click(object sender, EventArgs e)
-        //{
-        //    ProductManageTags productManageTags = new ProductManageTags(product, tagManager);
-        //    productManageTags.ShowDialog();
-        //    productManageTags.Closed += (s, args) => UpdateTags();
-        //}
 
-        //private void UpdateTags()
-        //{
-        //    List<Tag> productTags = tagManager.GetProductTags(product.Id);
-        //    TagsLbl.Content = "Tags: " + string.Join(", ", productTags.Select(tag => tag.Name));
-        //}
+
+        private void AddImageBtn_Click(object sender, EventArgs e)
+        {
+            ProductImageAdd productImageAdd = new ProductImageAdd();
+            productImageAdd.ShowDialog();
+
+            if (!string.IsNullOrWhiteSpace(productImageAdd.imageLink))
+            {
+                imageLinks.Add(productImageAdd.imageLink);
+                currentImageIndex = imageLinks.Count - 1;
+                MessageBox.Show($"Image link added: {productImageAdd.imageLink}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                UpdatePictureBox(); 
+            }
+        }
+
+
+        private void LoadImage(string imageUrl)
+        {
+            pictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+            try
+            {
+                pictureBox.LoadAsync(imageUrl); 
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not load the image: " + ex.Message);
+            }
+        }
+
+        private void PrevImg_Click(object sender, EventArgs e)
+        {
+            if (imageLinks == null || imageLinks.Count == 0) return;
+
+            currentImageIndex = (currentImageIndex - 1 + imageLinks.Count) % imageLinks.Count;
+            LoadImage(imageLinks[currentImageIndex]);
+        }
+
+        private void NextImg_Click(object sender, EventArgs e)
+        {
+            if (imageLinks == null || imageLinks.Count == 0) return;
+
+            currentImageIndex = (currentImageIndex + 1) % imageLinks.Count;
+            LoadImage(imageLinks[currentImageIndex]);
+        }
+
+        private void UpdatePictureBox()
+        {
+            if (imageLinks != null && imageLinks.Count > 0)
+            {
+                LoadImage(imageLinks[currentImageIndex]);
+            }
+            else
+            {
+                pictureBox.Image = null; 
+            }
+        }
+
+
+        private void TagsLbl_Click(object sender, EventArgs e)
+        {
+            ProductCreateTags productCreateTags = new ProductCreateTags(tagManager, productTags);
+            productCreateTags.ShowDialog();
+            productTags = productCreateTags.assignedTags;
+            UpdateTags();
+        }
+
+        private void UpdateTags()
+        {
+            TagsLbl.Content = "Tags: " + string.Join(", ", productTags.Select(tag => tag.Name)) + " (Click to edit)";
+        }
     }
 }

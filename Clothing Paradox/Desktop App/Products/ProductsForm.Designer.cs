@@ -180,6 +180,7 @@
             // 
             // NextPage
             // 
+            NextPage.BackColor = Color.Transparent;
             NextPage.CheckButton = false;
             NextPage.Checked = false;
             NextPage.CheckedBackground = Color.FromArgb(228, 228, 228);
@@ -213,6 +214,7 @@
             // 
             // PrevPage
             // 
+            PrevPage.BackColor = Color.Transparent;
             PrevPage.CheckButton = false;
             PrevPage.Checked = false;
             PrevPage.CheckedBackground = Color.FromArgb(228, 228, 228);
@@ -262,7 +264,7 @@
             // cuiBorder3
             // 
             cuiBorder3.Controls.Add(AddProductBtn);
-            cuiBorder3.Location = new Point(775, 48);
+            cuiBorder3.Location = new Point(722, 51);
             cuiBorder3.Name = "cuiBorder3";
             cuiBorder3.OutlineThickness = 1F;
             cuiBorder3.PanelColor = Color.FromArgb(247, 247, 247);
@@ -274,12 +276,12 @@
             // PageComboBox
             // 
             PageComboBox.BackColor = Color.FromArgb(247, 247, 247);
-            PageComboBox.Font = new Font("Segoe UI", 15F);
+            PageComboBox.Font = new Font("Segoe UI", 18F);
             PageComboBox.ForeColor = Color.Black;
             PageComboBox.FormattingEnabled = true;
-            PageComboBox.Location = new Point(775, 619);
+            PageComboBox.Location = new Point(776, 51);
             PageComboBox.Name = "PageComboBox";
-            PageComboBox.Size = new Size(121, 36);
+            PageComboBox.Size = new Size(121, 40);
             PageComboBox.TabIndex = 16;
             PageComboBox.SelectedIndexChanged += PageComboBox_SelectedIndexChanged;
             // 

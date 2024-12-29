@@ -35,6 +35,8 @@
             cuiBorder6 = new CuoreUI.Controls.cuiBorder();
             BrandTxtBox = new TextBox();
             Panel = new CuoreUI.Controls.cuiBorder();
+            cuiBorder9 = new CuoreUI.Controls.cuiBorder();
+            AddImageBtn = new CuoreUI.Controls.cuiPictureBox();
             cuiBorder1 = new CuoreUI.Controls.cuiBorder();
             DeleteImageBtn = new CuoreUI.Controls.cuiPictureBox();
             NextImg = new CuoreUI.Controls.cuiButton();
@@ -74,6 +76,7 @@
             TopBarPanel.SuspendLayout();
             cuiBorder6.SuspendLayout();
             Panel.SuspendLayout();
+            cuiBorder9.SuspendLayout();
             cuiBorder1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox).BeginInit();
             cuiBorder7.SuspendLayout();
@@ -185,6 +188,7 @@
             // 
             // Panel
             // 
+            Panel.Controls.Add(cuiBorder9);
             Panel.Controls.Add(cuiBorder1);
             Panel.Controls.Add(NextImg);
             Panel.Controls.Add(PrevImg);
@@ -197,6 +201,34 @@
             Panel.Rounding = new Padding(20);
             Panel.Size = new Size(434, 281);
             Panel.TabIndex = 54;
+            // 
+            // cuiBorder9
+            // 
+            cuiBorder9.BackColor = Color.Transparent;
+            cuiBorder9.Controls.Add(AddImageBtn);
+            cuiBorder9.Location = new Point(312, 224);
+            cuiBorder9.Name = "cuiBorder9";
+            cuiBorder9.OutlineThickness = 1F;
+            cuiBorder9.PanelColor = Color.White;
+            cuiBorder9.PanelOutlineColor = Color.White;
+            cuiBorder9.Rounding = new Padding(15);
+            cuiBorder9.Size = new Size(51, 45);
+            cuiBorder9.TabIndex = 32;
+            // 
+            // AddImageBtn
+            // 
+            AddImageBtn.BackColor = Color.Transparent;
+            AddImageBtn.BackgroundImage = Properties.Resources.icons8_плюс_30;
+            AddImageBtn.BackgroundImageLayout = ImageLayout.Center;
+            AddImageBtn.Content = null;
+            AddImageBtn.CornerRadius = 8;
+            AddImageBtn.ImageTint = Color.Transparent;
+            AddImageBtn.Location = new Point(4, 3);
+            AddImageBtn.Margin = new Padding(4, 3, 4, 3);
+            AddImageBtn.Name = "AddImageBtn";
+            AddImageBtn.Size = new Size(43, 39);
+            AddImageBtn.TabIndex = 0;
+            AddImageBtn.Click += AddImageBtn_Click;
             // 
             // cuiBorder1
             // 
@@ -234,6 +266,7 @@
             NextImg.CheckedImageTint = Color.FromArgb(60, 60, 60);
             NextImg.CheckedOutline = Color.FromArgb(60, 60, 60);
             NextImg.Content = ">";
+            NextImg.DialogResult = DialogResult.None;
             NextImg.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
             NextImg.ForeColor = Color.FromArgb(247, 247, 247);
             NextImg.HoverBackground = Color.FromArgb(247, 247, 247);
@@ -256,6 +289,7 @@
             NextImg.Size = new Size(59, 58);
             NextImg.TabIndex = 2;
             NextImg.TextOffset = new Point(0, 0);
+            NextImg.Click += NextImg_Click;
             // 
             // PrevImg
             // 
@@ -266,6 +300,7 @@
             PrevImg.CheckedImageTint = Color.FromArgb(60, 60, 60);
             PrevImg.CheckedOutline = Color.FromArgb(60, 60, 60);
             PrevImg.Content = "<";
+            PrevImg.DialogResult = DialogResult.None;
             PrevImg.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
             PrevImg.ForeColor = Color.FromArgb(247, 247, 247);
             PrevImg.HoverBackground = Color.FromArgb(247, 247, 247);
@@ -288,6 +323,7 @@
             PrevImg.Size = new Size(59, 58);
             PrevImg.TabIndex = 1;
             PrevImg.TextOffset = new Point(0, 0);
+            PrevImg.Click += PrevImg_Click;
             // 
             // pictureBox
             // 
@@ -340,7 +376,7 @@
             // TagsLbl
             // 
             TagsLbl.BackColor = Color.Transparent;
-            TagsLbl.Content = "Tags";
+            TagsLbl.Content = "Tags\\ \\(Click\\ to\\ edit\\)";
             TagsLbl.Font = new Font("Segoe UI Black", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
             TagsLbl.ForeColor = Color.FromArgb(60, 60, 60);
             TagsLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Left;
@@ -349,7 +385,7 @@
             TagsLbl.Name = "TagsLbl";
             TagsLbl.Size = new Size(740, 36);
             TagsLbl.TabIndex = 28;
-            TagsLbl.Visible = false;
+            TagsLbl.Click += TagsLbl_Click;
             // 
             // StockNumeric
             // 
@@ -530,6 +566,7 @@
             ApproveBtn.CheckedImageTint = Color.White;
             ApproveBtn.CheckedOutline = Color.FromArgb(52, 153, 106);
             ApproveBtn.Content = "Create product";
+            ApproveBtn.DialogResult = DialogResult.None;
             ApproveBtn.Font = new Font("Segoe UI Black", 24F, FontStyle.Bold);
             ApproveBtn.ForeColor = Color.White;
             ApproveBtn.HoverBackground = Color.FromArgb(82, 183, 136);
@@ -743,6 +780,7 @@
             cuiBorder6.ResumeLayout(false);
             cuiBorder6.PerformLayout();
             Panel.ResumeLayout(false);
+            cuiBorder9.ResumeLayout(false);
             cuiBorder1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox).EndInit();
             cuiBorder7.ResumeLayout(false);
@@ -812,5 +850,7 @@
         private CuoreUI.Controls.cuiSeparator cuiSeparator1;
         private CuoreUI.Controls.cuiBorder cuiBorder1;
         private CuoreUI.Controls.cuiPictureBox DeleteImageBtn;
+        private CuoreUI.Controls.cuiBorder cuiBorder9;
+        private CuoreUI.Controls.cuiPictureBox AddImageBtn;
     }
 }

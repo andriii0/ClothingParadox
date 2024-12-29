@@ -17,5 +17,17 @@ namespace BLLClassLibrary.Entities
             this.Name = name;
         }
 
+        public override bool Equals(object obj)
+        {
+            if (obj is Tag otherTag)
+            {
+                return this.Id == otherTag.Id;
+            }
+            return false;
+        }
+        public override int GetHashCode()
+        {
+            return Id.GetHashCode(); 
+        }
     }
 }
