@@ -29,69 +29,68 @@
 
             <form method="post" class="profile-update-form" novalidate>
                 <div class="mb-3">
-                    <label for="Name" class="form-label">Name</label>
-                    <input type="text" id="Name" name="ProfileFormModel.Name" class="form-control @(ModelState.ContainsKey("ProfileFormModel.Name") && ModelState["ProfileFormModel.Name"].Errors.Any() ? "is-invalid" : "")" value="@Model.ProfileFormModel.Name" required />
-                    <div class="invalid-feedback">
-                        @ModelState["ProfileFormModel.Name"]?.Errors.FirstOrDefault()?.ErrorMessage
-                    </div>
+                    <label asp-for="ProfileFormModel.Name" class="form-label">Name <span class="text-danger">*</span></label>
+                    <input asp-for="ProfileFormModel.Name" class="form-control" required />
+                    <span asp-validation-for="ProfileFormModel.Name" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
-                    <label for="Email" class="form-label">Email</label>
-                    <input type="email" id="Email" name="ProfileFormModel.Email" class="form-control @(ModelState.ContainsKey("ProfileFormModel.Email") && ModelState["ProfileFormModel.Email"].Errors.Any() ? "is-invalid" : "")" value="@Model.ProfileFormModel.Email" required />
-                    <div class="invalid-feedback">
-                        @ModelState["ProfileFormModel.Email"]?.Errors.FirstOrDefault()?.ErrorMessage
-                    </div>
+                    <label asp-for="ProfileFormModel.Email" class="form-label">Email <span class="text-danger">*</span></label>
+                    <input asp-for="ProfileFormModel.Email" type="email" class="form-control" required />
+                    <span asp-validation-for="ProfileFormModel.Email" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
-                    <label for="PhoneNumber" class="form-label">Phone Number</label>
-                    <input type="tel" id="PhoneNumber" name="ProfileFormModel.PhoneNumber" class="form-control @(ModelState.ContainsKey("ProfileFormModel.PhoneNumber") && ModelState["ProfileFormModel.PhoneNumber"].Errors.Any() ? "is-invalid" : "")" value="@Model.ProfileFormModel.PhoneNumber" />
-                    <div class="invalid-feedback">
-                        @ModelState["ProfileFormModel.PhoneNumber"]?.Errors.FirstOrDefault()?.ErrorMessage
-                    </div>
+                    <label asp-for="ProfileFormModel.PhoneNumber" class="form-label">Phone Number</label>
+                    <input asp-for="ProfileFormModel.PhoneNumber" type="tel" class="form-control" />
+                    <span asp-validation-for="ProfileFormModel.PhoneNumber" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
-                    <label for="DateOfBirth" class="form-label">Date of Birth</label>
-                    <input type="date" id="DateOfBirth" name="ProfileFormModel.DateOfBirth" class="form-control @(ModelState.ContainsKey("ProfileFormModel.DateOfBirth") && ModelState["ProfileFormModel.DateOfBirth"].Errors.Any() ? "is-invalid" : "")" value="@(Model.ProfileFormModel.DateOfBirth.HasValue ? Model.ProfileFormModel.DateOfBirth.Value.ToString("yyyy-MM-dd") : "")" />
-                    <div class="invalid-feedback">
-                        @ModelState["ProfileFormModel.DateOfBirth"]?.Errors.FirstOrDefault()?.ErrorMessage
-                    </div>
+                    <label asp-for="ProfileFormModel.DateOfBirth" class="form-label">Date of Birth</label>
+                    <input asp-for="ProfileFormModel.DateOfBirth" type="date" class="form-control" />
+                    <span asp-validation-for="ProfileFormModel.DateOfBirth" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
-                    <label for="Address" class="form-label">Address</label>
-                    <textarea id="Address" name="ProfileFormModel.Address" class="form-control @(ModelState.ContainsKey("ProfileFormModel.Address") && ModelState["ProfileFormModel.Address"].Errors.Any() ? "is-invalid" : "")">@Model.ProfileFormModel.Address</textarea>
-                    <div class="invalid-feedback">
-                        @ModelState["ProfileFormModel.Address"]?.Errors.FirstOrDefault()?.ErrorMessage
-                    </div>
+                    <label asp-for="ProfileFormModel.Address" class="form-label">Address</label>
+                    <textarea asp-for="ProfileFormModel.Address" class="form-control"></textarea>
+                    <span asp-validation-for="ProfileFormModel.Address" class="text-danger"></span>
                 </div>
 
-                <h3 class="mt-4">Change Password</h3>
+                <div class="mb-3">
+                    <label asp-for="ProfileFormModel.City" class="form-label">City</label>
+                    <input asp-for="ProfileFormModel.City" class="form-control" />
+                    <span asp-validation-for="ProfileFormModel.City" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ProfileFormModel.Country" class="form-label">Country</label>
+                    <input asp-for="ProfileFormModel.Country" class="form-control" />
+                    <span asp-validation-for="ProfileFormModel.Country" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ProfileFormModel.PostalCode" class="form-label">Postal Code</label>
+                    <input asp-for="ProfileFormModel.PostalCode" class="form-control" />
+                    <span asp-validation-for="ProfileFormModel.PostalCode" class="text-danger"></span>
+                </div>
+
+                <h3 class="mt-4">Change Password (Optional)</h3>
 
                 <div class="mb-3">
                     <label for="CurrentPassword" class="form-label">Current Password</label>
-                    <input type="password" id="CurrentPassword" name="CurrentPassword" class="form-control @(ModelState.ContainsKey("CurrentPassword") && ModelState["CurrentPassword"].Errors.Any() ? "is-invalid" : "")" />
-                    <div class="invalid-feedback">
-                        @ModelState["CurrentPassword"]?.Errors.FirstOrDefault()?.ErrorMessage
-                    </div>
+                    <input type="password" id="CurrentPassword" name="CurrentPassword" class="form-control" />
                 </div>
 
                 <div class="mb-3">
                     <label for="NewPassword" class="form-label">New Password</label>
-                    <input type="password" id="NewPassword" name="NewPassword" class="form-control @(ModelState.ContainsKey("NewPassword") && ModelState["NewPassword"].Errors.Any() ? "is-invalid" : "")" />
-                    <div class="invalid-feedback">
-                        @ModelState["NewPassword"]?.Errors.FirstOrDefault()?.ErrorMessage
-                    </div>
+                    <input type="password" id="NewPassword" name="NewPassword" class="form-control" />
                 </div>
 
                 <div class="mb-3">
                     <label for="ConfirmNewPassword" class="form-label">Confirm New Password</label>
-                    <input type="password" id="ConfirmNewPassword" name="ConfirmNewPassword" class="form-control @(ModelState.ContainsKey("ConfirmNewPassword") && ModelState["ConfirmNewPassword"].Errors.Any() ? "is-invalid" : "")" />
-                    <div class="invalid-feedback">
-                        @ModelState["ConfirmNewPassword"]?.Errors.FirstOrDefault()?.ErrorMessage
-                    </div>
+                    <input type="password" id="ConfirmNewPassword" name="ConfirmNewPassword" class="form-control" />
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100">Update</button>

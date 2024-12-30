@@ -32,7 +32,7 @@ namespace Desktop_App.Users
         {
             InitializeComponent();
 
-            this.user = user;
+            this.user = userManager.GetUserInfo(user.Id);
             this.currentUser = currentUser;
             this.userManager = userManager;
             this.originalRole = user.Role;
@@ -42,9 +42,11 @@ namespace Desktop_App.Users
             DeleteUserBtn.Visible = false;
             DeleteBorder.Visible = false;
 
-
             NameTxtBox.TextChanged += TextBox_TextChanged;
             EmailTxtBox.TextChanged += TextBox_TextChanged;
+            CountryTxtBox.TextChanged += TextBox_TextChanged;
+            PostalCodeTxtBox.TextChanged += TextBox_TextChanged;
+            CityTxtBox.TextChanged += TextBox_TextChanged;
             PhoneTxtBox.TextChanged += TextBox_TextChanged;
             AddressTxtBox.TextChanged += TextBox_TextChanged;
         }
@@ -55,6 +57,9 @@ namespace Desktop_App.Users
             EmailTxtBox.Text = user.Email;
             PhoneTxtBox.Text = user.PhoneNumber;
             AddressTxtBox.Text = user.Address;
+            CityTxtBox.Text = user.City;
+            CountryTxtBox.Text = user.Country;
+            PostalCodeTxtBox.Text = user.PostalCode;
 
             if (currentUser.Role == Role.Admin)
             {
@@ -68,6 +73,9 @@ namespace Desktop_App.Users
                 EmailTxtBox.ReadOnly = true;
                 PhoneTxtBox.ReadOnly = true;
                 AddressTxtBox.ReadOnly = true;
+                CityTxtBox.ReadOnly = true;
+                CountryTxtBox.ReadOnly = true;
+                PostalCodeTxtBox.ReadOnly = true;
 
                 RestrictionLbl.Visible = true;
             }
@@ -97,6 +105,9 @@ namespace Desktop_App.Users
             user.Email = EmailTxtBox.Text;
             user.PhoneNumber = PhoneTxtBox.Text;
             user.Address = AddressTxtBox.Text;
+            user.City = CityTxtBox.Text;
+            user.Country = CountryTxtBox.Text;
+            user.PostalCode = PostalCodeTxtBox.Text;
 
             userManager.UpdateUser(user);
 
@@ -108,7 +119,7 @@ namespace Desktop_App.Users
 
         private void RoleLbl_Click(object sender, EventArgs e)
         {
-            //Admin can not change their own role
+            // Admin cannot change their own role
             if (currentUser.Id == user.Id)
             {
                 MessageBox.Show("You cannot change your own role.");
@@ -125,16 +136,21 @@ namespace Desktop_App.Users
             UpdateRoleLabel();
             CheckForChanges();
         }
+
         private void UpdateRoleLabel()
         {
             RoleLbl.Content = $"Role : {user.Role}";
         }
+
         private void CheckForChanges()
         {
             bool hasChanges = NameTxtBox.Text != user.Name ||
                               EmailTxtBox.Text != user.Email ||
                               PhoneTxtBox.Text != user.PhoneNumber ||
                               AddressTxtBox.Text != user.Address ||
+                              CityTxtBox.Text != user.City ||
+                              CountryTxtBox.Text != user.Country ||
+                              PostalCodeTxtBox.Text != user.PostalCode ||
                               user.Role != originalRole;
 
             ApproveChangesBtn.Visible = hasChanges;
@@ -147,13 +163,27 @@ namespace Desktop_App.Users
 
         private void DeleteUserBtn_Click(object sender, EventArgs e)
         {
-            bool succes = userManager.DeleteUser(user);
-            if (succes)
-            {
-                MessageBox.Show("User was succesfully deleted!");
-            }
-            UserDeleted?.Invoke();
-        }
-    }
+            var result = MessageBox.Show(
+                "Are you sure you want to delete this user?",
+                "Confirm Deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
 
+            if (result == DialogResult.Yes)
+            {
+                bool success = userManager.DeleteUser(user);
+                if (success)
+                {
+                    MessageBox.Show("User was successfully deleted!");
+                }
+                else
+                {
+                    MessageBox.Show("Failed to delete the user. Please try again.");
+                }
+
+                UserDeleted?.Invoke();
+            }
+        }
+
+    }
 }

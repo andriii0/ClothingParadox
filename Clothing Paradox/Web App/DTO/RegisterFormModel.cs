@@ -8,10 +8,6 @@ namespace Web_App.DTO
         public string Name { get; set; }
 
         [Required]
-        [DataType(DataType.Date)]
-        public DateTime? DateOfBirth { get; set; }
-
-        [Required]
         [DataType(DataType.PhoneNumber)]
         public string PhoneNumber { get; set; }
 
@@ -19,13 +15,11 @@ namespace Web_App.DTO
         [EmailAddress]
         public string Email { get; set; }
 
-        public string? Address { get; set; }
-
         [Required]
         [DataType(DataType.Password)]
         public string Password { get; set; }
 
-        [Required]
+        [Required, MinLength(4)]
         [DataType(DataType.Password)]
         [Compare("Password", ErrorMessage = "Passwords do not match.")]
         public string ConfirmPassword { get; set; }

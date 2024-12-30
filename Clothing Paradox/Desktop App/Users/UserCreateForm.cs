@@ -25,8 +25,10 @@ namespace Desktop_App.Users
             EmailTxtBox.TextChanged += TextBox_TextChanged;
             PhoneTxtBox.TextChanged += TextBox_TextChanged;
             AddressTxtBox.TextChanged += TextBox_TextChanged;
+            CityTxtBox.TextChanged += TextBox_TextChanged;
+            CountryTxtBox.TextChanged += TextBox_TextChanged;
+            PostalCodeTxtBox.TextChanged += TextBox_TextChanged;
             PasswordTxtBox.TextChanged += TextBox_TextChanged;
-            DateOfBirthPicker.ValueChanged += DateOfBirthPicker_ValueChanged;
 
             ApproveChangesBtn.Visible = false;
         }
@@ -37,16 +39,13 @@ namespace Desktop_App.Users
             EmailTxtBox.Clear();
             PhoneTxtBox.Clear();
             AddressTxtBox.Clear();
+            CityTxtBox.Clear();
+            CountryTxtBox.Clear();
+            PostalCodeTxtBox.Clear();
             PasswordTxtBox.Clear();
-            DateOfBirthPicker.Value = DateTime.Today;
         }
 
         private void TextBox_TextChanged(object sender, EventArgs e)
-        {
-            CheckForChanges();
-        }
-
-        private void DateOfBirthPicker_ValueChanged(object sender, EventArgs e)
         {
             CheckForChanges();
         }
@@ -78,12 +77,15 @@ namespace Desktop_App.Users
             }
 
             var newUser = new User(
-                id: 0, 
+                id: 0,
                 name: NameTxtBox.Text,
-                dateOfBirth: DateOnly.FromDateTime(DateOfBirthPicker.Value),
+                dateOfBirth: null,
                 phoneNumber: PhoneTxtBox.Text,
                 email: EmailTxtBox.Text,
                 address: AddressTxtBox.Text,
+                city: CityTxtBox.Text,
+                country: CountryTxtBox.Text,
+                postalCode: PostalCodeTxtBox.Text,
                 passwordHash: "", // Password is hashed in userManager.AddUser method
                 passwordSalt: "", //same with hash
                 orders: null,
@@ -119,3 +121,4 @@ namespace Desktop_App.Users
         }
     }
 }
+

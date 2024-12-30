@@ -46,8 +46,12 @@
             GoBackBtn = new CuoreUI.Controls.cuiPictureBox();
             cuiBorder9 = new CuoreUI.Controls.cuiBorder();
             PasswordTxtBox = new TextBox();
-            DateOfBirthPicker = new DateTimePicker();
             cuiBorder1 = new CuoreUI.Controls.cuiBorder();
+            CityTxtBox = new TextBox();
+            cuiBorder2 = new CuoreUI.Controls.cuiBorder();
+            CountryTxtBox = new TextBox();
+            cuiBorder3 = new CuoreUI.Controls.cuiBorder();
+            PostalCodeTxtBox = new TextBox();
             cuiBorder5.SuspendLayout();
             cuiBorder6.SuspendLayout();
             cuiBorder7.SuspendLayout();
@@ -55,6 +59,8 @@
             TopBarPanel.SuspendLayout();
             cuiBorder9.SuspendLayout();
             cuiBorder1.SuspendLayout();
+            cuiBorder2.SuspendLayout();
+            cuiBorder3.SuspendLayout();
             SuspendLayout();
             // 
             // cuiSeparator1
@@ -107,7 +113,7 @@
             // cuiBorder6
             // 
             cuiBorder6.Controls.Add(EmailTxtBox);
-            cuiBorder6.Location = new Point(28, 247);
+            cuiBorder6.Location = new Point(28, 319);
             cuiBorder6.Name = "cuiBorder6";
             cuiBorder6.OutlineThickness = 1F;
             cuiBorder6.PanelColor = Color.FromArgb(247, 247, 247);
@@ -155,7 +161,7 @@
             // cuiBorder8
             // 
             cuiBorder8.Controls.Add(PhoneTxtBox);
-            cuiBorder8.Location = new Point(523, 247);
+            cuiBorder8.Location = new Point(28, 247);
             cuiBorder8.Name = "cuiBorder8";
             cuiBorder8.OutlineThickness = 1F;
             cuiBorder8.PanelColor = Color.FromArgb(247, 247, 247);
@@ -251,6 +257,7 @@
             ApproveChangesBtn.CheckedImageTint = Color.White;
             ApproveChangesBtn.CheckedOutline = Color.FromArgb(52, 153, 106);
             ApproveChangesBtn.Content = "Approve changes";
+            ApproveChangesBtn.DialogResult = DialogResult.None;
             ApproveChangesBtn.Font = new Font("Segoe UI Black", 24F, FontStyle.Bold);
             ApproveChangesBtn.ForeColor = Color.White;
             ApproveChangesBtn.HoverBackground = Color.FromArgb(82, 183, 136);
@@ -261,7 +268,7 @@
             ApproveChangesBtn.ImageExpand = new Point(0, 0);
             ApproveChangesBtn.ImageOffset = new Point(0, 0);
             ApproveChangesBtn.ImageTint = Color.White;
-            ApproveChangesBtn.Location = new Point(523, 395);
+            ApproveChangesBtn.Location = new Point(526, 468);
             ApproveChangesBtn.Name = "ApproveChangesBtn";
             ApproveChangesBtn.NormalBackground = Color.FromArgb(82, 183, 136);
             ApproveChangesBtn.NormalOutline = Color.Empty;
@@ -291,7 +298,7 @@
             // cuiBorder9
             // 
             cuiBorder9.Controls.Add(PasswordTxtBox);
-            cuiBorder9.Location = new Point(28, 319);
+            cuiBorder9.Location = new Point(28, 391);
             cuiBorder9.Name = "cuiBorder9";
             cuiBorder9.OutlineThickness = 1F;
             cuiBorder9.PanelColor = Color.FromArgb(247, 247, 247);
@@ -312,29 +319,77 @@
             PasswordTxtBox.Size = new Size(348, 32);
             PasswordTxtBox.TabIndex = 1;
             // 
-            // DateOfBirthPicker
-            // 
-            DateOfBirthPicker.CalendarForeColor = Color.FromArgb(60, 60, 60);
-            DateOfBirthPicker.CalendarMonthBackground = Color.FromArgb(247, 247, 247);
-            DateOfBirthPicker.CalendarTitleBackColor = Color.FromArgb(60, 60, 60);
-            DateOfBirthPicker.CalendarTitleForeColor = Color.FromArgb(60, 60, 60);
-            DateOfBirthPicker.Font = new Font("Segoe UI", 18F);
-            DateOfBirthPicker.Location = new Point(16, 3);
-            DateOfBirthPicker.Name = "DateOfBirthPicker";
-            DateOfBirthPicker.Size = new Size(271, 39);
-            DateOfBirthPicker.TabIndex = 13;
-            // 
             // cuiBorder1
             // 
-            cuiBorder1.Controls.Add(DateOfBirthPicker);
-            cuiBorder1.Location = new Point(28, 402);
+            cuiBorder1.Controls.Add(CityTxtBox);
+            cuiBorder1.Location = new Point(526, 247);
             cuiBorder1.Name = "cuiBorder1";
             cuiBorder1.OutlineThickness = 1F;
             cuiBorder1.PanelColor = Color.FromArgb(247, 247, 247);
             cuiBorder1.PanelOutlineColor = Color.FromArgb(247, 247, 247);
             cuiBorder1.Rounding = new Padding(15);
-            cuiBorder1.Size = new Size(300, 43);
-            cuiBorder1.TabIndex = 14;
+            cuiBorder1.Size = new Size(354, 43);
+            cuiBorder1.TabIndex = 13;
+            // 
+            // CityTxtBox
+            // 
+            CityTxtBox.BackColor = Color.FromArgb(247, 247, 247);
+            CityTxtBox.BorderStyle = BorderStyle.None;
+            CityTxtBox.Font = new Font("Segoe UI", 18F);
+            CityTxtBox.ForeColor = Color.Black;
+            CityTxtBox.Location = new Point(3, 8);
+            CityTxtBox.Name = "CityTxtBox";
+            CityTxtBox.PlaceholderText = "City";
+            CityTxtBox.Size = new Size(340, 32);
+            CityTxtBox.TabIndex = 1;
+            // 
+            // cuiBorder2
+            // 
+            cuiBorder2.Controls.Add(CountryTxtBox);
+            cuiBorder2.Location = new Point(526, 319);
+            cuiBorder2.Name = "cuiBorder2";
+            cuiBorder2.OutlineThickness = 1F;
+            cuiBorder2.PanelColor = Color.FromArgb(247, 247, 247);
+            cuiBorder2.PanelOutlineColor = Color.FromArgb(247, 247, 247);
+            cuiBorder2.Rounding = new Padding(15);
+            cuiBorder2.Size = new Size(354, 43);
+            cuiBorder2.TabIndex = 14;
+            // 
+            // CountryTxtBox
+            // 
+            CountryTxtBox.BackColor = Color.FromArgb(247, 247, 247);
+            CountryTxtBox.BorderStyle = BorderStyle.None;
+            CountryTxtBox.Font = new Font("Segoe UI", 18F);
+            CountryTxtBox.ForeColor = Color.Black;
+            CountryTxtBox.Location = new Point(3, 8);
+            CountryTxtBox.Name = "CountryTxtBox";
+            CountryTxtBox.PlaceholderText = "Country";
+            CountryTxtBox.Size = new Size(340, 32);
+            CountryTxtBox.TabIndex = 1;
+            // 
+            // cuiBorder3
+            // 
+            cuiBorder3.Controls.Add(PostalCodeTxtBox);
+            cuiBorder3.Location = new Point(526, 391);
+            cuiBorder3.Name = "cuiBorder3";
+            cuiBorder3.OutlineThickness = 1F;
+            cuiBorder3.PanelColor = Color.FromArgb(247, 247, 247);
+            cuiBorder3.PanelOutlineColor = Color.FromArgb(247, 247, 247);
+            cuiBorder3.Rounding = new Padding(15);
+            cuiBorder3.Size = new Size(354, 43);
+            cuiBorder3.TabIndex = 15;
+            // 
+            // PostalCodeTxtBox
+            // 
+            PostalCodeTxtBox.BackColor = Color.FromArgb(247, 247, 247);
+            PostalCodeTxtBox.BorderStyle = BorderStyle.None;
+            PostalCodeTxtBox.Font = new Font("Segoe UI", 18F);
+            PostalCodeTxtBox.ForeColor = Color.Black;
+            PostalCodeTxtBox.Location = new Point(3, 8);
+            PostalCodeTxtBox.Name = "PostalCodeTxtBox";
+            PostalCodeTxtBox.PlaceholderText = "Postal Code";
+            PostalCodeTxtBox.Size = new Size(340, 32);
+            PostalCodeTxtBox.TabIndex = 1;
             // 
             // UserCreateForm
             // 
@@ -342,6 +397,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(228, 228, 228);
             ClientSize = new Size(909, 667);
+            Controls.Add(cuiBorder3);
+            Controls.Add(cuiBorder2);
             Controls.Add(cuiBorder1);
             Controls.Add(cuiBorder9);
             Controls.Add(GoBackBtn);
@@ -370,6 +427,11 @@
             cuiBorder9.ResumeLayout(false);
             cuiBorder9.PerformLayout();
             cuiBorder1.ResumeLayout(false);
+            cuiBorder1.PerformLayout();
+            cuiBorder2.ResumeLayout(false);
+            cuiBorder2.PerformLayout();
+            cuiBorder3.ResumeLayout(false);
+            cuiBorder3.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -393,7 +455,11 @@
         private CuoreUI.Controls.cuiPictureBox GoBackBtn;
         private CuoreUI.Controls.cuiBorder cuiBorder9;
         private TextBox PasswordTxtBox;
-        private DateTimePicker DateOfBirthPicker;
         private CuoreUI.Controls.cuiBorder cuiBorder1;
+        private TextBox CityTxtBox;
+        private CuoreUI.Controls.cuiBorder cuiBorder2;
+        private TextBox CountryTxtBox;
+        private CuoreUI.Controls.cuiBorder cuiBorder3;
+        private TextBox PostalCodeTxtBox;
     }
 }

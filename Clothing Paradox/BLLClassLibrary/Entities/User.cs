@@ -18,13 +18,16 @@ namespace BLLClassLibrary.Entities
         public string PhoneNumber { get; set; }
         public string Email { get; set; }
         public string? Address { get; set; }
+        public string? City { get; set; }
+        public string? Country { get; set; }
+        public string? PostalCode { get; set; }
         public string? PasswordHash { get; set; } //saving hashed password so set is public 
         public string? PasswordSalt { get; set; }
         public List<Order>? orders { get; private set; }
         public Role Role { get; set; }
 
 
-        public User(int id, string name, DateOnly? dateOfBirth, string phoneNumber, string email, string? address, string? passwordHash, string? passwordSalt, List<Order>? orders, Role role)
+        public User(int id, string name, DateOnly? dateOfBirth, string phoneNumber, string email, string? address, string? city, string? country, string? postalCode, string? passwordHash, string? passwordSalt, List<Order>? orders, Role role)
         {
             this.Id = id;
             this.Name = name;
@@ -32,6 +35,9 @@ namespace BLLClassLibrary.Entities
             this.PhoneNumber = phoneNumber;
             this.Email = email;
             this.Address = address;
+            this.City = city;
+            this.Country = country;
+            this.PostalCode = postalCode;
             this.PasswordHash = passwordHash;
             this.PasswordSalt = passwordSalt;
             this.orders = orders ?? new List<Order>();

@@ -12,16 +12,14 @@ namespace Web_App.Pages.Account
     {
         private readonly UserManager userManager;
 
-        [BindProperty]
-        public ProfileFormModel ProfileFormModel { get; set; }
+        [BindProperty] public ProfileFormModel ProfileFormModel { get; set; }
 
-        [BindProperty]
-        public string? CurrentPassword { get; set; }
+        [BindProperty] public string? CurrentPassword { get; set; }
 
-        [BindProperty, Required, DataType(DataType.Password)]
+        [BindProperty, DataType(DataType.Password)]
         public string? NewPassword { get; set; }
 
-        [BindProperty, Required, DataType(DataType.Password)]
+        [BindProperty, DataType(DataType.Password)]
         [Compare("NewPassword", ErrorMessage = "Passwords do not match.")]
         public string? ConfirmNewPassword { get; set; }
 
@@ -72,9 +70,11 @@ namespace Web_App.Pages.Account
             user.PhoneNumber = ProfileFormModel.PhoneNumber;
             user.DateOfBirth = ProfileFormModel.DateOfBirth;
             user.Address = ProfileFormModel.Address;
+            user.City = ProfileFormModel.City;
+            user.Country = ProfileFormModel.Country;
+            user.PostalCode = ProfileFormModel.PostalCode;
 
             bool isUpdated;
-
             if (!string.IsNullOrEmpty(NewPassword))
             {
                 isUpdated = userManager.UpdateUser(user, CurrentPassword, NewPassword);
