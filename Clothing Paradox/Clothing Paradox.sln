@@ -13,7 +13,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Web App", "Web App\Web App.
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestProject", "TestProject\TestProject.csproj", "{B366209F-99BC-486C-8C70-2C7E22220D98}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InsertDBConsole", "InsertDBConsole\InsertDBConsole.csproj", "{64E477CE-7F68-4DE6-BF81-82BE1A786419}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "InsertDBConsole", "InsertDBConsole\InsertDBConsole.csproj", "{64E477CE-7F68-4DE6-BF81-82BE1A786419}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
