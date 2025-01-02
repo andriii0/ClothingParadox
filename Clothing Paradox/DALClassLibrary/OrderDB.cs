@@ -10,43 +10,40 @@ namespace DALClassLibrary
     public class OrderDB : MainDB, IOrderDAL
     {
         private IProductDAL productDal;
-        private IProductImageDAL imageDal;
 
         private const string ADD_ORDER = @"
-            INSERT INTO Orders (CustomerId, OrderDate, OrderStatus) 
-            OUTPUT INSERTED.OrderId 
-            VALUES (@CustomerId, @OrderDate, @OrderStatus);
-        ";
-
-        private const string ADD_ORDER_PRODUCT = @"
-            INSERT INTO OrderProducts (OrderId, ProductId) 
-            VALUES (@OrderId, @ProductId);
+            INSERT INTO Orders (CustomerId, OrderDate, TotalAmount, OrderStatus, Address, City, Country, PostalCode) 
+            OUTPUT INSERTED.Id 
+            VALUES (@CustomerId, @OrderDate, @TotalAmount, @OrderStatus, @Address, @City, @Country, @PostalCode);
         ";
 
         private const string UPDATE_ORDER = @"
             UPDATE Orders 
-            SET OrderDate = @OrderDate, OrderStatus = @OrderStatus 
-            WHERE OrderId = @OrderId;
+            SET OrderDate = @OrderDate, TotalAmount = @TotalAmount, OrderStatus = @OrderStatus, 
+                Address = @Address, City = @City, Country = @Country, PostalCode = @PostalCode
+            WHERE Id = @OrderId;
         ";
 
         private const string DELETE_ORDER = @"
-            DELETE FROM Orders WHERE OrderId = @OrderId;
+            DELETE FROM Orders WHERE Id = @OrderId;
         ";
 
         private const string GET_ORDER_INFO = @"
-            SELECT * FROM Orders WHERE OrderId = @OrderId;
+            SELECT * FROM Orders WHERE Id = @OrderId;
+        ";
+
+        private const string ADD_ORDER_PRODUCT = @"
+            INSERT INTO OrderProducts (OrderId, ProductId, Quantity) 
+            VALUES (@OrderId, @ProductId, @Quantity);
         ";
 
         private const string GET_ORDER_PRODUCTS = @"
-            SELECT p.* FROM Products p
-            INNER JOIN OrderProducts op ON p.Id = op.ProductId
-            WHERE op.OrderId = @OrderId;
+            SELECT ProductId, Quantity FROM OrderProducts WHERE OrderId = @OrderId;
         ";
 
-        public OrderDB(IProductDAL productDal, IProductImageDAL imageDal)
+        public OrderDB(IProductDAL productDal)
         {
             this.productDal = productDal;
-            this.imageDal = imageDal;
         }
 
         public void AddOrder(Order order, User user)
@@ -57,19 +54,21 @@ namespace DALClassLibrary
                 {
                     OpenConnection();
                     cmd.Parameters.AddWithValue("@CustomerId", user.Id);
-                    cmd.Parameters.AddWithValue("@OrderDate", order.date);
-                    cmd.Parameters.AddWithValue("@OrderStatus", order.orderStatus.ToString());
+                    cmd.Parameters.AddWithValue("@OrderDate", order.Date);
+                    cmd.Parameters.AddWithValue("@TotalAmount", order.TotalAmount);
+                    cmd.Parameters.AddWithValue("@OrderStatus", order.OrderStatus.ToString());
+                    cmd.Parameters.AddWithValue("@Address", order.Address);
+                    cmd.Parameters.AddWithValue("@City", order.City);
+                    cmd.Parameters.AddWithValue("@Country", order.Country);
+                    cmd.Parameters.AddWithValue("@PostalCode", order.PostalCode);
 
                     int orderId = (int)cmd.ExecuteScalar();
+                    order.OrderId = orderId;
 
-                    foreach (var product in order.Products)
+                    foreach (var productEntry in order.Products)
                     {
-                        using (SqlCommand prodCmd = GetCommand(ADD_ORDER_PRODUCT))
-                        {
-                            prodCmd.Parameters.AddWithValue("@OrderId", orderId);
-                            prodCmd.Parameters.AddWithValue("@ProductId", product.Id);
-                            prodCmd.ExecuteNonQuery();
-                        }
+                        AddOrderProduct(orderId, productEntry.Key.Id, productEntry.Value);
+                        productEntry.Key.AmountInStock -= productEntry.Value;
                     }
                 }
             }
@@ -90,11 +89,18 @@ namespace DALClassLibrary
                 using (SqlCommand cmd = GetCommand(UPDATE_ORDER))
                 {
                     OpenConnection();
-                    cmd.Parameters.AddWithValue("@OrderId", order.orderId);
-                    cmd.Parameters.AddWithValue("@OrderDate", order.date);
-                    cmd.Parameters.AddWithValue("@OrderStatus", order.orderStatus.ToString());
+                    cmd.Parameters.AddWithValue("@OrderId", order.OrderId);
+                    cmd.Parameters.AddWithValue("@OrderDate", order.Date);
+                    cmd.Parameters.AddWithValue("@TotalAmount", order.TotalAmount);
+                    cmd.Parameters.AddWithValue("@OrderStatus", order.OrderStatus.ToString());
+                    cmd.Parameters.AddWithValue("@Address", order.Address);
+                    cmd.Parameters.AddWithValue("@City", order.City);
+                    cmd.Parameters.AddWithValue("@Country", order.Country);
+                    cmd.Parameters.AddWithValue("@PostalCode", order.PostalCode);
                     cmd.ExecuteNonQuery();
                 }
+
+                // TODO update products in order 
             }
             catch (SqlException ex)
             {
@@ -113,7 +119,7 @@ namespace DALClassLibrary
                 using (SqlCommand cmd = GetCommand(DELETE_ORDER))
                 {
                     OpenConnection();
-                    cmd.Parameters.AddWithValue("@OrderId", order.orderId);
+                    cmd.Parameters.AddWithValue("@OrderId", order.OrderId);
                     cmd.ExecuteNonQuery();
                 }
             }
@@ -142,11 +148,7 @@ namespace DALClassLibrary
                     {
                         if (reader.Read())
                         {
-                            DateTime date = (DateTime)reader["OrderDate"];
-                            OrderStatus status = (OrderStatus)Enum.Parse(typeof(OrderStatus), reader["OrderStatus"].ToString());
-
-                            List<Product> products = GetOrderProducts(id);
-                            order = new Order(id, date, status, products);
+                            order = CreateOrderFromReader(reader, id);
                         }
                     }
                 }
@@ -160,56 +162,61 @@ namespace DALClassLibrary
                 CloseConnection();
             }
 
-            return order != null ? $"Order ID: {order.orderId}, Date: {order.date}, Status: {order.orderStatus}, Products: {order.Products.Count}" : "Order not found";
+            return order != null
+                ? $"Order ID: {order.OrderId}, Date: {order.Date}, Status: {order.OrderStatus}, Total: {order.TotalAmount}, Address: {order.Address}, City: {order.City}, Country: {order.Country}, PostalCode: {order.PostalCode}, Products: {order.Products.Count}"
+                : "Order not found";
         }
 
-        private List<Product> GetOrderProducts(int orderId)
+        private Order CreateOrderFromReader(SqlDataReader reader, int orderId)
         {
-            List<Product> products = new List<Product>();
+            int customerId = reader["CustomerId"] != DBNull.Value ? (int)reader["CustomerId"] : 0;
+            DateTime date = (DateTime)reader["OrderDate"];
+            decimal totalAmount = (decimal)reader["TotalAmount"];
+            OrderStatus status = (OrderStatus)Enum.Parse(typeof(OrderStatus), reader["OrderStatus"].ToString());
+            string address = reader["Address"]?.ToString() ?? "";
+            string city = reader["City"]?.ToString() ?? "";
+            string country = reader["Country"]?.ToString() ?? "";
+            string postalCode = reader["PostalCode"]?.ToString() ?? "";
+
+            Dictionary<Product, int> products = GetOrderProducts(orderId);
+
+            return new Order(orderId, customerId, date, status, products, totalAmount, address, city, country, postalCode);
+        }
+
+        private void AddOrderProduct(int orderId, int productId, int quantity)
+        {
+            using (SqlCommand cmd = GetCommand(ADD_ORDER_PRODUCT))
+            {
+                cmd.Parameters.AddWithValue("@OrderId", orderId);
+                cmd.Parameters.AddWithValue("@ProductId", productId);
+                cmd.Parameters.AddWithValue("@Quantity", quantity);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        private Dictionary<Product, int> GetOrderProducts(int orderId)
+        {
+            var products = new Dictionary<Product, int>();
 
             try
             {
                 using (SqlCommand cmd = GetCommand(GET_ORDER_PRODUCTS))
                 {
+                    OpenConnection();
                     cmd.Parameters.AddWithValue("@OrderId", orderId);
 
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
                         while (reader.Read())
                         {
-                            int productId = (int)reader["Id"];
-                            string name = reader["Name"].ToString();
-                            string brand = reader["Brand"].ToString();
-                            string description = reader["Description"].ToString();
-                            string madeOf = reader["MadeOf"].ToString();
-                            string originCountry = reader["OriginCountry"].ToString();
-                            int size = (int)reader["Size"];
-                            int amountInStock = (int)reader["AmountInStock"];
-                            decimal price = (decimal)reader["Price"]; 
-                            string? imageId = reader["ImageId"] != DBNull.Value ? (string?)reader["ImageId"] : null;
-                            bool isVintage = (bool)reader["IsVintage"];
-                            int salesCount = (int)reader["SalesCount"];
+                            int productId = (int)reader["ProductId"];
+                            int quantity = (int)reader["Quantity"];
 
-                            DateOnly? releaseDate = reader["ReleaseDate"] != DBNull.Value
-                                ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
-                                : null;
-
-                            List<string> images = imageDal.GetProductImages(productId);
-
-                            Product product;
-
-                            if (isVintage)
+                            Product product = productDal.GetProductInfo(productId);
+                            if (product != null)
                             {
-                                Condition condition = (Condition)Enum.Parse(typeof(Condition), reader["Condition"].ToString());
-                                product = new VintageProduct(condition, productId, name, brand, description, madeOf, originCountry, (Size)size, amountInStock, price, new List<Tag>(), images, salesCount, releaseDate);
+                                products[product] = quantity;
                             }
-                            else
-                            {
-                                string? collectionName = reader["CollectionName"].ToString();
-                                product = new DefaultProduct(collectionName, productId, name, brand, description, madeOf, originCountry, (Size)size, amountInStock, price, new List<Tag>(), images, salesCount, releaseDate);
-                            }
-
-                            products.Add(product);
                         }
                     }
                 }
@@ -218,10 +225,12 @@ namespace DALClassLibrary
             {
                 throw new Exception("Error fetching order products", ex);
             }
+            finally
+            {
+                CloseConnection();
+            }
 
             return products;
         }
-
-
     }
 }

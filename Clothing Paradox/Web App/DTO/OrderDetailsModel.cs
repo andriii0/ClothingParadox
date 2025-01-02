@@ -2,7 +2,7 @@
 
 namespace Web_App.DTO
 {
-    public class OrderDetailsDto
+    public class OrderDetailsModel
     {
         [Required]
         public string Address { get; set; }
@@ -18,6 +18,16 @@ namespace Web_App.DTO
 
         [Required]
         public string PaymentMethod { get; set; }
-    }
 
+        public OrderDetailsModel(){}
+
+        public OrderDetailsModel(string address, string city, string country, string postalCode, string paymentMethod)
+        {
+            this.Address = address;
+            this.City = city;
+            this.Country = country;
+            this.PostalCode = postalCode;
+            this.PaymentMethod = paymentMethod;
+        }
+    }
 }

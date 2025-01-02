@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BLLClassLibrary.Entities;
+using BLLClassLibrary.Interfaces.BLLInterfaces;
 using BLLClassLibrary.Interfaces.DALInterfaces;
 
 namespace BLLClassLibrary.Managers
@@ -21,9 +22,35 @@ namespace BLLClassLibrary.Managers
 
         public void AddOrder(Order order, User user, int? discountId = null)
         {
-            Discount? discount = discountManager.GetDiscountById(discountId.Value);
+            // Проверка и установка скидки для заказа (если применимо)
+            if (discountId.HasValue)
+            {
+                Discount? discount = discountManager.GetDiscountById(discountId.Value);
+                if (discount != null)
+                {
+                    foreach (var product in order.Products.Keys)
+                    {
+                        discountManager.ApplyDiscount(product); // Убедиться, что продукт уже имеет правильную стратегию скидки
+                    }
+                }
+            }
+            else
+            {
+                // Применение стандартных скидок (низкий сток/популярность)
+                foreach (var product in order.Products.Keys)
+                {
+                    discountManager.ApplyDiscount(product);
+                }
+            }
+
+            // Рассчитать общую сумму с учётом скидок
+            order.TotalAmount = order.Products.Sum(p => p.Key.GetPriceWithDiscount() * p.Value);
+
+            // Сохранение заказа через DAL
             orderDAL.AddOrder(order, user);
         }
+
+
 
         public void UpdateOrder(Order order)
         {
@@ -38,10 +65,6 @@ namespace BLLClassLibrary.Managers
         public string GetOrderInfo(int id)
         {
             return orderDAL.GetOrderInfo(id);
-        }
-        public decimal CalculateTotal(Order order)
-        { 
-            return order.Products.Sum(p => p.Price); ;
         }
     }
 }

@@ -32,6 +32,8 @@ builder.Services.AddTransient<IProductDAL, ProductDB>();
 builder.Services.AddTransient<ProductManager>();
 builder.Services.AddTransient<IUserDAL, UserDB>();
 builder.Services.AddTransient<UserManager>();
+builder.Services.AddTransient<IOrderDAL, OrderDB>();
+builder.Services.AddTransient<OrderManager>();
 
 
 

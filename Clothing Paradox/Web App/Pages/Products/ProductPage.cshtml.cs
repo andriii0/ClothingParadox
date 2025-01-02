@@ -73,7 +73,7 @@ namespace Web_App.Pages.Products
                     Quantity = SelectedQuantity
                 };
 
-                HttpContext.Session.AddToCart(cartItem, this.productManager);
+                HttpContext.Session.AddToCart(cartItem, productManager);
             }
             catch (InvalidOperationException ex)
             {
