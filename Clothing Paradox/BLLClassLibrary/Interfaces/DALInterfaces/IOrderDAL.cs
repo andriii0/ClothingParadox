@@ -13,5 +13,6 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         void UpdateOrder(Order order);
         void DeleteOrder(Order order);
         string GetOrderInfo(int id);
+        List<Order> GetUserOrders(int userId);
     }
 }

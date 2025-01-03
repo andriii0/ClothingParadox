@@ -101,7 +101,8 @@ namespace Desktop_App.Products
                     tags: product.Tags,
                     images: product.Images,
                     salesCount: product.SalesCount,
-                    releaseDate: product.ReleaseDate
+                    releaseDate: product.ReleaseDate,
+                    discount: product.discount
                 );
 
                 ConditionLbl.Visible = true;
@@ -125,7 +126,8 @@ namespace Desktop_App.Products
                     tags: product.Tags,
                     images: product.Images,
                     salesCount: product.SalesCount,
-                    releaseDate: product.ReleaseDate
+                    releaseDate: product.ReleaseDate,
+                    discount: product.discount
                 );
 
                 ConditionLbl.Visible = false;
@@ -246,7 +248,8 @@ namespace Desktop_App.Products
                     tags: product.Tags,
                     images: product.Images,
                     salesCount: product.SalesCount,
-                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
+                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value),
+                    discount: product.discount
                 );
 
             }
@@ -266,7 +269,8 @@ namespace Desktop_App.Products
                     tags: product.Tags,
                     images: product.Images,
                     salesCount: product.SalesCount,
-                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
+                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value),
+                    discount: product.discount
                 );
             }
             else

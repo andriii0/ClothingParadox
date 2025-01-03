@@ -17,6 +17,13 @@ namespace DAL
         private const string DELETE_USER = "DELETE FROM Users WHERE Id = @Id;";
         private const string GET_ALL_USERS = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, City, Country, PostalCode, Password, PasswordSalt, Role FROM Users;";
 
+        private IOrderDAL orderDal;
+
+        public UserDB(IOrderDAL orderDal)
+        {
+            this.orderDal = orderDal;
+        }
+
         public bool AddUser(User user)
         {
             bool success = false;
@@ -197,11 +204,11 @@ namespace DAL
             {
                 string passwordHash = reader["Password"].ToString();
                 string passwordSalt = reader["PasswordSalt"].ToString();
-                return new User(id, name, dateOfBirth, phoneNumber, email, address, city, country, postalCode, passwordHash, passwordSalt, null, role);
+                return new User(id, name, dateOfBirth, phoneNumber, email, address, city, country, postalCode, passwordHash, passwordSalt, orderDal.GetUserOrders(id), role);
             }
             else
             {
-                return new User(id, name, dateOfBirth, phoneNumber, email, address, city, country, postalCode, null, null, null, role);
+                return new User(id, name, dateOfBirth, phoneNumber, email, address, city, country, postalCode, null, null, orderDal.GetUserOrders(id), role);
             }
         }
     }

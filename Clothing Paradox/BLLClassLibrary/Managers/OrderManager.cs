@@ -22,7 +22,6 @@ namespace BLLClassLibrary.Managers
 
         public void AddOrder(Order order, User user, int? discountId = null)
         {
-            // Проверка и установка скидки для заказа (если применимо)
             if (discountId.HasValue)
             {
                 Discount? discount = discountManager.GetDiscountById(discountId.Value);
@@ -30,23 +29,20 @@ namespace BLLClassLibrary.Managers
                 {
                     foreach (var product in order.Products.Keys)
                     {
-                        discountManager.ApplyDiscount(product); // Убедиться, что продукт уже имеет правильную стратегию скидки
+                        discountManager.ApplyDiscount(product);
                     }
                 }
             }
             else
             {
-                // Применение стандартных скидок (низкий сток/популярность)
                 foreach (var product in order.Products.Keys)
                 {
                     discountManager.ApplyDiscount(product);
                 }
             }
 
-            // Рассчитать общую сумму с учётом скидок
             order.TotalAmount = order.Products.Sum(p => p.Key.GetPriceWithDiscount() * p.Value);
 
-            // Сохранение заказа через DAL
             orderDAL.AddOrder(order, user);
         }
 
@@ -65,6 +61,12 @@ namespace BLLClassLibrary.Managers
         public string GetOrderInfo(int id)
         {
             return orderDAL.GetOrderInfo(id);
+        }
+
+
+        public List<Order> GetUserOrders(int userId)
+        {
+            return orderDAL.GetUserOrders(userId);
         }
     }
 }

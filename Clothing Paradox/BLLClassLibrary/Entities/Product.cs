@@ -25,7 +25,7 @@ namespace BLLClassLibrary.Entities
         public Discount? discount { get; set; }
 
         public Product(int id, string name, string brand, string description, string madeOf, string originCountry, Size size,
-            int amountInStock, decimal price, List<Tag>? tags, List<string>? images, int salesCount, DateOnly? releaseDate)
+            int amountInStock, decimal price, List<Tag>? tags, List<string>? images, int salesCount, DateOnly? releaseDate, Discount? discount)
         {
             this.Id = id;
             this.Name = name;
@@ -41,7 +41,7 @@ namespace BLLClassLibrary.Entities
             this.SalesCount = salesCount;
             this.ReleaseDate = releaseDate;
             this.DiscountStrategy = null;
-            this.discount = null;
+            this.discount = discount;
 
             if (Images.Count == 0 )
             {

@@ -23,18 +23,19 @@ namespace Web_App.Pages.Products
             this.productManager = productManager;
         }
 
-        public IActionResult? OnGet(int? productId)
+        public IActionResult? OnGet(int? productId, string? errorMsg)
         {
-            if (productId == null)
+            if (!string.IsNullOrEmpty(errorMsg))
             {
-                ModelState.AddModelError("", "Product was not found.");
-                return RedirectToPage("/Products/Index");
+                ModelState.AddModelError(string.Empty, errorMsg);
             }
-            product = productManager.GetProductInfo((int)productId);
-            if (product == null)
+            try
             {
-                ModelState.AddModelError("", "Product was not found.");
-                return RedirectToPage("/Products/Index");
+                product = productManager.GetProductInfo((int)productId);
+            }
+            catch (Exception e)
+            {
+                OnGet(productId, errorMsg: "Product was not found");
             }
 
             productModel = new ProductModel(product);
@@ -46,22 +47,11 @@ namespace Web_App.Pages.Products
         {
             try
             {
-                if (productId == null)
-                {
-                    ModelState.AddModelError("", "Product not found.");
-                    return Page();
-                }
-
                 product = productManager.GetProductInfo((int)productId);
-                if (product == null)
-                {
-                    ModelState.AddModelError("", "Product is not available.");
-                    return Page();
-                }
 
                 if (SelectedQuantity <= 0 || SelectedQuantity > product.AmountInStock)
                 {
-                    ModelState.AddModelError("", "Invalid quantity. Please choose a valid amount.");
+                    OnGet(productId, errorMsg: "Invalid quantity. Please choose a valid amount.");
                     return Page();
                 }
 
@@ -79,12 +69,17 @@ namespace Web_App.Pages.Products
             {
                 ModelState.AddModelError("", ex.Message);
             }
+            catch (NullReferenceException ex)
+            {
+                OnGet(productId, errorMsg: "Product was not found");
+            }
             catch (Exception ex)
             {
-                ModelState.AddModelError("", "An unexpected error occurred. Please try again later.");
+                OnGet(productId, errorMsg: "An unexpected error occurred. Please try again later.");
             }
 
-            return OnGet(productId); //when returning just page it does not update amount in stock ; when returning RedirectToPage it does not shows model Errors
-        } // so i came up with onGet
+
+            return OnGet(productId, null);
+        } 
     }
 }

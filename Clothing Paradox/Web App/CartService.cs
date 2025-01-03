@@ -87,5 +87,58 @@ namespace Web_App.Helpers
 
             session.Remove(CartKey);
         }
+        public static void IncreaseQuantity(this ISession session, int productId, ProductManager productManager)
+        {
+            List<CartItem> cart = session.GetCart();
+            CartItem existingItem = cart.Find(x => x.ProductId == productId);
+
+            if (existingItem == null)
+            {
+                throw new InvalidOperationException("Product is not in the cart.");
+            }
+
+            Product product = productManager.GetProductInfo(productId);
+
+            if (product == null)
+            {
+                throw new InvalidOperationException("Product is not available.");
+            }
+
+            int availableStock = product.AmountInStock;
+
+            if (availableStock <= 0)
+            {
+                throw new InvalidOperationException("No more stock available.");
+            }
+
+            existingItem.Quantity++;
+            productManager.UpdateProductStock(productId, -1);
+
+            session.SaveCart(cart);
+        }
+
+
+        public static void DecreaseQuantity(this ISession session, int productId, ProductManager productManager)
+        {
+            List<CartItem> cart = session.GetCart();
+            CartItem existingItem = cart.Find(x => x.ProductId == productId);
+
+            if (existingItem == null)
+            {
+                throw new InvalidOperationException("Product is not in the cart.");
+            }
+
+            if (existingItem.Quantity <= 1)
+            {
+                RemoveFromCart(session, productId, productManager);
+            }
+            else
+            {
+                existingItem.Quantity--;
+                productManager.UpdateProductStock(productId, 1);
+                session.SaveCart(cart);
+            }
+        }
+
     }
 }

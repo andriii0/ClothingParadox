@@ -25,6 +25,7 @@ namespace Desktop_App
         private UserManager userManager;
         private ProductManager productManager;
         private TagManager tagManager;
+        private DiscountManager discountManager;
 
         private MainPageManager buttonDesigner;
         public event Action LoggedOut;
@@ -34,7 +35,7 @@ namespace Desktop_App
         private UsersForm usersForm;
         private ProductsForm productsForm;
         
-        public MainPage(User currentUser, UserManager userManager, LoginForm loginForm, ProductManager productManager, TagManager tagManager)
+        public MainPage(User currentUser, UserManager userManager, LoginForm loginForm, ProductManager productManager, TagManager tagManager, DiscountManager discountManager)
         {
             InitializeComponent();
             MainPanel.Height = BtnUsers.Height;
@@ -44,6 +45,7 @@ namespace Desktop_App
             this.userManager = userManager;
             this.productManager = productManager;
             this.tagManager = tagManager;
+            this.discountManager = discountManager;
 
             this.loginForm = loginForm;
         }
@@ -100,7 +102,7 @@ namespace Desktop_App
 
         private void MainPage_Load(object sender, EventArgs e)
         {
-            buttonDesigner = new MainPageManager(currentUser, userManager, loginForm, productManager, tagManager);
+            buttonDesigner = new MainPageManager(currentUser, userManager, loginForm, productManager, tagManager, discountManager);
             WelcomeLbl.Text = $"Welcome, {currentUser.Name}";
             DashboardBtn_Click(sender, e);
         }
@@ -187,7 +189,7 @@ namespace Desktop_App
 
         private void CreateProduct()
         {
-            ProductCreateForm productCreateForm = new ProductCreateForm(productManager, tagManager);
+            ProductCreateForm productCreateForm = new ProductCreateForm(productManager, tagManager, discountManager);
             productCreateForm.GoBackToProducts += GoBackFromProductInfo;
 
             buttonDesigner.ButtonDesign(productCreateForm, PnlNav, BtnUsers);

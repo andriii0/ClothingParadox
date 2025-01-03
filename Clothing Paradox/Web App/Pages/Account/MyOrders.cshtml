@@ -1,0 +1,61 @@
+﻿@page
+@model Web_App.Pages.Account.MyOrdersModel
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<h1 class="mb-4">My Orders</h1>
+
+@if (!Model.Orders.Any())
+{
+    <div class="alert alert-info" role="alert">
+        You have no orders yet.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover">
+            <thead class="table-dark">
+            <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Products</th>
+                <th>Address</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td>@order.OrderId</td>
+                    <td>@order.Date.ToString()</td>
+                    <td>
+                        <span class="badge bg-primary">@order.OrderStatus</span>
+                    </td>
+                    <td>@order.TotalAmount$"</td>
+                    <td>
+                        <ul class="mb-0 ps-3">
+                            @foreach (var product in order.Products)
+                            {
+                                <li>@product.Key.Name - @product.Value pcs</li>
+                            }
+                        </ul>
+                    </td>
+                    <td>
+                        <div>@order.Address</div>
+                        <div>@order.City, @order.Country</div>
+                        <div>@order.PostalCode</div>
+                    </td>
+                    <td>
+                        <button class="btn btn-primary btn-sm" onclick="window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank');">Track</button>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

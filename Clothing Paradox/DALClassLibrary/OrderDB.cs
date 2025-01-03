@@ -42,6 +42,21 @@ namespace DALClassLibrary
         private const string GET_ORDER_PRODUCTS = @"
             SELECT ProductId, Quantity FROM OrderProducts WHERE OrderId = @OrderId;
         ";
+        private const string GET_USER_ORDERS = @"
+                SELECT 
+                Id, 
+                CustomerId, 
+                OrderDate, 
+                TotalAmount, 
+                OrderStatus, 
+                Address, 
+                City, 
+                Country, 
+                PostalCode
+            FROM Orders 
+            WHERE CustomerId = @CustomerId;
+        ";
+
 
         public OrderDB(IProductDAL productDal)
         {
@@ -204,7 +219,7 @@ namespace DALClassLibrary
                     cmd.Parameters.AddWithValue("@ProductName", product.Name);
                     cmd.Parameters.AddWithValue("@ProductSize", product.Size);
                     cmd.Parameters.AddWithValue("@Price", product.GetPriceWithDiscount());
-                    cmd.Parameters.AddWithValue("@Discount", product.discount ?? (object)DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Discount", product.discount != null ? product.discount.Value : DBNull.Value);
 
                     cmd.ExecuteNonQuery();
                 }
@@ -258,5 +273,39 @@ namespace DALClassLibrary
 
             return products;
         }
+        public List<Order> GetUserOrders(int userId)
+        {
+            var orders = new List<Order>();
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(GET_USER_ORDERS))
+                {
+                    OpenConnection();
+                    cmd.Parameters.AddWithValue("@CustomerId", userId);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int orderId = (int)reader["Id"];
+                            Order order = CreateOrderFromReader(reader, orderId);
+                            orders.Add(order);
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error fetching user orders", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return orders;
+        }
+
     }
 }

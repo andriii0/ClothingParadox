@@ -52,11 +52,13 @@ namespace DAL
 
         private ITagDAL tagDb;
         private IProductImageDAL imageDal;
+        private IDiscountDAL discountDal;
 
-        public ProductDB(ITagDAL tagDb, IProductImageDAL imageDal)
+        public ProductDB(ITagDAL tagDb, IProductImageDAL imageDal, IDiscountDAL discountDal)
         {
             this.tagDb = tagDb;
             this.imageDal = imageDal;
+            this.discountDal = discountDal;
         }
 
         private Product CreateProductFromReader(SqlDataReader reader)
@@ -77,6 +79,8 @@ namespace DAL
                 ? DateOnly.FromDateTime((DateTime)reader["ReleaseDate"])
                 : null;
 
+            Discount? discount = discountDal.GetDiscountByProductId(id);
+
             if (isVintageResult)
             {
                 string conditionString = reader["Condition"].ToString();
@@ -95,8 +99,8 @@ namespace DAL
                     tagDb.GetProductTags(id),
                     imageDal.GetProductImages(id),
                     salesCount,
-                    releaseDate
-                );
+                    releaseDate, discount: discountDal.GetDiscountByProductId(id)
+                    );
             }
             else
             {
@@ -115,7 +119,7 @@ namespace DAL
                     tagDb.GetProductTags(id),
                     imageDal.GetProductImages(id),
                     salesCount,
-                    releaseDate
+                    releaseDate, discount: discountDal.GetDiscountByProductId(id)
                 );
             }
         }

@@ -43,14 +43,17 @@ namespace BLLClassLibrary.Managers
 
         public void ApplyDiscount(Product product)
         {
-            Discount? discount = GetDiscountByProductId(product.Id);
-            CreateLowStockDiscount(product); // low stock discount
-            CreateLowPopularityDiscount(product);
-            RemoveInvalidDiscounts(product);
+            if (product != null)
+            {
+                Discount? discount = GetDiscountByProductId(product.Id);
+                CreateLowStockDiscount(product); // low stock discount
+                CreateLowPopularityDiscount(product);
+                RemoveInvalidDiscounts(product);
 
-            IDiscountStrategy? strategy = discountStrategyFactory.GetStrategy(discount);
-            product.discount = discount;
-            product.DiscountStrategy = strategy;
+                IDiscountStrategy? strategy = discountStrategyFactory.GetStrategy(discount);
+                product.discount = discount;
+                product.DiscountStrategy = strategy;
+            }
         }
 
 

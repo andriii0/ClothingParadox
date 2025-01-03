@@ -9,17 +9,25 @@ namespace Web_App.Pages
 {
     public class CartModel : PageModel
     {
-        private readonly ProductManager productManager;
+        private ProductManager productManager;
 
         public CartModel(ProductManager productManager)
         {
             this.productManager = productManager;
         }
-        public List<(CartItem CartItem, Product Product)> CartItems { get; set; }
-        public decimal TotalPrice => CartItems.Sum(item => item.Product.GetPriceWithDiscount() * item.CartItem.Quantity);
 
-        public void OnGet()
+        public List<(CartItem CartItem, Product Product)> CartItems { get; set; }
+
+        public decimal TotalPrice =>
+            CartItems.Sum(item => item.Product.GetPriceWithDiscount() * item.CartItem.Quantity);
+
+        public void OnGet(string? errorMsg)
         {
+            if (!string.IsNullOrEmpty(errorMsg))
+            {
+                ModelState.AddModelError(string.Empty, errorMsg);
+            }
+
             var cart = HttpContext.Session.GetCart();
             CartItems = cart.Select(item =>
             {
@@ -28,14 +36,44 @@ namespace Web_App.Pages
             }).ToList();
         }
 
-        public IActionResult OnPostRemove(int productId)
+        public IActionResult OnPostDecreaseQuantity(int productId)
+        {
+            try
+            {
+                CartService.DecreaseQuantity(HttpContext.Session, productId, productManager);
+                return RedirectToPage();
+            }
+            catch (InvalidOperationException ex)
+            {
+                OnGet(errorMsg: ex.Message);
+                return Page();
+            }
+        }
+
+        public IActionResult OnPostIncreaseQuantity(int productId)
+        {
+            try
+            {
+                CartService.IncreaseQuantity(HttpContext.Session, productId, productManager);
+                return RedirectToPage();
+            }
+            catch (InvalidOperationException ex)
+            {
+                OnGet(errorMsg: ex.Message);
+                return Page();
+            }
+        }
+
+
+
+    public IActionResult OnPostRemoveItem(int productId)
         {
             HttpContext.Session.RemoveFromCart(productId, productManager);
 
             return RedirectToPage();
         }
 
-        public IActionResult OnPostClear() //
+        public IActionResult OnPostClear()
         {
             HttpContext.Session.ClearCart(productManager);
             return RedirectToPage();

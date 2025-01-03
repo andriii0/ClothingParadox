@@ -11,7 +11,9 @@ using System.Windows.Forms;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
+using BLLClassLibrary.Strategies;
 using DAL;
+using DALClassLibrary;
 using Desktop_App.Tags;
 using Size = BLLClassLibrary.Enums.Size;
 
@@ -20,8 +22,9 @@ namespace Desktop_App.Products
 {
     public partial class ProductCreateForm : Form
     {
-        private readonly ProductManager productManager;
-        private readonly TagManager tagManager;
+        private ProductManager productManager;
+        private TagManager tagManager;
+        private DiscountManager discountManager;
 
         private List<Size> sizes;
         private List<Condition> conditions;
@@ -34,11 +37,12 @@ namespace Desktop_App.Products
 
         public event Action GoBackToProducts;
 
-        public ProductCreateForm(ProductManager productManager, TagManager tagManager)
+        public ProductCreateForm(ProductManager productManager, TagManager tagManager, DiscountManager discountManager)
         {
             InitializeComponent();
             this.productManager = productManager;
             this.tagManager = tagManager;
+            this.discountManager = discountManager;
 
             sizes = Enum.GetValues(typeof(Size)).Cast<Size>().ToList();
             conditions = Enum.GetValues(typeof(Condition)).Cast<Condition>().ToList();
@@ -175,7 +179,8 @@ namespace Desktop_App.Products
                     tags: productTags,
                     images: imageLinks,
                     salesCount: 0,
-                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
+                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value),
+                    discount: null
                 );
             }
             else
@@ -194,7 +199,8 @@ namespace Desktop_App.Products
                     tags: productTags,
                     images: imageLinks,
                     salesCount: 0,
-                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value)
+                    releaseDate: DateOnly.FromDateTime(ReleaseDatePicker.Value),
+                    discount: null
                 );
             }
             decimal recommendedPrice = newProduct.GetRecommendedPrice();

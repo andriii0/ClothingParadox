@@ -60,22 +60,12 @@ namespace BLLClassLibrary.Managers
         {
             List<Product> products = productDAL.SearchProducts(search, isVintage);
 
-            foreach (Product product in products)
-            {
-                ApplyDiscountToProduct(product);
-            }
-
             return products;
         }
 
         public List<Product> SearchProductsPaged(string search, bool? isVintage, int skip, int take)
         {
             List<Product> products = productDAL.SearchProductsPaged(search, isVintage, skip, take);
-
-            foreach (Product product in products)
-            {
-                ApplyDiscountToProduct(product);
-            }
 
             return products;
         }
