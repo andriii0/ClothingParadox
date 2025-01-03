@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Enums;
 using BLLClassLibrary.Interfaces.DALInterfaces;
+using BLLClassLibrary.Managers;
 
 namespace DALClassLibrary
 {
@@ -33,9 +34,10 @@ namespace DALClassLibrary
         ";
 
         private const string ADD_ORDER_PRODUCT = @"
-            INSERT INTO OrderProducts (OrderId, ProductId, Quantity) 
-            VALUES (@OrderId, @ProductId, @Quantity);
+            INSERT INTO OrderProducts (OrderId, ProductId, Quantity, ProductName, ProductSize, Price, Discount) 
+            VALUES (@OrderId, @ProductId, @Quantity, @ProductName, @ProductSize, @Price, @Discount);
         ";
+
 
         private const string GET_ORDER_PRODUCTS = @"
             SELECT ProductId, Quantity FROM OrderProducts WHERE OrderId = @OrderId;
@@ -68,7 +70,10 @@ namespace DALClassLibrary
                     foreach (var productEntry in order.Products)
                     {
                         AddOrderProduct(orderId, productEntry.Key.Id, productEntry.Value);
+
                         productEntry.Key.AmountInStock -= productEntry.Value;
+
+                        productDal.UpdateProduct(productEntry.Key);
                     }
                 }
             }
@@ -185,14 +190,35 @@ namespace DALClassLibrary
 
         private void AddOrderProduct(int orderId, int productId, int quantity)
         {
-            using (SqlCommand cmd = GetCommand(ADD_ORDER_PRODUCT))
+            try
             {
-                cmd.Parameters.AddWithValue("@OrderId", orderId);
-                cmd.Parameters.AddWithValue("@ProductId", productId);
-                cmd.Parameters.AddWithValue("@Quantity", quantity);
-                cmd.ExecuteNonQuery();
+                using (SqlCommand cmd = GetCommand(ADD_ORDER_PRODUCT))
+                {
+                    OpenConnection();
+
+                    var product = productDal.GetProductInfo(productId);
+
+                    cmd.Parameters.AddWithValue("@OrderId", orderId);
+                    cmd.Parameters.AddWithValue("@ProductId", productId);
+                    cmd.Parameters.AddWithValue("@Quantity", quantity);
+                    cmd.Parameters.AddWithValue("@ProductName", product.Name);
+                    cmd.Parameters.AddWithValue("@ProductSize", product.Size);
+                    cmd.Parameters.AddWithValue("@Price", product.GetPriceWithDiscount());
+                    cmd.Parameters.AddWithValue("@Discount", product.discount ?? (object)DBNull.Value);
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error adding product to order", ex);
+            }
+            finally
+            {
+                CloseConnection();
             }
         }
+
 
         private Dictionary<Product, int> GetOrderProducts(int orderId)
         {

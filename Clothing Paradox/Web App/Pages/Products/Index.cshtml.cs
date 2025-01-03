@@ -34,6 +34,7 @@ namespace Web_App.Pages.Products
         public void OnGet()
         {
         }
+
         public JsonResult OnGetLazyLoadProducts(string? search, int skip, int take)
         {
             var products = productManager.SearchProductsPaged(search, null, skip, take)
@@ -42,11 +43,13 @@ namespace Web_App.Pages.Products
                     product.Id,
                     product.Name,
                     product.Price,
-                    ImageUrl = product.Images?.FirstOrDefault() 
+                    DiscountPrice = product.DiscountStrategy != null
+                        ? product.GetPriceWithDiscount()
+                        : (decimal?)null,
+                    ImageUrl = product.Images?.FirstOrDefault()
                 });
 
             return new JsonResult(new { products });
         }
-
     }
 }

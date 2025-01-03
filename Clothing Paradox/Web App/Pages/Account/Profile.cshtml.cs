@@ -37,16 +37,25 @@ namespace Web_App.Pages.Account
 
         public IActionResult OnGet(string? message)
         {
-            User? user = this.GetUserByCookie();
-
-            this.ProfileFormModel = new ProfileFormModel(user);
-
-            if (!string.IsNullOrEmpty(message))
+            try
             {
-                ModelState.AddModelError(string.Empty, message); 
+                User? user = this.GetUserByCookie();
+
+                this.ProfileFormModel = new ProfileFormModel(user);
+
+                if (!string.IsNullOrEmpty(message))
+                {
+                    ModelState.AddModelError(string.Empty, message);
+                }
+
+                return Page();
+            }
+            catch (NullReferenceException e)
+            {
+                ModelState.AddModelError(string.Empty, "You are not logged in!");
+                return RedirectToPage("Login");
             }
 
-            return Page();
         }
 
         public async Task<IActionResult> OnPostLogout()

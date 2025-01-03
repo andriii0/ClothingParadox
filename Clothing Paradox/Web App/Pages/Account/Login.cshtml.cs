@@ -49,13 +49,10 @@ namespace Web_App.Pages.Account
                 return Page();
             }
 
-            var user = userManager.GetUserInfoByEmail(LoginFormModel.Email, LoginFormModel.Password);
-
-            if (user == null)
+            try
             {
-                ModelState.AddModelError(string.Empty, "Invalid password or User does not exist.");
-                return Page();
-            }
+                var user = userManager.GetUserInfoByEmail(LoginFormModel.Email, LoginFormModel.Password);
+            
 
             var claims = new List<Claim>
             {
@@ -67,7 +64,12 @@ namespace Web_App.Pages.Account
 
             HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
             return RedirectToPage("Profile", new { message = "Logged in successfully." });
+            }
+            catch (NullReferenceException)
+            {
+                ModelState.AddModelError(string.Empty, "Invalid password or User does not exist.");
+                return Page();
+            }
         }
-
     }
 }

@@ -9,49 +9,62 @@
 
 @if (Model.CartItems.Any())
 {
-    <table class="table">
-        <thead>
-        <tr>
-            <th>Product</th>
-            <th>Price</th>
-            <th>Quantity</th>
-            <th>Total</th>
-            <th></th>
-        </tr>
-        </thead>
-        <tbody>
-        @foreach (var item in Model.CartItems)
-        {
-            var product = item.Product;
-            var cartItem = item.CartItem;
-            var priceWithDiscount = product.GetPriceWithDiscount();
-            var totalCost = priceWithDiscount * cartItem.Quantity;
+    <div class="order-card bg-light p-4 rounded shadow-sm">
+        <div style="max-height: 400px; overflow-y: auto; overflow-x: hidden;">
+            <div class="row row-cols-2 row-cols-md-4 g-2 mb-4">
+                <!-- Уменьшили g-3 на g-2 -->
+                @foreach (var item in Model.CartItems)
+                {
+                    var product = item.Product;
+                    var cartItem = item.CartItem;
+                    var priceWithDiscount = product.GetPriceWithDiscount();
 
-            <tr>
-                <td>@product.Name</td>
-                <td>$@priceWithDiscount.ToString("F2")</td>
-                <td>@cartItem.Quantity</td>
-                <td>$@totalCost.ToString("F2")</td>
-                <td>
-                    <form method="post" asp-page-handler="Remove" novalidate>
-                        <input type="hidden" name="productId" value="@cartItem.ProductId" />
-                        <button type="submit" class="btn btn-danger">Remove</button>
-                    </form>
-                </td>
-            </tr>
-        }
+                    <div class="col" onclick="location.href='@Url.Page("Products/ProductPage", new { productId = product.Id })'" style="text-decoration: none; color: inherit;">
+                        <div class="card h-100 hover-shadow" style="max-width: 220px; margin: auto; cursor: pointer;">
+                            <!-- Увеличили max-width -->
+                            <img src="@product.Images?.FirstOrDefault()" class="card-img-top" alt="@product.Name" style="object-fit: cover; height: 180px;" /> 
+                            <div class="card-body text-center p-3">
+                                <!-- Увеличили отступы -->
+                                <h6 class="card-title text-truncate" style="font-size: 1rem; font-weight: bold;">@product.Name</h6>
+                                <p class="card-text mb-1" style="font-size: 0.9rem;">
+                                    @if (product.DiscountStrategy != null)
+                                    {
+                                        <span style="text-decoration: line-through; color: gray; font-size: 0.85rem;">
+                                            $@product.Price.ToString("F")
+                                        </span>
+                                        <br />
+                                        <span style="color: red; font-weight: bold; font-size: 1rem;">
+                                            $@priceWithDiscount.ToString("F")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span style="font-size: 1rem;">$@product.Price.ToString("F")</span>
+                                    }
+                                </p>
+                                <p class="card-text" style="font-size: 0.85rem;">Quantity: @cartItem.Quantity</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        <h4 class="mt-4 text-center">Total: $@Model.TotalPrice.ToString("F2")</h4>
+        <div class="text-center">
+            <form method="post" asp-page-handler="Clear" onclick="triggerCartAnimation(event)" novalidate>
+                <button type="submit" class="btn btn-warning">Clear Cart</button>
+            </form>
+            <a asp-page="Orders/MakeOrder" class="btn btn-primary mt-3">Proceed to Checkout</a>
+        </div>
+    </div>
 
-        </tbody>
-    </table>
-    <h4>Total: $@Model.TotalPrice.ToString("F2")</h4>
-
-    <form method="post" asp-page-handler="Clear" onclick="triggerCartAnimation(event)" novalidate>
-        <button type="submit" class="btn btn-warning">Clear Cart</button>
-    </form>
-
-    <a asp-page="Orders/MakeOrder" class="btn btn-primary mt-3">Proceed to Checkout</a>
 }
 else
 {
     <p>Your cart is empty.</p>
+    <div class="text-center mt-4">
+        <img src="https://cdn.dribbble.com/users/860366/screenshots/6364054/desolazione_empty_1.gif"
+             alt="Empty Cart"
+             style="max-width: 100%; height: auto; display: block; margin: auto;" />
+    </div>
 }

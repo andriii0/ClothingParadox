@@ -1,4 +1,6 @@
-﻿namespace Web_App.DTO
+﻿using BLLClassLibrary.Entities;
+
+namespace Web_App.DTO
 {
     public class CartItem
     {
@@ -7,5 +9,10 @@
 
         public CartItem()
         { }
+        public CartItem(int productId, Product? product, int quantity)
+        {
+            ProductId = productId;
+            Quantity = quantity;
+        }
     }
 }

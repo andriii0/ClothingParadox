@@ -40,11 +40,5 @@ namespace Web_App.Pages
             HttpContext.Session.ClearCart(productManager);
             return RedirectToPage();
         }
-
-        public IActionResult OnPostClearCart() // automated clearing cart when closing browser
-        {
-            HttpContext.Session.ClearCart(productManager);
-            return new EmptyResult(); 
-        }
     }
 }

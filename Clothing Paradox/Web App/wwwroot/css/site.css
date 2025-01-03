@@ -189,7 +189,6 @@ body {
     text-align: center; /* Центрируем цену */
 }
 
-
 .hero-section {
     background-color: #f8f9fa;
 }
@@ -201,7 +200,19 @@ body {
 }
 
 .card-footer {
-    background-color: #f8f9fa; /* Светлый фон для выделения */
+    background-color: #f8f9fa; /* пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ */
     padding: 10px 15px;
     border-top: 1px solid #ddd;
+}
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 12px;
+    transition: all 0.3s ease-in-out;
+}
+
+.form-control:focus {
+    border-color: #6c63ff;
+    box-shadow: 0 0 8px rgba(108, 99, 255, 0.5);
+    outline: none;
 }

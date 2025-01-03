@@ -5,10 +5,13 @@
     ViewData["Title"] = "Make Order";
 }
 
-<div class="container d-flex align-items-center justify-content-center mt-5" style="height: 80vh;">
+<div class="container d-flex align-items-center justify-content-center" style="margin-top: 100px; height: 80vh;">
     <div class="row w-100">
         <div class="col-md-6 d-none d-md-flex justify-content-center align-items-center">
-            <img src="https://i.postimg.cc/5NHFNDYj/Lined-Analysis-detectove-analyze.png" alt="Illustration" class="img-fluid" style="max-height: 100%; object-fit: contain;" />
+            <img src="https://i.postimg.cc/5NHFNDYj/Lined-Analysis-detectove-analyze.png"
+                 alt="Illustration"
+                 class="img-fluid"
+                 style="max-height: 100%; object-fit: contain;" />
         </div>
 
         <div class="col-md-6 d-flex flex-column justify-content-center">
@@ -26,35 +29,66 @@
             }
             else
             {
-                <div class="order-card text-center">
-                    <h2>Order Details</h2>
-                    <ul class="list-group mb-4">
-                        @foreach (var item in Model.OrderItems)
-                        {
-                            <li class="list-group-item d-flex justify-content-between align-items-center">
-                                @item
-                                <span>@item.Product.Price.ToString("C") x @item.Quantity</span>
-                            </li>
-                        }
-                    </ul>
+                <div class="order-card bg-light p-4 rounded shadow-sm">
+                    <h2 class="text-center mb-4">Order Details</h2>
+                    <div style="max-height: 400px; overflow-y: auto; overflow-x: hidden;">
+                        <div class="row row-cols-2 row-cols-md-3 g-3 mb-4">
+                            @foreach (var item in Model.CartItems)
+                            {
+                                <a asp-page="/Products/ProductPage" asp-route-productId="@item.Product.Id" style="text-decoration: none; color: inherit;">
+                                    <div class="card h-100" style="max-width: 200px; margin: auto;">
+                                        <img src="@item.Product.Images?.FirstOrDefault()" class="card-img-top" alt="@item.Product.Name" style="object-fit: cover; height: 150px;" />
+                                        <div class="card-body text-center p-2">
+                                            <h6 class="card-title text-truncate" style="font-size: 0.9rem; font-weight: bold;">@item.Product.Name</h6>
+                                            <p class="card-text mb-1" style="font-size: 0.85rem;">
+                                                @if (item.Product.DiscountStrategy != null)
+                                                {
+                                                    <span style="text-decoration: line-through; color: gray; font-size: 0.8rem;">
+                                                        $@item.Product.Price.ToString("F")
+                                                    </span>
+                                                    <br />
+                                                    <span style="color: red; font-weight: bold; font-size: 0.9rem;">
+                                                        $@item.Product.GetPriceWithDiscount().ToString("F")
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span style="font-size: 0.9rem;">$@item.Product.Price.ToString("F")</span>
+                                                }
+                                            </p>
+                                            <p class="card-text" style="font-size: 0.8rem;">Quantity: @item.CartItem.Quantity</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            }
+                        </div>
+                    </div>
 
-                    <form method="post">
+                    <form method="post" novalidate>
                         <h4>Shipping Address</h4>
-                        <div class="form-group">
-                            <label for="Address">Address</label>
-                            <input type="text" id="Address" name="OrderDetailsModel.Address" class="form-control" value="@Model.OrderDetailsModel.Address" required />
+                        <div class="form-group mb-3">
+                            <label for="Address" class="form-label">Address</label>
+                            <input type="text" id="Address" name="OrderDetailsModel.Address"
+                                   class="form-control"
+                                   value="@Model.OrderDetailsModel.Address" required />
                         </div>
-                        <div class="form-group">
-                            <label for="City">City</label>
-                            <input type="text" id="City" name="OrderDetailsModel.City" class="form-control" value="@Model.OrderDetailsModel.City" required />
+                        <div class="form-group mb-3">
+                            <label for="City" class="form-label">City</label>
+                            <input type="text" id="City" name="OrderDetailsModel.City"
+                                   class="form-control"
+                                   value="@Model.OrderDetailsModel.City" required />
                         </div>
-                        <div class="form-group">
-                            <label for="Country">Country</label>
-                            <input type="text" id="Country" name="OrderDetailsModel.Country" class="form-control" value="@Model.OrderDetailsModel.Country" required />
+                        <div class="form-group mb-3">
+                            <label for="Country" class="form-label">Country</label>
+                            <input type="text" id="Country" name="OrderDetailsModel.Country"
+                                   class="form-control"
+                                   value="@Model.OrderDetailsModel.Country" required />
                         </div>
-                        <div class="form-group">
-                            <label for="PostalCode">Postal Code</label>
-                            <input type="text" id="PostalCode" name="OrderDetailsModel.PostalCode" class="form-control" value="@Model.OrderDetailsModel.PostalCode" required />
+                        <div class="form-group mb-3">
+                            <label for="PostalCode" class="form-label">Postal Code</label>
+                            <input type="text" id="PostalCode" name="OrderDetailsModel.PostalCode"
+                                   class="form-control"
+                                   value="@Model.OrderDetailsModel.PostalCode" required />
                         </div>
 
                         <h4 class="mt-3">Payment Method</h4>
@@ -62,11 +96,12 @@
                             <input class="form-check-input" type="radio" name="OrderDetailsModel.PaymentMethod" id="Card" value="Card" checked />
                             <label class="form-check-label" for="Card">Card</label>
                         </div>
-                        <div class="form-check">
+                        <div class="form-check mb-4">
                             <input class="form-check-input" type="radio" name="OrderDetailsModel.PaymentMethod" id="iDeal" value="iDeal" />
                             <label class="form-check-label" for="iDeal">iDeal</label>
                         </div>
 
+                        <h4>Total: $@Model.TotalPrice.ToString("F2")</h4>
                         <button type="submit" class="btn btn-primary w-100 mt-4">Place Order</button>
                     </form>
                 </div>

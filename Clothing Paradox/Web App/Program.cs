@@ -17,7 +17,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(30); //30 minutes
+    options.IdleTimeout = TimeSpan.FromMinutes(15); //15 minutes
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });

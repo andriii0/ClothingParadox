@@ -23,14 +23,14 @@ namespace Web_App.Pages.Orders
             this.orderManager = orderManager;
         }
 
-        public List<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
+        public List<(CartItem CartItem, Product Product)> CartItems { get; set; } = new List<(CartItem, Product)>();
 
         [BindProperty]
         public OrderDetailsModel OrderDetailsModel { get; set; }
 
         public string ErrorMessage { get; set; } = string.Empty;
         public bool OrderPlaced { get; set; } = false;
-
+        public decimal TotalPrice => CartItems.Sum(item => item.Product.GetPriceWithDiscount() * item.CartItem.Quantity);
         public void OnGet()
         {
             User? currentUser = GetUserByCookie();
@@ -40,21 +40,13 @@ namespace Web_App.Pages.Orders
                 return;
             }
 
-            // Конвертация товаров из корзины в OrderItems
             var cartItems = HttpContext.Session.GetCart();
-            OrderItems = cartItems.Select(item =>
+            CartItems = cartItems.Select(item =>
             {
                 var product = productManager.GetProductInfo(item.ProductId);
-                return new OrderItem
-                {
-                    ProductId = item.ProductId,
-                    Quantity = item.Quantity,
-                    PriceAtOrderTime = product.GetPriceWithDiscount(),
-                    OrderDate = DateTime.Now
-                };
+                return (item, product);
             }).ToList();
 
-            // Заполнение данных пользователя
             OrderDetailsModel = new OrderDetailsModel
             {
                 Address = currentUser.Address ?? string.Empty,
@@ -79,21 +71,27 @@ namespace Web_App.Pages.Orders
                 return Page();
             }
 
-            // Проверка наличия товаров
-            if (!OrderItems.Any())
+            var cartItems = HttpContext.Session.GetCart();
+            if (!cartItems.Any())
             {
                 ErrorMessage = "Your cart is empty.";
                 return Page();
             }
 
-            // Создание заказа
+            var products = cartItems.ToDictionary(
+                item => productManager.GetProductInfo(item.ProductId), 
+                item => item.Quantity 
+            );
+
+            var totalAmount = products.Sum(p => p.Key.GetPriceWithDiscount() * p.Value);
+
             var order = new Order(
                 orderId: 0,
                 customerId: currentUser.Id,
                 creationDate: DateTime.Now,
                 orderStatus: OrderStatus.New,
-                products: OrderItems.ToDictionary(item => item.ProductId, item => item.Quantity),
-                totalAmount: OrderItems.Sum(item => item.PriceAtOrderTime * item.Quantity),
+                products: products,
+                totalAmount: totalAmount,
                 address: OrderDetailsModel.Address,
                 city: OrderDetailsModel.City,
                 country: OrderDetailsModel.Country,
@@ -102,7 +100,6 @@ namespace Web_App.Pages.Orders
 
             orderManager.AddOrder(order, currentUser);
 
-            // Очистка корзины
             HttpContext.Session.ClearCart(productManager);
 
             OrderPlaced = true;
