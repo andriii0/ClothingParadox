@@ -1,0 +1,68 @@
+﻿@page
+@model Web_App.Pages.Admin.ManageOrdersModel
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<h1>Manage Orders</h1>
+
+@if (!string.IsNullOrEmpty(Model.Notification))
+{
+    <div class="alert alert-info">
+        <p>@Model.Notification</p>
+    </div>
+}
+
+@if (!ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        @foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <p>@error.ErrorMessage</p>
+        }
+    </div>
+}
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Order ID</th>
+        <th>Customer ID</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Total Amount</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @if (Model.Orders != null && Model.Orders.Any())
+    {
+        foreach (var order in Model.Orders)
+        {
+            <tr>
+                <td>@order.OrderId</td>
+                <td>@order.CustomerId</td>
+                <td>@order.Date?.ToString("g")</td>
+                <td>@order.OrderStatus</td>
+                <td>@order.TotalAmount.ToString() $</td>
+                <td>
+                    <a asp-page="/Admin/OrderInfo" asp-route-orderId="@order.OrderId" class="btn btn-primary">Info</a>
+                    <form method="post" asp-page-handler="DeleteOrder" class="d-inline" novalidate>
+                        <input type="hidden" name="orderId" value="@order.OrderId" />
+                        <button type="submit" class="btn btn-danger" 
+                                onclick="return confirm('Are you sure?')">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr>
+            <td colspan="6" class="text-center">No orders found.</td>
+        </tr>
+    }
+    </tbody>
+</table>

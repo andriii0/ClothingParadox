@@ -16,6 +16,8 @@ namespace DAL
         private const string UPDATE_USER = "UPDATE Users SET Name = @Name, DateOfBirth = @DateOfBirth, PhoneNumber = @PhoneNumber, Email = @Email, Address = @Address, City = @City, Country = @Country, PostalCode = @PostalCode, Role = @Role, Password = @Password, PasswordSalt = @PasswordSalt WHERE Id = @Id;";
         private const string DELETE_USER = "DELETE FROM Users WHERE Id = @Id;";
         private const string GET_ALL_USERS = "SELECT Id, Name, DateOfBirth, PhoneNumber, Email, Address, City, Country, PostalCode, Password, PasswordSalt, Role FROM Users;";
+        private const string COUNT_USERS = "SELECT COUNT(*) FROM Users;";
+
 
         private IOrderDAL orderDal;
 
@@ -185,6 +187,26 @@ namespace DAL
                 CloseConnection();
             }
             return users;
+        }
+
+        public int GetUserCount()
+        {
+            int userCount = 0;
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(COUNT_USERS))
+                {
+                    OpenConnection();
+                    userCount = (int)cmd.ExecuteScalar();
+                }
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return userCount;
         }
 
         private User CreateUserFromReader(SqlDataReader reader, bool includePasswordData)

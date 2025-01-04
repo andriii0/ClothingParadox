@@ -122,5 +122,9 @@ namespace BLLClassLibrary.Managers
             return users.Any(user => user.Email == email);
         }
 
+        public int GetUserCount()
+        {
+            return userDAL.GetUserCount();
+        }
     }
 }

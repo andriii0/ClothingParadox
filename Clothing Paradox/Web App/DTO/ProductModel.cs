@@ -15,6 +15,7 @@ namespace Web_App.DTO
         public int AmountInStock { get; set; }
         public decimal Price { get; set; }
         public List<string>? Images { get; set; }
+        public List<string>? Tags { get; set; } = new List<string>();
         public DateOnly? ReleaseDate { get; set; }
         public string? CollectionName { get; set; }
         public Condition? Condition { get;  set; }
@@ -34,6 +35,11 @@ namespace Web_App.DTO
             Price = product.GetPriceWithDiscount();
             Images = product.Images;
             ReleaseDate = product.ReleaseDate;
+
+            foreach (Tag tag in product.Tags)
+            {
+                Tags.Add(tag.Name);
+            }
 
             if (product is VintageProduct vintageProduct)
             {

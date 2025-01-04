@@ -30,25 +30,25 @@
             <form method="post" class="profile-update-form" novalidate>
                 <div class="mb-3">
                     <label asp-for="ProfileFormModel.Name" class="form-label">Name <span class="text-danger">*</span></label>
-                    <input asp-for="ProfileFormModel.Name" class="form-control" required />
+                    <input asp-for="ProfileFormModel.Name" class="form-control" required/>
                     <span asp-validation-for="ProfileFormModel.Name" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label asp-for="ProfileFormModel.Email" class="form-label">Email <span class="text-danger">*</span></label>
-                    <input asp-for="ProfileFormModel.Email" type="email" class="form-control" required />
+                    <input asp-for="ProfileFormModel.Email" type="email" class="form-control" required/>
                     <span asp-validation-for="ProfileFormModel.Email" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label asp-for="ProfileFormModel.PhoneNumber" class="form-label">Phone Number</label>
-                    <input asp-for="ProfileFormModel.PhoneNumber" type="tel" class="form-control" />
+                    <input asp-for="ProfileFormModel.PhoneNumber" type="tel" class="form-control"/>
                     <span asp-validation-for="ProfileFormModel.PhoneNumber" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label asp-for="ProfileFormModel.DateOfBirth" class="form-label">Date of Birth</label>
-                    <input asp-for="ProfileFormModel.DateOfBirth" type="date" class="form-control" />
+                    <input asp-for="ProfileFormModel.DateOfBirth" type="date" class="form-control"/>
                     <span asp-validation-for="ProfileFormModel.DateOfBirth" class="text-danger"></span>
                 </div>
 
@@ -60,19 +60,19 @@
 
                 <div class="mb-3">
                     <label asp-for="ProfileFormModel.City" class="form-label">City</label>
-                    <input asp-for="ProfileFormModel.City" class="form-control" />
+                    <input asp-for="ProfileFormModel.City" class="form-control"/>
                     <span asp-validation-for="ProfileFormModel.City" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label asp-for="ProfileFormModel.Country" class="form-label">Country</label>
-                    <input asp-for="ProfileFormModel.Country" class="form-control" />
+                    <input asp-for="ProfileFormModel.Country" class="form-control"/>
                     <span asp-validation-for="ProfileFormModel.Country" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label asp-for="ProfileFormModel.PostalCode" class="form-label">Postal Code</label>
-                    <input asp-for="ProfileFormModel.PostalCode" class="form-control" />
+                    <input asp-for="ProfileFormModel.PostalCode" class="form-control"/>
                     <span asp-validation-for="ProfileFormModel.PostalCode" class="text-danger"></span>
                 </div>
 
@@ -80,17 +80,17 @@
 
                 <div class="mb-3">
                     <label for="CurrentPassword" class="form-label">Current Password</label>
-                    <input type="password" id="CurrentPassword" name="CurrentPassword" class="form-control" />
+                    <input type="password" id="CurrentPassword" name="CurrentPassword" class="form-control"/>
                 </div>
 
                 <div class="mb-3">
                     <label for="NewPassword" class="form-label">New Password</label>
-                    <input type="password" id="NewPassword" name="NewPassword" class="form-control" />
+                    <input type="password" id="NewPassword" name="NewPassword" class="form-control"/>
                 </div>
 
                 <div class="mb-3">
                     <label for="ConfirmNewPassword" class="form-label">Confirm New Password</label>
-                    <input type="password" id="ConfirmNewPassword" name="ConfirmNewPassword" class="form-control" />
+                    <input type="password" id="ConfirmNewPassword" name="ConfirmNewPassword" class="form-control"/>
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100">Update</button>

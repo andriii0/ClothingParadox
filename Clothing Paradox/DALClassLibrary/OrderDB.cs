@@ -37,7 +37,24 @@ namespace DALClassLibrary
             INSERT INTO OrderProducts (OrderId, ProductId, Quantity, ProductName, ProductSize, Price, Discount) 
             VALUES (@OrderId, @ProductId, @Quantity, @ProductName, @ProductSize, @Price, @Discount);
         ";
+        private const string DELETE_ORDER_PRODUCTS_BY_ORDER = @"
+            DELETE FROM OrderProducts 
+            WHERE OrderId = @OrderId;
+        ";
 
+        private const string GET_ALL_ORDERS = @"
+            SELECT 
+                Id, 
+                CustomerId, 
+                OrderDate, 
+                TotalAmount, 
+                OrderStatus, 
+                Address, 
+                City, 
+                Country, 
+                PostalCode
+            FROM Orders;
+        ";
 
         private const string GET_ORDER_PRODUCTS = @"
             SELECT ProductId, Quantity FROM OrderProducts WHERE OrderId = @OrderId;
@@ -56,6 +73,7 @@ namespace DALClassLibrary
             FROM Orders 
             WHERE CustomerId = @CustomerId;
         ";
+        private const string COUNT_ORDERS = "SELECT COUNT(*) FROM Orders;";
 
 
         public OrderDB(IProductDAL productDal)
@@ -63,7 +81,7 @@ namespace DALClassLibrary
             this.productDal = productDal;
         }
 
-        public void AddOrder(Order order, User user)
+        public bool AddOrder(Order order, User user)
         {
             try
             {
@@ -80,6 +98,11 @@ namespace DALClassLibrary
                     cmd.Parameters.AddWithValue("@PostalCode", order.PostalCode);
 
                     int orderId = (int)cmd.ExecuteScalar();
+                    if (orderId <= 0)
+                    {
+                        return false; 
+                    }
+
                     order.OrderId = orderId;
 
                     foreach (var productEntry in order.Products)
@@ -90,6 +113,8 @@ namespace DALClassLibrary
 
                         productDal.UpdateProduct(productEntry.Key);
                     }
+
+                    return true; 
                 }
             }
             catch (SqlException ex)
@@ -102,7 +127,8 @@ namespace DALClassLibrary
             }
         }
 
-        public void UpdateOrder(Order order)
+
+        public bool UpdateOrder(Order order)
         {
             try
             {
@@ -117,10 +143,11 @@ namespace DALClassLibrary
                     cmd.Parameters.AddWithValue("@City", order.City);
                     cmd.Parameters.AddWithValue("@Country", order.Country);
                     cmd.Parameters.AddWithValue("@PostalCode", order.PostalCode);
-                    cmd.ExecuteNonQuery();
-                }
 
-                // TODO update products in order 
+                    int rowsAffected = cmd.ExecuteNonQuery();
+
+                    return rowsAffected > 0;
+                }
             }
             catch (SqlException ex)
             {
@@ -132,15 +159,20 @@ namespace DALClassLibrary
             }
         }
 
-        public void DeleteOrder(Order order)
+
+        public bool DeleteOrder(Order order)
         {
             try
             {
+                RemoveOrderProductsByOrderId(order.OrderId);
+
                 using (SqlCommand cmd = GetCommand(DELETE_ORDER))
                 {
                     OpenConnection();
                     cmd.Parameters.AddWithValue("@OrderId", order.OrderId);
-                    cmd.ExecuteNonQuery();
+                    int rowsAffected = cmd.ExecuteNonQuery();
+
+                    return rowsAffected > 0;
                 }
             }
             catch (SqlException ex)
@@ -153,7 +185,8 @@ namespace DALClassLibrary
             }
         }
 
-        public string GetOrderInfo(int id)
+
+        public Order GetOrderInfo(int id)
         {
             Order order = null;
 
@@ -182,9 +215,40 @@ namespace DALClassLibrary
                 CloseConnection();
             }
 
-            return order != null
-                ? $"Order ID: {order.OrderId}, Date: {order.Date}, Status: {order.OrderStatus}, Total: {order.TotalAmount}, Address: {order.Address}, City: {order.City}, Country: {order.Country}, PostalCode: {order.PostalCode}, Products: {order.Products.Count}"
-                : "Order not found";
+            return order;
+        }
+
+        public List<Order> GetAllOrders()
+        {
+            var orders = new List<Order>();
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(GET_ALL_ORDERS))
+                {
+                    OpenConnection();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int orderId = (int)reader["Id"];
+                            Order order = CreateOrderFromReader(reader, orderId);
+                            orders.Add(order);
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error fetching all orders", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return orders;
         }
 
         private Order CreateOrderFromReader(SqlDataReader reader, int orderId)
@@ -227,6 +291,27 @@ namespace DALClassLibrary
             catch (SqlException ex)
             {
                 throw new Exception("Error adding product to order", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+        }
+
+        private void RemoveOrderProductsByOrderId(int orderId)
+        {
+            try
+            {
+                using (SqlCommand cmd = GetCommand(DELETE_ORDER_PRODUCTS_BY_ORDER))
+                {
+                    OpenConnection();
+                    cmd.Parameters.AddWithValue("@OrderId", orderId);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error deleting products for the order", ex);
             }
             finally
             {
@@ -306,6 +391,24 @@ namespace DALClassLibrary
 
             return orders;
         }
+        public int GetOrderCount()
+        {
+            int orderCount = 0;
 
+            try
+            {
+                using (SqlCommand cmd = GetCommand(COUNT_ORDERS))
+                {
+                    OpenConnection();
+                    orderCount = (int)cmd.ExecuteScalar();
+                }
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return orderCount;
+        }
     }
 }

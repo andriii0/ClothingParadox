@@ -16,6 +16,8 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         User GetUserInfo(int id);
         User GetUserInfoByEmail(string email);
         List<User> GetAllUsers();
+        int GetUserCount();
+
     }
 
 }

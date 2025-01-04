@@ -20,7 +20,7 @@ namespace BLLClassLibrary.Managers
             this.discountManager = discountManager;
         }
 
-        public void AddOrder(Order order, User user, int? discountId = null)
+        public bool AddOrder(Order order, User user, int? discountId = null)
         {
             if (discountId.HasValue)
             {
@@ -43,30 +43,39 @@ namespace BLLClassLibrary.Managers
 
             order.TotalAmount = order.Products.Sum(p => p.Key.GetPriceWithDiscount() * p.Value);
 
-            orderDAL.AddOrder(order, user);
+            return orderDAL.AddOrder(order, user);
         }
 
 
 
-        public void UpdateOrder(Order order)
+        public bool UpdateOrder(Order order)
         {
-            orderDAL.UpdateOrder(order);
+            return orderDAL.UpdateOrder(order);
         }
 
-        public void DeleteOrder(Order order)
+        public bool DeleteOrder(Order order)
         {
-            orderDAL.DeleteOrder(order);
+            return orderDAL.DeleteOrder(order);
         }
 
-        public string GetOrderInfo(int id)
+        public Order GetOrderInfo(int id)
         {
             return orderDAL.GetOrderInfo(id);
         }
 
+        public List<Order> GetAllOrders()
+        {
+            return orderDAL.GetAllOrders();
+        }
 
         public List<Order> GetUserOrders(int userId)
         {
             return orderDAL.GetUserOrders(userId);
+        }
+
+        public int GetOrderCount()
+        {
+            return orderDAL.GetOrderCount();
         }
     }
 }

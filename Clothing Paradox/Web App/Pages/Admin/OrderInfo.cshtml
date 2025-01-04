@@ -1,0 +1,82 @@
+﻿@page "{orderId:int}"
+@model Web_App.Pages.Admin.OrderInfoModel
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container my-4">
+    <h1 class="mb-4">Order Details</h1>
+
+    @if (!string.IsNullOrEmpty(Model.Notification))
+    {
+        <div class="alert alert-info" role="alert">
+            <p class="mb-0">@Model.Notification</p>
+        </div>
+    }
+
+    @if (!ModelState.IsValid)
+    {
+        <div class="alert alert-danger" role="alert">
+            <ul class="mb-0">
+                @foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Order # @Model.Order.OrderId</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Customer ID:</strong> @Model.Order.CustomerId</p>
+            <p><strong>Date:</strong> @Model.Order.Date?.ToString("g")</p>
+            <p><strong>Status:</strong> <span class="badge bg-secondary">@Model.Order.OrderStatus</span></p>
+            <p><strong>Total Amount:</strong> <span class="text-success">@Model.Order.TotalAmount.ToString() $</span></p>
+            <p><strong>Address:</strong> @Model.Order.Address, @Model.Order.City, @Model.Order.Country (@Model.Order.PostalCode)</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Update Order Status</h5>
+        </div>
+        <div class="card-body">
+            <form method="post" asp-page-handler="UpdateStatus" novalidate>
+                <div class="mb-3">
+                    <label for="OrderStatus" class="form-label">Select New Status</label>
+                    <select asp-for="NewOrderStatus" asp-items="Html.GetEnumSelectList<BLLClassLibrary.Enums.OrderStatus>()" class="form-select">
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Status</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Products</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Quantity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model.Order.Products)
+                    {
+                        <tr>
+                            <td>@product.Key.Name</td>
+                            <td>@product.Value</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

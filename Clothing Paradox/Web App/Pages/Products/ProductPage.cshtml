@@ -48,6 +48,17 @@
         </div>
         <div class="col-md-6">
             <h2>@Model.productModel.Name</h2>
+            
+            @if (Model.productModel.Tags != null && Model.productModel.Tags.Any())
+            {
+                <div class="product-tags mt-2">
+                    @foreach (var tag in Model.productModel.Tags)
+                    {
+                        <span class="badge tag-badge me-2">@tag</span>
+                    }
+                </div>
+            }
+
             <p><strong>Brand:</strong> @Model.productModel.Brand</p>
             <p><strong>Description:</strong> @Model.productModel.Description</p>
             <p><strong>Made of:</strong> @Model.productModel.MadeOf</p>
@@ -89,4 +100,8 @@
 else
 {
     <p class="text-danger">Product not found.</p>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
 }

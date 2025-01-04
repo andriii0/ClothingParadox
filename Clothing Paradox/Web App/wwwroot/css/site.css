@@ -208,6 +208,7 @@ body {
     border-radius: 8px;
     border: 1px solid #ddd;
     padding: 12px;
+    width: 150px;
     transition: all 0.3s ease-in-out;
 }
 
@@ -215,4 +216,24 @@ body {
     border-color: #6c63ff;
     box-shadow: 0 0 8px rgba(108, 99, 255, 0.5);
     outline: none;
+}
+
+.tag-badge {
+    background-color: #007bff;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+.product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag-badge.me-2 {
+    margin-right: 8px;
 }

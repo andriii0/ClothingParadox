@@ -1,0 +1,34 @@
+﻿@page
+@model Web_App.Pages.Admin.DashboardModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container d-flex align-items-center justify-content-center mt-5" style="height: 80vh;">
+    <div class="row w-100">
+        <div class="col-md-6 d-none d-md-flex justify-content-center align-items-center">
+            <img src="https://i.postimg.cc/5NHFNDYj/Lined-Analysis-detectove-analyze.png" alt="Dashboard Illustration" class="img-fluid" style="max-height: 100%; object-fit: contain;" />
+        </div>
+
+        <div class="col-md-6 d-flex flex-column justify-content-center">
+            <div class="dashboard-card text-center">
+                <div class="dashboard-header">
+                    <h2>Admin Dashboard</h2>
+                    <p class="dashboard-tagline text-muted">Manage your application efficiently</p>
+                </div>
+
+                <div class="dashboard-stats mt-4">
+                    <p><strong>Users:</strong> @Model.UsersCount</p>
+                    <p><strong>Orders:</strong> @Model.OrdersCount</p>
+                    <p><strong>Products:</strong> @Model.ProductsCount</p>
+                </div>
+
+                <div class="dashboard-actions mt-4">
+                    <a href="@Url.Page("/Admin/Statistics")" class="btn btn-primary w-50 mb-3">View Statistics</a>
+                    <a href="@Url.Page("/Admin/ManageOrders")" class="btn btn-secondary w-50">Manage Orders</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

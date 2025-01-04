@@ -40,6 +40,12 @@
                         </li>
                         @if (User.Identity.IsAuthenticated)
                         {
+                            @if (User.IsInRole("Admin") || User.IsInRole("SalesManager"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-page="/Admin/Dashboard">Admin Panel</a>
+                                </li>
+                            }
                             <li class="nav-item">
                                 <a class="nav-link profile-icon" asp-area="" asp-page="/Account/Profile">
                                     <i class="fas fa-user-circle"></i>

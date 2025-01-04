@@ -14,7 +14,7 @@ namespace BLLClassLibrary.Entities
         public int OrderId { get; set; }
         public int CustomerId { get; private set; }
         public DateTime? Date { get; private set; }
-        public OrderStatus? OrderStatus { get; private set; }
+        public OrderStatus? OrderStatus { get; set; }
         public decimal TotalAmount { get; set; }
         public Dictionary<Product, int> Products { get; private set; } // Product with purchased amount
         public string Address { get; set; }
