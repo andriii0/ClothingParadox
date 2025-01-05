@@ -16,10 +16,10 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         Product GetProductInfo(int id);
         List<Product> GetAllProducts();
         List<Product> SearchProductsPaged(string search, bool? isVintage, int skip, int take);
-        List<Product> SearchProductsPaged(string? name, string? brand, string? collectionName, bool? isVintage, Condition? condition, List<Tag>? tags, int skip, int take);
+        List<Product> SearchProductsPaged(string? name, string? brand, string? collectionName, bool? includeVintage, Condition? condition, List<Tag>? tags, int skip, int take);
         bool ProductExists(string name, string brand);
         int CountProductsBySearch(string search, bool? isVintage);
 
-        int CountProductsBySearch(string? name, string? brand, string? collectionName, bool? isVintage, Condition? condition, List<Tag>? tags);
+        int CountProductsBySearch(string? name, string? brand, string? collectionName, bool? includeVintage, Condition? condition, List<Tag>? tags);
     }
 }

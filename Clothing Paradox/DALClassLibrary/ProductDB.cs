@@ -31,19 +31,28 @@ namespace DAL
         ";
 
         private const string SEARCH_PRODUCTS_PAGED_BY_PARAMS = @"
-            SELECT DISTINCT P.*
+            SELECT P.*
             FROM Products P
-            LEFT JOIN ProductTags PT ON P.Id = PT.ProductId
-            LEFT JOIN Tags T ON PT.TagId = T.Id
+            INNER JOIN ProductTags PT ON P.Id = PT.ProductId
+            INNER JOIN Tags T ON PT.TagId = T.Id
             WHERE 
                 (@Name IS NULL OR P.Name LIKE '%' + @Name + '%') AND
                 (@Brand IS NULL OR P.Brand LIKE '%' + @Brand + '%') AND
                 (@CollectionName IS NULL OR P.CollectionName LIKE '%' + @CollectionName + '%') AND
-                (@IsVintage IS NULL OR P.IsVintage = @IsVintage) AND
-                (@Condition IS NULL OR P.Condition = @Condition) AND
-                (@Tags IS NULL OR T.Name IN (SELECT value FROM STRING_SPLIT(@Tags, ',')))
+                (@IncludeVintage IS NULL OR @IncludeVintage = 1 OR (@IncludeVintage = 0 AND P.IsVintage = 0)) AND
+                (@Condition IS NULL OR P.Condition = @Condition)
+            GROUP BY P.Id, P.Name, P.Brand, P.Description, P.MadeOf, P.OriginCountry, P.Size, P.AmountInStock, P.IsVintage, P.Condition, P.ReleaseDate, P.CollectionName, P.Price, P.SalesCount
+            HAVING 
+                (@Tags IS NULL OR 
+                (
+                    SELECT COUNT(DISTINCT TagId) 
+                    FROM ProductTags PT2 
+                    INNER JOIN Tags T2 ON PT2.TagId = T2.Id 
+                    WHERE PT2.ProductId = P.Id AND T2.Name IN (SELECT value FROM STRING_SPLIT(@Tags, ','))
+                ) = (SELECT COUNT(value) FROM STRING_SPLIT(@Tags, ',')))
             ORDER BY P.Id
-            OFFSET @Skip ROWS FETCH NEXT @Take ROWS ONLY;
+            OFFSET ISNULL(@Skip, 0) ROWS FETCH NEXT ISNULL(@Take, 10) ROWS ONLY;
+
         ";
 
         private const string PRODUCT_EXISTS = @"
@@ -62,10 +71,20 @@ namespace DAL
                 (@Name IS NULL OR P.Name LIKE '%' + @Name + '%') AND
                 (@Brand IS NULL OR P.Brand LIKE '%' + @Brand + '%') AND
                 (@CollectionName IS NULL OR P.CollectionName LIKE '%' + @CollectionName + '%') AND
-                (@IsVintage IS NULL OR P.IsVintage = @IsVintage) AND
+                (@IncludeVintage IS NULL OR @IncludeVintage = 1 OR (@IncludeVintage = 0 AND P.IsVintage = 0)) AND
                 (@Condition IS NULL OR P.Condition = @Condition) AND
-                (@Tags IS NULL OR T.Name IN (SELECT value FROM STRING_SPLIT(@Tags, ',')));
+                (@Tags IS NULL OR NOT EXISTS (
+                    SELECT 1
+                    FROM STRING_SPLIT(@Tags, ',') AS TagFilter
+                    WHERE TagFilter.value NOT IN (
+                        SELECT T2.Name
+                        FROM ProductTags PT2
+                        INNER JOIN Tags T2 ON PT2.TagId = T2.Id
+                        WHERE PT2.ProductId = P.Id
+                    )
+                ));
         ";
+
 
         private ITagDAL tagDb;
         private IProductImageDAL imageDal;
@@ -397,7 +416,7 @@ namespace DAL
             string? name = null,
             string? brand = null,
             string? collectionName = null,
-            bool? isVintage = null,
+            bool? includeVintage = null,
             Condition? condition = null,
             List<Tag>? tags = null,
             int skip = 0,
@@ -414,7 +433,7 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Name", string.IsNullOrEmpty(name) ? (object)DBNull.Value : name);
                     cmd.Parameters.AddWithValue("@Brand", string.IsNullOrEmpty(brand) ? (object)DBNull.Value : brand);
                     cmd.Parameters.AddWithValue("@CollectionName", string.IsNullOrEmpty(collectionName) ? (object)DBNull.Value : collectionName);
-                    cmd.Parameters.AddWithValue("@IsVintage", isVintage.HasValue ? (object)isVintage.Value : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@IncludeVintage", includeVintage.HasValue ? (object)includeVintage.Value : DBNull.Value);
                     cmd.Parameters.AddWithValue("@Condition", condition.HasValue ? (object)condition.Value : DBNull.Value);
                     cmd.Parameters.AddWithValue("@Tags", tags == null || tags.Count == 0 ? (object)DBNull.Value : string.Join(",", tags.Select(tag => tag.Name)));
                     cmd.Parameters.AddWithValue("@Skip", skip);
@@ -493,7 +512,7 @@ namespace DAL
             string? name = null,
             string? brand = null,
             string? collectionName = null,
-            bool? isVintage = null,
+            bool? includeVintage = null,
             Condition? condition = null,
             List<Tag>? tags = null)
         {
@@ -506,7 +525,7 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@Name", string.IsNullOrEmpty(name) ? (object)DBNull.Value : name);
                     cmd.Parameters.AddWithValue("@Brand", string.IsNullOrEmpty(brand) ? (object)DBNull.Value : brand);
                     cmd.Parameters.AddWithValue("@CollectionName", string.IsNullOrEmpty(collectionName) ? (object)DBNull.Value : collectionName);
-                    cmd.Parameters.AddWithValue("@IsVintage", isVintage.HasValue ? (object)isVintage.Value : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@IncludeVintage", includeVintage.HasValue ? (object)(includeVintage.Value ? 1 : 0) : DBNull.Value);
                     cmd.Parameters.AddWithValue("@Condition", condition.HasValue ? (object)condition.Value : DBNull.Value);
                     cmd.Parameters.AddWithValue("@Tags", tags == null || tags.Count == 0 ? (object)DBNull.Value : string.Join(",", tags.Select(tag => tag.Name)));
 
@@ -522,6 +541,5 @@ namespace DAL
                 CloseConnection();
             }
         }
-
     }
 }

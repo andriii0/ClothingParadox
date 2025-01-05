@@ -66,9 +66,9 @@ namespace BLLClassLibrary.Managers
             return products;
         }
 
-        public List<Product> SearchProductsPaged(string? name, string? brand, string? collectionName, bool? isVintage, Condition? condition, List<Tag>? tags, int skip, int take)
+        public List<Product> SearchProductsPaged(string? name, string? brand, string? collectionName, bool? includeVintage, Condition? condition, List<Tag>? tags, int skip, int take)
         {
-            List<Product> products = productDAL.SearchProductsPaged(name, brand, collectionName, isVintage, condition, tags, skip, take);
+            List<Product> products = productDAL.SearchProductsPaged(name, brand, collectionName, includeVintage, condition, tags, skip, take);
 
             return products;
         }
@@ -84,9 +84,9 @@ namespace BLLClassLibrary.Managers
             return productDAL.CountProductsBySearch(search, isVintage);
         }
 
-        public int CountProductsBySearch(string? name, string? brand, string? collectionName, bool? isVintage, Condition? condition, List<Tag>? tags)
+        public int CountProductsBySearch(string? name, string? brand, string? collectionName, bool? includeVintage, Condition? condition, List<Tag>? tags)
         {
-            return productDAL.CountProductsBySearch(name, brand, collectionName, isVintage, condition, tags);
+            return productDAL.CountProductsBySearch(name, brand, collectionName, includeVintage, condition, tags);
         }
 
 

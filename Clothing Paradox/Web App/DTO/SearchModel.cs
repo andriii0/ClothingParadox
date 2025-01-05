@@ -7,7 +7,7 @@ namespace Web_App.DTO
         public string? Name { get; set; }
         public string? Brand { get; set; }
         public string? CollectionName { get; set; }
-        public bool? IsVintage { get; set; }
+        public bool? IncludeVintage { get; set; }
         public Condition? Condition { get; set; }
         public List<string>? Tags { get; set; }
 

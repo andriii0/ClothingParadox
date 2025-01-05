@@ -37,14 +37,19 @@ namespace Web_App.Pages
             string? name,
             string? brand,
             string? collectionName,
-            bool? isVintage,
+            bool? includeVintage,
             Condition? condition,
             string[]? tags)
         {
+            if (includeVintage == false || includeVintage == null)
+            {
+                condition = null;
+            }
+
             SearchModel.Name = name;
             SearchModel.Brand = brand;
             SearchModel.CollectionName = collectionName;
-            SearchModel.IsVintage = isVintage;
+            SearchModel.IncludeVintage = includeVintage ?? false;
             SearchModel.Condition = condition;
             SearchModel.Tags = tags?.ToList() ?? new List<string>();
 
@@ -54,7 +59,7 @@ namespace Web_App.Pages
                 SearchModel.Name,
                 SearchModel.Brand,
                 SearchModel.CollectionName,
-                SearchModel.IsVintage,
+                SearchModel.IncludeVintage,
                 SearchModel.Condition,
                 Tags.Where(t => SearchModel.Tags.Contains(t.Name)).ToList()
             );
@@ -68,7 +73,7 @@ namespace Web_App.Pages
                 SearchModel.Name,
                 SearchModel.Brand,
                 SearchModel.CollectionName,
-                SearchModel.IsVintage,
+                SearchModel.IncludeVintage,
                 SearchModel.Condition,
                 Tags.Where(t => SearchModel.Tags.Contains(t.Name)).ToList(),
                 skip,
@@ -86,9 +91,9 @@ namespace Web_App.Pages
                 { "name", SearchModel.Name },
                 { "brand", SearchModel.Brand },
                 { "collectionName", SearchModel.CollectionName },
-                { "isVintage", SearchModel.IsVintage?.ToString() },
+                { "includeVintage", SearchModel.IncludeVintage?.ToString() },
                 { "condition", SearchModel.Condition?.ToString() },
-                { "tags", SearchModel.Tags != null && SearchModel.Tags.Any() ? string.Join(",", SearchModel.Tags) : null }
+                { "tags", SearchModel.Tags != null && SearchModel.Tags.Count > 0 ? string.Join(",", SearchModel.Tags) : null }
             };
 
             var queryString = string.Join("&", queryParams
@@ -97,5 +102,6 @@ namespace Web_App.Pages
 
             return $"/Search?{queryString}";
         }
+
     }
 }

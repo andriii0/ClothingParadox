@@ -1,4 +1,4 @@
-﻿@page "{currentPage:int?}/{name?}/{brand?}/{collectionName?}/{isVintage?}/{condition?}/{tags?}"
+﻿@page "{currentPage:int?}/{name?}/{brand?}/{collectionName?}/{includeVintage?}/{condition?}/{tags?}"
 @using BLLClassLibrary.Entities
 @using BLLClassLibrary.Enums
 @model Web_App.Pages.SearchPageModel
@@ -29,18 +29,29 @@
                     <label for="collectionName" class="form-label">Collection</label>
                     <input type="text" id="collectionName" name="collectionName" class="form-control" value="@Model.SearchModel.CollectionName">
                 </div>
-                <div class="mb-3" id="conditionFilter" @(Model.SearchModel.IsVintage == null ? "style='display:none;'" : "")>
+                <div class="mb-3" id="conditionFilter" style="display:@(Model.SearchModel.IncludeVintage == true ? "" : "none");">
                     <label for="condition" class="form-label">Condition</label>
                     <select id="condition" name="condition" class="form-select">
+                        <option value="" selected="@(Model.SearchModel.Condition == null)">Any</option>
                         @foreach (var condition in Enum.GetValues<Condition>())
                         {
-                            <option value="@condition" selected="@(Model.SearchModel.Condition == condition ? "true" : "false")">@condition</option>
+                            <option value="@condition" selected="@(Model.SearchModel.Condition == condition)">@condition</option>
                         }
-                        @*<option value="neverWorn" selected="@(Model.SearchModel.IsVintage = false)">Never worn</option>*@
-                        @*                         <option value="New" selected="@((Model.SearchModel.IsVintage = false))">Never worn</option>*@
-                        <option value="" selected="@((Model.SearchModel.Condition == null).ToString().ToLower())">Any</option>
                     </select>
                 </div>
+                    <div class="form-check">
+                        <input 
+                            type="checkbox"
+                           id="includeVintage"
+                           name="includeVintage"
+                           class="form-check-input"
+                            value="true"
+                            @(Model.SearchModel.IncludeVintage == true ? "checked" : "") 
+                            onchange="
+                document.getElementById('conditionFilter').style.display = this.checked ? '' : 'none'; 
+            " />
+                    <label class="form-check-label" for="includeVintage">Include vintage products</label>
+                    </div>
 
                 <div class="mb-3">
                     <label for="tags" class="form-label">Tags</label>
@@ -124,7 +135,6 @@
                     }
                 </ul>
             </nav>
-
         </main>
     </div>
 </div>
