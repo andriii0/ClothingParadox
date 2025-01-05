@@ -466,6 +466,7 @@ namespace Desktop_App.Products
             {
                 string link = productImageAdd.imageLink;
                 product.Images.Add(link);
+                productManager.AddProductImage(product.Id, link);
                 currentImageIndex = product.Images.Count - 1;
                 MessageBox.Show($"Image link added: {link}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadImage(link);

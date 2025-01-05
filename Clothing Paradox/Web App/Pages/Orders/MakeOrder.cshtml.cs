@@ -28,84 +28,96 @@ namespace Web_App.Pages.Orders
         [BindProperty]
         public OrderDetailsModel OrderDetailsModel { get; set; }
 
-        public string ErrorMessage { get; set; } = string.Empty;
         public bool OrderPlaced { get; set; } = false;
         public decimal TotalPrice => CartItems.Sum(item => item.Product.GetPriceWithDiscount() * item.CartItem.Quantity);
-        public void OnGet()
+        public IActionResult? OnGet(string? errorMsg)
         {
-            User? currentUser = GetUserByCookie();
-            if (currentUser == null)
+            if (!string.IsNullOrEmpty(errorMsg))
             {
-                ErrorMessage = "User is not authenticated.";
-                return;
+                ModelState.AddModelError(string.Empty, errorMsg);
             }
 
-            var cartItems = HttpContext.Session.GetCart();
-            CartItems = cartItems.Select(item =>
+            try
             {
-                var product = productManager.GetProductInfo(item.ProductId);
-                return (item, product);
-            }).ToList();
+                User? currentUser = GetUserByCookie();
 
-            OrderDetailsModel = new OrderDetailsModel
+                var cartItems = HttpContext.Session.GetCart();
+                CartItems = cartItems.Select(item =>
+                {
+                    var product = productManager.GetProductInfo(item.ProductId);
+                    return (item, product);
+                }).ToList();
+
+                OrderDetailsModel = new OrderDetailsModel
+                {
+                    Address = currentUser.Address ?? string.Empty,
+                    City = currentUser.City ?? string.Empty,
+                    Country = currentUser.Country ?? string.Empty,
+                    PostalCode = currentUser.PostalCode ?? string.Empty
+                };
+                return Page();
+            }
+            catch (NullReferenceException e)
             {
-                Address = currentUser.Address ?? string.Empty,
-                City = currentUser.City ?? string.Empty,
-                Country = currentUser.Country ?? string.Empty,
-                PostalCode = currentUser.PostalCode ?? string.Empty
-            };
+                OnGet("Please, log in, or create an account.");
+                return Page();
+            }
+
         }
 
         public IActionResult OnPost()
         {
             if (!ModelState.IsValid)
             {
-                ErrorMessage = "Please fill in all required fields correctly.";
+                OnGet( "Please fill in all required fields correctly.");
                 return Page();
             }
 
-            User? currentUser = GetUserByCookie();
-            if (currentUser == null)
+            try
             {
-                ErrorMessage = "User is not authenticated.";
+                User? currentUser = GetUserByCookie();
+       
+
+                var cartItems = HttpContext.Session.GetCart();
+                if (!cartItems.Any())
+                {
+                    OnGet("Your cart is empty.");
+                    return Page();
+                }
+
+                var products = cartItems.ToDictionary(
+                    item => productManager.GetProductInfo(item.ProductId), 
+                    item => item.Quantity 
+                );
+
+                var totalAmount = products.Sum(p => p.Key.GetPriceWithDiscount() * p.Value);
+
+                var order = new Order(
+                    orderId: 0,
+                    customerId: currentUser.Id,
+                    creationDate: DateTime.Now,
+                    orderStatus: OrderStatus.New,
+                    products: products,
+                    totalAmount: totalAmount,
+                    address: OrderDetailsModel.Address,
+                    city: OrderDetailsModel.City,
+                    country: OrderDetailsModel.Country,
+                    postalCode: OrderDetailsModel.PostalCode
+                );
+
+                orderManager.AddOrder(order, currentUser);
+
+                HttpContext.Session.ClearCart(productManager);
+
+                OrderPlaced = true;
+
                 return Page();
             }
-
-            var cartItems = HttpContext.Session.GetCart();
-            if (!cartItems.Any())
+            catch (NullReferenceException ex)
             {
-                ErrorMessage = "Your cart is empty.";
+                OnGet("Please, log in, or create an account.");
                 return Page();
             }
-
-            var products = cartItems.ToDictionary(
-                item => productManager.GetProductInfo(item.ProductId), 
-                item => item.Quantity 
-            );
-
-            var totalAmount = products.Sum(p => p.Key.GetPriceWithDiscount() * p.Value);
-
-            var order = new Order(
-                orderId: 0,
-                customerId: currentUser.Id,
-                creationDate: DateTime.Now,
-                orderStatus: OrderStatus.New,
-                products: products,
-                totalAmount: totalAmount,
-                address: OrderDetailsModel.Address,
-                city: OrderDetailsModel.City,
-                country: OrderDetailsModel.Country,
-                postalCode: OrderDetailsModel.PostalCode
-            );
-
-            orderManager.AddOrder(order, currentUser);
-
-            HttpContext.Session.ClearCart(productManager);
-
-            OrderPlaced = true;
-            ErrorMessage = string.Empty;
-
-            return Page();
         }
 
         private User? GetUserByCookie()

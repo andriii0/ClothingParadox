@@ -15,17 +15,6 @@ namespace DAL
         private const string DELETE_PRODUCT = "DELETE FROM Products WHERE Id = @Id;";
         private const string READ_PRODUCT = "SELECT * FROM Products WHERE Id = @Id;";
         private const string GET_ALL_PRODUCTS = "SELECT * FROM Products;";
-        private const string SEARCH_PRODUCTS = @"
-            SELECT * 
-            FROM Products
-            WHERE 
-                (@Search IS NULL OR 
-                 Name LIKE '%' + @Search + '%' OR 
-                 Brand LIKE '%' + @Search + '%' OR
-                 CollectionName LIKE '%' + @Search + '%')
-                AND 
-                (@IsVintage IS NULL OR IsVintage = @IsVintage);
-        ";
 
         private const string SEARCH_PRODUCTS_PAGED = @"
             SELECT * 
@@ -41,6 +30,21 @@ namespace DAL
             OFFSET @Skip ROWS FETCH NEXT @Take ROWS ONLY;
         ";
 
+        private const string SEARCH_PRODUCTS_PAGED_BY_PARAMS = @"
+            SELECT DISTINCT P.*
+            FROM Products P
+            LEFT JOIN ProductTags PT ON P.Id = PT.ProductId
+            LEFT JOIN Tags T ON PT.TagId = T.Id
+            WHERE 
+                (@Name IS NULL OR P.Name LIKE '%' + @Name + '%') AND
+                (@Brand IS NULL OR P.Brand LIKE '%' + @Brand + '%') AND
+                (@CollectionName IS NULL OR P.CollectionName LIKE '%' + @CollectionName + '%') AND
+                (@IsVintage IS NULL OR P.IsVintage = @IsVintage) AND
+                (@Condition IS NULL OR P.Condition = @Condition) AND
+                (@Tags IS NULL OR T.Name IN (SELECT value FROM STRING_SPLIT(@Tags, ',')))
+            ORDER BY P.Id
+            OFFSET @Skip ROWS FETCH NEXT @Take ROWS ONLY;
+        ";
 
         private const string PRODUCT_EXISTS = @"
             SELECT COUNT(*)
@@ -49,6 +53,19 @@ namespace DAL
         ";
 
         private const string COUNT_PRODUCTS_BY_SEARCH = "SELECT COUNT(*) FROM Products WHERE (@Search IS NULL OR Name LIKE @Search OR Brand LIKE @Search OR CollectionName LIKE @Search) AND (@IsVintage IS NULL OR IsVintage = @IsVintage);";
+        private const string COUNT_PRODUCTS_BY_PARAMS = @"
+            SELECT COUNT(DISTINCT P.Id)
+            FROM Products P
+            LEFT JOIN ProductTags PT ON P.Id = PT.ProductId
+            LEFT JOIN Tags T ON PT.TagId = T.Id
+            WHERE
+                (@Name IS NULL OR P.Name LIKE '%' + @Name + '%') AND
+                (@Brand IS NULL OR P.Brand LIKE '%' + @Brand + '%') AND
+                (@CollectionName IS NULL OR P.CollectionName LIKE '%' + @CollectionName + '%') AND
+                (@IsVintage IS NULL OR P.IsVintage = @IsVintage) AND
+                (@Condition IS NULL OR P.Condition = @Condition) AND
+                (@Tags IS NULL OR T.Name IN (SELECT value FROM STRING_SPLIT(@Tags, ',')));
+        ";
 
         private ITagDAL tagDb;
         private IProductImageDAL imageDal;
@@ -340,40 +357,6 @@ namespace DAL
             return products;
         }
 
-        public List<Product> SearchProducts(string search, bool? isVintage)
-        {
-            List<Product> products = new List<Product>();
-
-            try
-            {
-                using (SqlCommand cmd = GetCommand(SEARCH_PRODUCTS))
-                {
-                    OpenConnection();
-
-                    cmd.Parameters.AddWithValue("@Search", string.IsNullOrEmpty(search) ? (object)DBNull.Value : $"%{search}%");
-                    cmd.Parameters.AddWithValue("@IsVintage", isVintage.HasValue ? (object)isVintage.Value : DBNull.Value);
-
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            products.Add(CreateProductFromReader(reader));
-                        }
-                    }
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw new Exception("Error searching for products in database.", ex);
-            }
-            finally
-            {
-                CloseConnection();
-            }
-
-            return products;
-        }
-
         public List<Product> SearchProductsPaged(string search, bool? isVintage, int skip, int take)
         {
             List<Product> products = new List<Product>();
@@ -409,6 +392,55 @@ namespace DAL
 
             return products;
         }
+
+        public List<Product> SearchProductsPaged(
+            string? name = null,
+            string? brand = null,
+            string? collectionName = null,
+            bool? isVintage = null,
+            Condition? condition = null,
+            List<Tag>? tags = null,
+            int skip = 0,
+            int take = 10)
+        {
+            List<Product> products = new List<Product>();
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(SEARCH_PRODUCTS_PAGED_BY_PARAMS))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@Name", string.IsNullOrEmpty(name) ? (object)DBNull.Value : name);
+                    cmd.Parameters.AddWithValue("@Brand", string.IsNullOrEmpty(brand) ? (object)DBNull.Value : brand);
+                    cmd.Parameters.AddWithValue("@CollectionName", string.IsNullOrEmpty(collectionName) ? (object)DBNull.Value : collectionName);
+                    cmd.Parameters.AddWithValue("@IsVintage", isVintage.HasValue ? (object)isVintage.Value : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Condition", condition.HasValue ? (object)condition.Value : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Tags", tags == null || tags.Count == 0 ? (object)DBNull.Value : string.Join(",", tags.Select(tag => tag.Name)));
+                    cmd.Parameters.AddWithValue("@Skip", skip);
+                    cmd.Parameters.AddWithValue("@Take", take);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            products.Add(CreateProductFromReader(reader));
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error searching for paged products with filters in database.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return products;
+        }
+
         public bool ProductExists(string name, string brand)
         {
             try
@@ -457,5 +489,39 @@ namespace DAL
                 CloseConnection();
             }
         }
+        public int CountProductsBySearch(
+            string? name = null,
+            string? brand = null,
+            string? collectionName = null,
+            bool? isVintage = null,
+            Condition? condition = null,
+            List<Tag>? tags = null)
+        {
+            try
+            {
+                using (SqlCommand cmd = GetCommand(COUNT_PRODUCTS_BY_PARAMS))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@Name", string.IsNullOrEmpty(name) ? (object)DBNull.Value : name);
+                    cmd.Parameters.AddWithValue("@Brand", string.IsNullOrEmpty(brand) ? (object)DBNull.Value : brand);
+                    cmd.Parameters.AddWithValue("@CollectionName", string.IsNullOrEmpty(collectionName) ? (object)DBNull.Value : collectionName);
+                    cmd.Parameters.AddWithValue("@IsVintage", isVintage.HasValue ? (object)isVintage.Value : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Condition", condition.HasValue ? (object)condition.Value : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Tags", tags == null || tags.Count == 0 ? (object)DBNull.Value : string.Join(",", tags.Select(tag => tag.Name)));
+
+                    return (int)cmd.ExecuteScalar();
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error counting products with filters in database.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+        }
+
     }
 }

@@ -1,9 +1,12 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using BLLClassLibrary.Entities;
+using BLLClassLibrary.Enums;
 using BLLClassLibrary.Interfaces.DALInterfaces;
 
 namespace BLLClassLibrary.Managers
@@ -56,16 +59,16 @@ namespace BLLClassLibrary.Managers
             return products;
         }
 
-        public List<Product> SearchProducts(string search, bool? isVintage)
+        public List<Product> SearchProductsPaged(string search, bool? isVintage, int skip, int take)
         {
-            List<Product> products = productDAL.SearchProducts(search, isVintage);
+            List<Product> products = productDAL.SearchProductsPaged(search, isVintage, skip, take);
 
             return products;
         }
 
-        public List<Product> SearchProductsPaged(string search, bool? isVintage, int skip, int take)
+        public List<Product> SearchProductsPaged(string? name, string? brand, string? collectionName, bool? isVintage, Condition? condition, List<Tag>? tags, int skip, int take)
         {
-            List<Product> products = productDAL.SearchProductsPaged(search, isVintage, skip, take);
+            List<Product> products = productDAL.SearchProductsPaged(name, brand, collectionName, isVintage, condition, tags, skip, take);
 
             return products;
         }
@@ -80,6 +83,12 @@ namespace BLLClassLibrary.Managers
         {
             return productDAL.CountProductsBySearch(search, isVintage);
         }
+
+        public int CountProductsBySearch(string? name, string? brand, string? collectionName, bool? isVintage, Condition? condition, List<Tag>? tags)
+        {
+            return productDAL.CountProductsBySearch(name, brand, collectionName, isVintage, condition, tags);
+        }
+
 
         public void UpdateProductStock(int productId, int quantityChange)
         {

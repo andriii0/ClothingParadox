@@ -1,8 +1,15 @@
-﻿namespace Web_App.DTO
+﻿using BLLClassLibrary.Enums;
+
+namespace Web_App.DTO
 {
     public class SearchModel
     {
-        public string? Search { get; set; }
+        public string? Name { get; set; }
+        public string? Brand { get; set; }
+        public string? CollectionName { get; set; }
+        public bool? IsVintage { get; set; }
+        public Condition? Condition { get; set; }
+        public List<string>? Tags { get; set; }
 
         public SearchModel() { }
     }

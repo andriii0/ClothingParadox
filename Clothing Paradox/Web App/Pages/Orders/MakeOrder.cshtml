@@ -15,10 +15,13 @@
         </div>
 
         <div class="col-md-6 d-flex flex-column justify-content-center">
-            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            @if (!ModelState.IsValid)
             {
-                <div class="alert alert-danger" role="alert">
-                    @Model.ErrorMessage
+                <div class="alert alert-danger">
+                    @foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@error.ErrorMessage</p>
+                    }
                 </div>
             }
             @if (Model.OrderPlaced)

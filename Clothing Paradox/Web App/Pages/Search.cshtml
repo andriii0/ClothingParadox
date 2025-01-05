@@ -1,89 +1,131 @@
-﻿@page
+﻿@page "{currentPage:int?}/{name?}/{brand?}/{collectionName?}/{isVintage?}/{condition?}/{tags?}"
 @using BLLClassLibrary.Entities
-@using Microsoft.AspNetCore.Mvc.TagHelpers
-@using Web_App.Pages.Products
-@model Web_App.Pages.Products.SearchPageModel
+@using BLLClassLibrary.Enums
+@model Web_App.Pages.SearchPageModel
+
 @{
     Layout = "_Layout";
-    ViewData["Title"] = "Search Results";
+    ViewData["Title"] = "Search Products";
 }
 
-@if (Model.Products.Any())
-{
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-        @foreach (var product in Model.Products)
-        {
-            <div class="col">
-                <div class="card h-100 product-card"
-                     onclick="location.href='@Url.Page("Products/ProductPage", new { productId = product.Id })'"
-                     style="cursor: pointer;">
-                    <img src="@(product.Images.FirstOrDefault())"
-                         class="card-img-top product-image" alt="@product.Name" />
-                    <div class="card-body d-flex flex-column">
-                        <h5 class="card-title">@product.Name</h5>
-                        <p class="card-text">
-                            <strong>Brand:</strong> @product.Brand <br />
-                            @if (product is VintageProduct vintageProduct)
-                            {
-                                <span><strong>Condition:</strong> @vintageProduct.Condition</span>
-                            }
-                            else if (product is DefaultProduct newProduct)
-                            {
-                                <span>
-                                    <strong>Release Date:</strong>
-                                    @(newProduct.ReleaseDate?.ToDateTime(TimeOnly.MinValue).ToString("yyyy-MM-dd") ?? "N/A")
-                                </span>
-                            }
-                        </p>
-                        <div class="mt-auto">
-                            @if (product.discount != null)
-                            {
-                                <span class="text-muted text-decoration-line-through">
-                                    $@product.Price.ToString("F2")
-                                </span>
-                                <span class="text-danger fw-bold fs-5 ms-2">
-                                    $@product.GetPriceWithDiscount().ToString("F2")
-                                </span>
-                            }
-                            else
-                            {
-                                <span class="fw-bold fs-5">
-                                    $@product.Price.ToString("F2")
-                                </span>
-                            }
+<div class="container">
+    <div class="row">
+        <aside class="col-md-3">
+            <form method="get" novalidate>
+                <h5>Filters</h5>
+                <input type="hidden" name="page" value="1" /> 
+
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" name="name" class="form-control" value="@Model.SearchModel.Name">
+                </div>
+
+                <div class="mb-3">
+                    <label for="brand" class="form-label">Brand</label>
+                    <input type="text" id="brand" name="brand" class="form-control" value="@Model.SearchModel.Brand">
+                </div>
+
+                <div class="mb-3">
+                    <label for="collectionName" class="form-label">Collection</label>
+                    <input type="text" id="collectionName" name="collectionName" class="form-control" value="@Model.SearchModel.CollectionName">
+                </div>
+                <div class="mb-3" id="conditionFilter" @(Model.SearchModel.IsVintage == null ? "style='display:none;'" : "")>
+                    <label for="condition" class="form-label">Condition</label>
+                    <select id="condition" name="condition" class="form-select">
+                        @foreach (var condition in Enum.GetValues<Condition>())
+                        {
+                            <option value="@condition" selected="@(Model.SearchModel.Condition == condition ? "true" : "false")">@condition</option>
+                        }
+                        @*<option value="neverWorn" selected="@(Model.SearchModel.IsVintage = false)">Never worn</option>*@
+                        <option value="New" selected="@((Model.SearchModel.IsVintage = false))">Never worn</option>
+                        <option value="" selected="@((Model.SearchModel.Condition == null).ToString().ToLower())">Any</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="tags" class="form-label">Tags</label>
+                    @foreach (var tag in Model.Tags)
+                    {
+                        <div class="form-check">
+                            <input 
+                                class="form-check-input" 
+                                type="checkbox" 
+                                value="@tag.Name" 
+                                id="tag_@tag.Id" 
+                                name="tags" 
+                                @(Model.SearchModel.Tags?.Contains(tag.Name) == true ? "checked" : "")>
+                            <label class="form-check-label" for="tag_@tag.Id">@tag.Name</label>
+                        </div>
+                    }
+                </div>
+
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </aside>
+
+        <main class="col-md-9">
+            <h3>Search Results</h3>
+            <p>@Model.TotalProductsCount products found</p>
+
+            <div class="row">
+                @foreach (var product in Model.Products)
+                {
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <img src="@product.Images.FirstOrDefault()" class="card-img-top" alt="@product.Name">
+                            <div class="card-body">
+                                <h5 class="card-title">@product.Name</h5>
+                                <p class="card-text">$@product.Price</p>
+                                <a asp-page="/Products/ProductPage" asp-route-productId="@product.Id" class="btn btn-primary">View Details</a>
+                            </div>
                         </div>
                     </div>
-                </div>
+                }
             </div>
-        }
+            <nav>
+                <ul class="pagination justify-content-center">
+                    @if (Model.currentPage > 1)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="@Model.GeneratePageUrl(Model.currentPage - 1)">Previous</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item disabled">
+                            <span class="page-link">Previous</span>
+                        </li>
+                    }
+
+                    @{
+                        int totalPages = (int)Math.Ceiling((double)Model.TotalProductsCount / Model.PageSize);
+                        int startPage = Math.Max(1, Model.currentPage - 10);
+                        int endPage = Math.Min(totalPages, Model.currentPage + 10);
+
+                        for (int i = startPage; i <= endPage; i++)
+                        {
+                            <li class="page-item @(i == Model.currentPage ? "active" : "")">
+                                <a class="page-link" href="@Model.GeneratePageUrl(i)">@i</a>
+                            </li>
+                        }
+                    }
+
+                    @if (Model.currentPage < totalPages)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="@Model.GeneratePageUrl(Model.currentPage + 1)">Next</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item disabled">
+                            <span class="page-link">Next</span>
+                        </li>
+                    }
+                </ul>
+            </nav>
+
+        </main>
     </div>
+</div>
 
-    <nav aria-label="Page navigation" class="mt-4">
-        <ul class="pagination justify-content-center">
-            @if (Model.Page > 1)
-            {
-                <li class="page-item">
-                    <a class="page-link" asp-page="Search" asp-route-searchPage="@(Model.Page - 1)" asp-route-search="@Model.SearchModel.Search">Previous</a>
-                </li>
-            }
-
-            @for (int i = 1; i <= (Model.TotalProducts + SearchPageModel.ITEMS_PER_PAGE - 1) / SearchPageModel.ITEMS_PER_PAGE; i++)
-            {
-                <li class="page-item @(i == Model.Page ? "active" : "")">
-                    <a class="page-link" asp-page="Search" asp-route-searchPage="@i" asp-route-search="@Model.SearchModel.Search">@i</a>
-                </li>
-            }
-
-            @if (Model.Page * SearchPageModel.ITEMS_PER_PAGE < Model.TotalProducts)
-            {
-                <li class="page-item">
-                    <a class="page-link" asp-page="Search" asp-route-searchPage="@(Model.Page + 1)" asp-route-search="@Model.SearchModel.Search">Next</a>
-                </li>
-            }
-        </ul>
-    </nav>
-}
-else
-{
-    <p>No products found.</p>
-}

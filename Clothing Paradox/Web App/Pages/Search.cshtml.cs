@@ -1,50 +1,103 @@
 using BLLClassLibrary.Entities;
+using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Web_App.DTO;
 
-namespace Web_App.Pages.Products
+namespace Web_App.Pages
 {
     public class SearchPageModel : PageModel
     {
         private ProductManager productManager;
-        public const int ITEMS_PER_PAGE = 12; //4 products per 3 lines
+        private TagManager tagManager;
 
         [BindProperty]
         public SearchModel SearchModel { get; set; }
-
-        public int Page { get; private set; }
-        public int TotalProducts { get; private set; }
+        public int TotalProductsCount { get; set; }
         public List<Product> Products { get; private set; }
+        public List<Tag> Tags { get; private set; }
+        public List<Condition> Conditions { get; private set; }
 
-        public SearchPageModel(ProductManager productManager)
+        public int PageSize { get; set; } = 21;
+        public int currentPage { get; set; }
+
+        public SearchPageModel(ProductManager productManager, TagManager tagManager)
         {
             this.productManager = productManager;
+            this.tagManager = tagManager;
             this.SearchModel = new SearchModel();
             this.Products = new List<Product>();
+            this.Tags = new List<Tag>();
+            this.Conditions = Enum.GetValues<Condition>().ToList();
         }
 
-        public int CountProducts()
+        public IActionResult? OnGet(
+            int? currentPage,
+            string? name,
+            string? brand,
+            string? collectionName,
+            bool? isVintage,
+            Condition? condition,
+            string? tags)
         {
-            return productManager.CountProductsBySearch(SearchModel.Search, null);
+            SearchModel.Name = name;
+            SearchModel.Brand = brand;
+            SearchModel.CollectionName = collectionName;
+            SearchModel.IsVintage = isVintage;
+            SearchModel.Condition = condition;
+            SearchModel.Tags = string.IsNullOrEmpty(tags) ? new List<string>() : tags.Split(',').ToList();
+
+            Tags = tagManager.GetAllTags();
+
+            TotalProductsCount = productManager.CountProductsBySearch(
+                SearchModel.Name,
+                SearchModel.Brand,
+                SearchModel.CollectionName,
+                SearchModel.IsVintage,
+                SearchModel.Condition,
+                Tags.Where(t => SearchModel.Tags.Contains(t.Name)).ToList()
+            );
+
+            int totalPages = (int)Math.Ceiling((double)TotalProductsCount / PageSize);
+            this.currentPage = Math.Clamp(currentPage ?? 1, 1, totalPages);
+
+            int skip = (this.currentPage - 1) * PageSize;
+
+            Products = productManager.SearchProductsPaged(
+                SearchModel.Name,
+                SearchModel.Brand,
+                SearchModel.CollectionName,
+                SearchModel.IsVintage,
+                SearchModel.Condition,
+                Tags.Where(t => SearchModel.Tags.Contains(t.Name)).ToList(),
+                skip,
+                PageSize
+            );
+
+            return Page();
         }
 
-        public IActionResult? OnGet(int? searchPage, string? search)
+
+        public string GeneratePageUrl(int page)
         {
-            Page = searchPage ?? 1;
-            if (Page < 1) Page = 1;
+            var queryParams = new Dictionary<string, string?>
+            {
+                { "currentPage", page.ToString() },
+                { "name", SearchModel.Name },
+                { "brand", SearchModel.Brand },
+                { "collectionName", SearchModel.CollectionName },
+                { "isVintage", SearchModel.IsVintage?.ToString() },
+                { "condition", SearchModel.Condition?.ToString() },
+                { "tags", SearchModel.Tags != null && SearchModel.Tags.Any() ? string.Join(",", SearchModel.Tags) : null }
+            };
 
-            SearchModel.Search = search?.Trim() ?? string.Empty;
+            var queryString = string.Join("&", queryParams
+                .Where(kvp => !string.IsNullOrEmpty(kvp.Value))
+                .Select(kvp => $"{Uri.EscapeDataString(kvp.Key)}={Uri.EscapeDataString(kvp.Value!)}"));
 
-            TotalProducts = CountProducts();
-
-            Products = productManager.SearchProducts(SearchModel.Search, null)
-                .Skip((Page - 1) * ITEMS_PER_PAGE)
-                .Take(ITEMS_PER_PAGE)
-                .ToList();
-
-            return null;
+            return $"/Search?{queryString}";
         }
+
     }
 }
