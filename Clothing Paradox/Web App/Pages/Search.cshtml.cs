@@ -39,14 +39,14 @@ namespace Web_App.Pages
             string? collectionName,
             bool? isVintage,
             Condition? condition,
-            string? tags)
+            string[]? tags)
         {
             SearchModel.Name = name;
             SearchModel.Brand = brand;
             SearchModel.CollectionName = collectionName;
             SearchModel.IsVintage = isVintage;
             SearchModel.Condition = condition;
-            SearchModel.Tags = string.IsNullOrEmpty(tags) ? new List<string>() : tags.Split(',').ToList();
+            SearchModel.Tags = tags?.ToList() ?? new List<string>();
 
             Tags = tagManager.GetAllTags();
 
@@ -78,7 +78,6 @@ namespace Web_App.Pages
             return Page();
         }
 
-
         public string GeneratePageUrl(int page)
         {
             var queryParams = new Dictionary<string, string?>
@@ -98,6 +97,5 @@ namespace Web_App.Pages
 
             return $"/Search?{queryString}";
         }
-
     }
 }

@@ -20,11 +20,11 @@
                 </button>
                 <form method="get" asp-page="/Search" class="d-flex mb-0 mx-auto w-50" novalidate>
                     <div class="input-group">
-                        <input type="text" name="search" class="form-control" placeholder="Search products..."
-                               value="@Context.Request.Query["search"]" />
+                        <input type="text" name="name" class="form-control" placeholder="Search..." value="@Context.Request.Query["name"]" />
                         <button type="submit" class="btn btn-primary">Search</button>
                     </div>
                 </form>
+
 
 
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end">

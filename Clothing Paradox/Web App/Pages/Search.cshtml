@@ -37,7 +37,7 @@
                             <option value="@condition" selected="@(Model.SearchModel.Condition == condition ? "true" : "false")">@condition</option>
                         }
                         @*<option value="neverWorn" selected="@(Model.SearchModel.IsVintage = false)">Never worn</option>*@
-                        <option value="New" selected="@((Model.SearchModel.IsVintage = false))">Never worn</option>
+                        @*                         <option value="New" selected="@((Model.SearchModel.IsVintage = false))">Never worn</option>*@
                         <option value="" selected="@((Model.SearchModel.Condition == null).ToString().ToLower())">Any</option>
                     </select>
                 </div>
