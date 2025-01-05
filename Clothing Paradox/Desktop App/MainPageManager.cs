@@ -11,7 +11,6 @@ namespace Desktop_App
     public class MainPageManager
     {
         MainPage MainPage { get; set; }
-        Control activeButton;
 
         private User currentUser;
 
@@ -32,13 +31,6 @@ namespace Desktop_App
                 pnlNav.Height = button.Height;
                 pnlNav.Top = button.Top;
                 pnlNav.Left = button.Left;
-
-                if (activeButton != null && activeButton != button)
-                {
-                    activeButton.ForeColor = Color.FromArgb(40, 47, 57);
-                }
-
-                activeButton = button; 
             }
         }
     }

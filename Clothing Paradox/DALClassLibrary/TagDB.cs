@@ -13,6 +13,7 @@ namespace DALClassLibrary
     {
         private const string ADD_TAG = "INSERT INTO Tags (Name) VALUES (@Name)";
         private const string DELETE_TAG = "DELETE FROM Tags WHERE Id = @Id";
+        private const string UPDATE_TAG = "UPDATE Tags SET Name = @Name WHERE Id = @Id";
         private const string ADD_PRODUCT_TAG  = "INSERT INTO ProductTags (ProductId, TagId) VALUES (@ProductId, @TagId)";
         private const string REMOVE_PRODUCT_TAG = "DELETE FROM ProductTags WHERE ProductId = @ProductId AND TagId = @TagId";
         private const string GET_PRODUCT_TAGS = "SELECT Tags.* FROM Tags INNER JOIN ProductTags ON Tags.Id = ProductTags.TagId WHERE ProductTags.ProductId = @ProductId;";
@@ -49,7 +50,31 @@ namespace DALClassLibrary
 
         public bool UpdateTag(Tag tag)
         {
-            throw new NotImplementedException();
+            bool result = false;
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(UPDATE_TAG))
+                {
+                    OpenConnection();
+
+                    cmd.Parameters.AddWithValue("@Name", tag.Name);
+                    cmd.Parameters.AddWithValue("@Id", tag.Id);
+
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    result = rowsAffected > 0;
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error updating the tag.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return result;
         }
 
         public bool DeleteTag(Tag tag)

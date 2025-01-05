@@ -43,6 +43,7 @@
             BtnMaximize = new Button();
             MainPanel = new CuoreUI.Controls.cuiBorder();
             TopBarPanel = new CuoreUI.Controls.cuiBorder();
+            TagsBtn = new Button();
             WholeSideBarPanel.SuspendLayout();
             panel1.SuspendLayout();
             ProfilePanel.SuspendLayout();
@@ -53,6 +54,7 @@
             // WholeSideBarPanel
             // 
             WholeSideBarPanel.BackColor = Color.FromArgb(41, 41, 41);
+            WholeSideBarPanel.Controls.Add(TagsBtn);
             WholeSideBarPanel.Controls.Add(panel1);
             WholeSideBarPanel.Controls.Add(DashboardBtn);
             WholeSideBarPanel.Controls.Add(BtnProducts);
@@ -269,6 +271,24 @@
             TopBarPanel.MouseDown += TopBarPanel_MouseDown;
             TopBarPanel.MouseMove += TopBarPanel_MouseMove;
             // 
+            // TagsBtn
+            // 
+            TagsBtn.Dock = DockStyle.Top;
+            TagsBtn.FlatAppearance.BorderSize = 0;
+            TagsBtn.FlatStyle = FlatStyle.Flat;
+            TagsBtn.Font = new Font("Century Gothic", 12F);
+            TagsBtn.ForeColor = Color.White;
+            TagsBtn.Image = Properties.Resources.icons8_tag_50;
+            TagsBtn.Location = new Point(0, 351);
+            TagsBtn.Name = "TagsBtn";
+            TagsBtn.Size = new Size(200, 57);
+            TagsBtn.TabIndex = 12;
+            TagsBtn.Text = "Tags";
+            TagsBtn.TextAlign = ContentAlignment.MiddleLeft;
+            TagsBtn.TextImageRelation = TextImageRelation.ImageBeforeText;
+            TagsBtn.UseVisualStyleBackColor = true;
+            TagsBtn.Click += TagsBtn_Click;
+            // 
             // MainPage
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
@@ -311,5 +331,6 @@
         private Button DashboardBtn;
         private Panel panel1;
         private Button LogOutBtn;
+        private Button TagsBtn;
     }
 }

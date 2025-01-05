@@ -36,6 +36,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Update="Tags\TagsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Templates\TemplateForm.cs">
       <SubType>Form</SubType>
     </Compile>

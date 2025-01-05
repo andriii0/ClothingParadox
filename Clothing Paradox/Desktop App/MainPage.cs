@@ -13,6 +13,7 @@ using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
 using Desktop_App.Dashboards;
 using Desktop_App.Products;
+using Desktop_App.Templates;
 using Desktop_App.Users;
 
 
@@ -34,7 +35,7 @@ namespace Desktop_App
         private LoginForm loginForm;
         private UsersForm usersForm;
         private ProductsForm productsForm;
-        
+
         public MainPage(User currentUser, UserManager userManager, LoginForm loginForm, ProductManager productManager, TagManager tagManager, DiscountManager discountManager)
         {
             InitializeComponent();
@@ -160,14 +161,14 @@ namespace Desktop_App
 
         private void GoBackFromProductInfo()
         {
-            if (productsForm == null) 
+            if (productsForm == null)
             {
                 productsForm = new ProductsForm(productManager, tagManager);
                 productsForm.ProductSelected += OnProductSelected;
                 productsForm.CreateProduct += CreateProduct;
             }
             productsForm.LoadPage(null);
-            buttonDesigner.ButtonDesign(productsForm, PnlNav, BtnUsers); 
+            buttonDesigner.ButtonDesign(productsForm, PnlNav, BtnUsers);
         }
 
 
@@ -201,6 +202,13 @@ namespace Desktop_App
             loginForm.Show();
             currentUser = null;
             LoggedOut?.Invoke();
+        }
+
+        private void TagsBtn_Click(object sender, EventArgs e)
+        {
+            TagsForm tagsForm = new TagsForm(tagManager);
+
+            buttonDesigner.ButtonDesign(tagsForm, PnlNav, TagsBtn);
         }
     }
 }
