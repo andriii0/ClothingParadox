@@ -68,17 +68,21 @@
                     productCard.className = 'col';
 
                     let priceContent;
-                    if (product.discountPrice) {
+
+                    if (product.discount !== null && product.GetPriceWithDiscount !== undefined) {
+                        const discountedPrice = product.GetPriceWithDiscount;
                         priceContent = `
                             <span style="text-decoration: line-through; color: gray;">
-                                $${product.price.toFixed(2)}
+                                $${(product.price || 0).toFixed(2)}
                             </span>
-                            <strong style="font-size: 1.2em; color: red;">
-                                $${product.discountPrice.toFixed(2)}
+                            <strong style="font-size: 1.2em; color: red; margin-left: 8px;">
+                                $${discountedPrice.toFixed(2)}
                             </strong>`;
                     } else {
-                        priceContent = `<strong class="product-price">$${product.price.toFixed(2)}</strong>`;
+                        priceContent = `<strong class="product-price">$${(product.price || 0).toFixed(2)}</strong>`;
                     }
+
+
 
                     productCard.innerHTML = `
                         <div class="card h-100 product-card">

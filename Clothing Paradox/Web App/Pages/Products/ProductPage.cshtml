@@ -91,7 +91,7 @@
             <form method="post" asp-page-handler="AddToCart" onclick="triggerCartAnimation(event)" novalidate>
                 <input type="hidden" name="productId" value="@Model.productModel.Id" />
                 <label for="quantity">Quantity:</label>
-                <input type="number" name="SelectedQuantity" id="quantity" value="1" min="1" class="form-control" />
+                <input type="number" name="SelectedQuantity" id="quantity" value="1" min="1" class="quantity-control" />
                 <button type="submit" id="add-to-cart-btn" class="btn btn-primary mt-3">Add to Cart</button>
             </form>
             

@@ -204,7 +204,7 @@ body {
     padding: 10px 15px;
     border-top: 1px solid #ddd;
 }
-.form-control {
+.quantity-control {
     border-radius: 8px;
     border: 1px solid #ddd;
     padding: 12px;
@@ -212,10 +212,19 @@ body {
     transition: all 0.3s ease-in-out;
 }
 
-.form-control:focus {
+.quantity-control:focus {
     border-color: #6c63ff;
     box-shadow: 0 0 8px rgba(108, 99, 255, 0.5);
     outline: none;
+}
+
+#add-to-cart-btn {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 12px;
+    width: 150px;
+    display: block; /* Ensure the button is block-level */
+    width: 100%; /* Make it take full width of the container if needed */
 }
 
 .tag-badge {

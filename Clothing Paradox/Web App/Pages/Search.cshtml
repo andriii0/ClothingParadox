@@ -79,18 +79,35 @@
             <p>@Model.TotalProductsCount products found</p>
 
             <div class="row">
-                @foreach (var product in Model.Products)
+                @if (Model.Products.Any())
                 {
-                    <div class="col-md-4 mb-3">
-                        <div class="card">
-                            <img src="@product.Images.FirstOrDefault()" class="card-img-top" alt="@product.Name">
-                            <div class="card-body">
-                                <h5 class="card-title">@product.Name</h5>
-                                <p class="card-text">$@product.Price</p>
-                                <a asp-page="/Products/ProductPage" asp-route-productId="@product.Id" class="btn btn-primary">View Details</a>
+                    @foreach (var product in Model.Products)
+                    {
+                        <div class="col-md-4 mb-3">
+                            <div class="card">
+                                <img src="@product.Images.FirstOrDefault()" class="card-img-top" alt="@product.Name">
+                                <div class="card-body">
+                                    <h5 class="card-title">@product.Name</h5>
+                                    <p class="card-text">
+                                        @if (product.discount != null)
+                                        {
+                                            <span style="text-decoration: line-through; color: grey;">$@product.Price</span>
+                                            <strong style="margin-left: 10px;">$@product.GetPriceWithDiscount()</strong>
+                                        }
+                                        else
+                                        {
+                                            <strong>$@product.Price</strong>
+                                        }
+                                    </p>
+                                    <a asp-page="/Products/ProductPage" asp-route-productId="@product.Id" class="btn btn-primary">View Details</a>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    }
+                }
+                else
+                {
+                    <p>No products found.</p>
                 }
             </div>
             <nav>

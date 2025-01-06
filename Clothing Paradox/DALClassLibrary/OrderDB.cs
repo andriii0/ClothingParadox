@@ -277,13 +277,17 @@ namespace DALClassLibrary
 
                     var product = productDal.GetProductInfo(productId);
 
+                    decimal discountAmount = product.discount != null
+                        ? product.Price - product.GetPriceWithDiscount()
+                        : 0;
+
                     cmd.Parameters.AddWithValue("@OrderId", orderId);
                     cmd.Parameters.AddWithValue("@ProductId", productId);
                     cmd.Parameters.AddWithValue("@Quantity", quantity);
                     cmd.Parameters.AddWithValue("@ProductName", product.Name);
                     cmd.Parameters.AddWithValue("@ProductSize", product.Size);
                     cmd.Parameters.AddWithValue("@Price", product.GetPriceWithDiscount());
-                    cmd.Parameters.AddWithValue("@Discount", product.discount != null ? product.discount.Value : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Discount", discountAmount > 0 ? discountAmount : DBNull.Value);
 
                     cmd.ExecuteNonQuery();
                 }
