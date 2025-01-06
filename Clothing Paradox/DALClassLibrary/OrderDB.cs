@@ -110,6 +110,7 @@ namespace DALClassLibrary
                         AddOrderProduct(orderId, productEntry.Key.Id, productEntry.Value);
 
                         productEntry.Key.AmountInStock -= productEntry.Value;
+                        productEntry.Key.SalesCount += productEntry.Value;
 
                         productDal.UpdateProduct(productEntry.Key);
                     }

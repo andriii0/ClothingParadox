@@ -25,7 +25,7 @@ namespace TestProject
         {
             fakeProductDB = new FakeProductDB();
             fakeDiscountDB = new FakeDiscountDB();
-            var discountStrategyFactory = new DiscountStrategyFactory();
+            var discountStrategyFactory = new DiscountStrategyPicker();
             discountManager = new DiscountManager(fakeDiscountDB, discountStrategyFactory);
             productManager = new ProductManager(fakeProductDB, discountManager);
         }

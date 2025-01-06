@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace BLLClassLibrary.Strategies
 {
-    public class DiscountStrategyFactory
+    public class DiscountStrategyPicker
     {
         public IDiscountStrategy? GetStrategy(Discount discount)
         {

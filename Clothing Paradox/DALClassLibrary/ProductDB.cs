@@ -50,10 +50,10 @@ namespace DAL
                     INNER JOIN Tags T2 ON PT2.TagId = T2.Id 
                     WHERE PT2.ProductId = P.Id AND T2.Name IN (SELECT value FROM STRING_SPLIT(@Tags, ','))
                 ) = (SELECT COUNT(value) FROM STRING_SPLIT(@Tags, ',')))
-            ORDER BY P.Id
+            ORDER BY P.Id DESC -- Сортировка только по ID в порядке убывания
             OFFSET ISNULL(@Skip, 0) ROWS FETCH NEXT ISNULL(@Take, 10) ROWS ONLY;
-
         ";
+
 
         private const string PRODUCT_EXISTS = @"
             SELECT COUNT(*)

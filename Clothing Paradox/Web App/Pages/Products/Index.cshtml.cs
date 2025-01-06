@@ -4,19 +4,25 @@ using DAL;
 using System.Collections.Generic;
 using BLLClassLibrary.Managers;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging.Abstractions;
 using Web_App.ViewModels;
 
 namespace Web_App.Pages.Products
 {
     public class IndexModel : PageModel
     {
-        private readonly ProductManager productManager;
+        private const int RECOMMENDED_PRODUCTS = 8;
+
+        private ProductManager productManager;
+        private TagManager tagManager;
 
         public List<CategoryViewModel> TopCategories { get; private set; }
+        public List<Product> RecommendedProducts { get; private set; }
 
-        public IndexModel(ProductManager productManager)
+        public IndexModel(ProductManager productManager, TagManager tagManager)
         {
             this.productManager = productManager;
+            this.tagManager = tagManager;
 
             TopCategories = new List<CategoryViewModel>
             {
@@ -33,7 +39,30 @@ namespace Web_App.Pages.Products
 
         public void OnGet()
         {
+            List<int> viewedProductTagIds = HttpContext.Session.GetViewedProductTags();
+            List<int> viewedProductIds = HttpContext.Session.GetViewedProductIds();
+
+            if (viewedProductTagIds != null && viewedProductTagIds.Any())
+            {
+                var recommendedProductIds = tagManager.GetProductIdsByTags(viewedProductTagIds);
+
+                RecommendedProducts = recommendedProductIds
+                    .Where(productId => !viewedProductIds.Contains(productId))
+                    .OrderBy(_ => Guid.NewGuid()) 
+                    .Take(RECOMMENDED_PRODUCTS)
+                    .Select(productId => productManager.GetProductInfo(productId))
+                    .Where(product => product != null)
+                    .ToList();
+            }
+            else
+            {
+                RecommendedProducts = productManager
+                    .SearchProductsPaged("", null, null, true, null, null, 0, RECOMMENDED_PRODUCTS); 
+            }
         }
+
+
+
 
         public JsonResult OnGetLazyLoadProducts(string? search, int skip, int take)
         {

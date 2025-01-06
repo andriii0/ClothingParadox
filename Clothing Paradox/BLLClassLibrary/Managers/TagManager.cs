@@ -53,5 +53,10 @@ namespace BLLClassLibrary.Managers
         {
             return tagDAL.IsTagAssignedToProduct(productId, tagId);
         }
+
+        public List<int> GetProductIdsByTags(List<int> tagIds)
+        {
+            return tagDAL.GetProductIdsByTags(tagIds);
+        }
     }
 }

@@ -17,7 +17,7 @@ namespace InsertDBConsole
         private static readonly ITagDAL TagDal = new TagDB();
         private static readonly IProductImageDAL imageDal = new ProductImageDB();
         private static readonly TagManager TagManager = new TagManager(TagDal);
-        private static readonly DiscountStrategyFactory discountStrategyFactory = new DiscountStrategyFactory();
+        private static readonly DiscountStrategyPicker discountStrategyFactory = new DiscountStrategyPicker();
         private static readonly IDiscountDAL discountDal = new DiscountDB();
         private static readonly DiscountManager discountManager = new DiscountManager(discountDal, discountStrategyFactory);
         private static readonly IProductDAL productDal = new ProductDB(TagDal, imageDal);

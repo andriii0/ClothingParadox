@@ -32,6 +32,10 @@ namespace Web_App.Pages.Products
             try
             {
                 product = productManager.GetProductInfo((int)productId);
+
+                var productTagIds = product.Tags.Select(tag => tag.Id).ToList();
+                HttpContext.Session.AddViewedProductTags(productTagIds);
+                HttpContext.Session.AddViewedProductId(product.Id);
             }
             catch (Exception e)
             {

@@ -19,6 +19,7 @@ namespace DALClassLibrary
         private const string GET_PRODUCT_TAGS = "SELECT Tags.* FROM Tags INNER JOIN ProductTags ON Tags.Id = ProductTags.TagId WHERE ProductTags.ProductId = @ProductId;";
         private const string GET_ALL_TAGS = "SELECT * FROM Tags;";
         private const string IS_TAG_ASSIGNED_TO_PRODUCT = "SELECT COUNT(*) FROM ProductTags WHERE ProductId = @ProductId AND TagId = @TagId";
+        private const string GET_PRODUCT_IDS_BY_TAGS = "SELECT DISTINCT ProductId FROM ProductTags WHERE TagId IN (@TagIds)";
 
         public bool AddTag(Tag tag)
         {
@@ -257,6 +258,44 @@ namespace DALClassLibrary
             }
 
             return isAssigned;
+        }
+        public List<int> GetProductIdsByTags(List<int> tagIds)
+        {
+            if (tagIds == null || tagIds.Count == 0)
+            {
+                throw new ArgumentException("Tag IDs cannot be null or empty.", nameof(tagIds));
+            }
+
+            List<int> productIds = new List<int>();
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(GET_PRODUCT_IDS_BY_TAGS))
+                {
+                    OpenConnection();
+
+                    string tagIdsParameter = string.Join(",", tagIds);
+                    cmd.CommandText = cmd.CommandText.Replace("@TagIds", tagIdsParameter);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            productIds.Add((int)reader["ProductId"]);
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Error fetching product IDs by tags.", ex);
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return productIds;
         }
     }
 }

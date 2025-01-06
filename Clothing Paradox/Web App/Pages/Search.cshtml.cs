@@ -49,7 +49,7 @@ namespace Web_App.Pages
             SearchModel.Name = name;
             SearchModel.Brand = brand;
             SearchModel.CollectionName = collectionName;
-            SearchModel.IncludeVintage = includeVintage ?? false;
+            SearchModel.IncludeVintage = includeVintage ?? true;
             SearchModel.Condition = condition;
             SearchModel.Tags = tags?.ToList() ?? new List<string>();
 
@@ -64,7 +64,10 @@ namespace Web_App.Pages
                 Tags.Where(t => SearchModel.Tags.Contains(t.Name)).ToList()
             );
 
-            int totalPages = (int)Math.Ceiling((double)TotalProductsCount / PageSize);
+            int totalPages = TotalProductsCount > 0
+                ? (int)Math.Ceiling((double)TotalProductsCount / PageSize)
+                : 1;
+
             this.currentPage = Math.Clamp(currentPage ?? 1, 1, totalPages);
 
             int skip = (this.currentPage - 1) * PageSize;

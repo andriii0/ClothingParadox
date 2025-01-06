@@ -51,15 +51,15 @@
                                 </p>
                                 <p class="card-text" style="font-size: 0.85rem;">Quantity: @cartItem.Quantity</p>
                                 <div class="d-flex justify-content-center align-items-center gap-2 mt-2">
-                                    <form method="post" asp-page-handler="DecreaseQuantity" class="d-inline">
+                                    <form method="post" asp-page-handler="DecreaseQuantity" class="d-inline" novalidate>
                                         <input type="hidden" name="ProductId" value="@product.Id" />
                                         <button type="submit" class="btn btn-sm btn-secondary">-</button>
                                     </form>
-                                    <form method="post" asp-page-handler="IncreaseQuantity" class="d-inline">
+                                    <form method="post" asp-page-handler="IncreaseQuantity" class="d-inline" novalidate>
                                         <input type="hidden" name="ProductId" value="@product.Id" />
                                         <button type="submit" class="btn btn-sm btn-secondary">+</button>
                                     </form>
-                                    <form method="post" asp-page-handler="RemoveItem" class="d-inline">
+                                    <form method="post" asp-page-handler="RemoveItem" class="d-inline" novalidate>
                                         <input type="hidden" name="ProductId" value="@product.Id" />
                                         <button type="submit" class="btn btn-sm btn-danger">Remove</button>
                                     </form>

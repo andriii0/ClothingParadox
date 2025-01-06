@@ -20,7 +20,7 @@ namespace Desktop_App
 
             ITagDAL tagDal = new TagDB();
             IProductImageDAL imageDal = new ProductImageDB();
-            DiscountStrategyFactory discountStrategyFactory = new DiscountStrategyFactory();
+            DiscountStrategyPicker discountStrategyFactory = new DiscountStrategyPicker();
             IDiscountDAL discountDal = new DiscountDB();
             DiscountManager discountManager = new DiscountManager(discountDal, discountStrategyFactory);
             IProductDAL productDal = new ProductDB(tagDal, imageDal, discountDal);

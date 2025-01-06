@@ -22,7 +22,7 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
-builder.Services.AddTransient<DiscountStrategyFactory>();
+builder.Services.AddTransient<DiscountStrategyPicker>();
 builder.Services.AddTransient<IDiscountDAL, DiscountDB>();
 builder.Services.AddTransient<DiscountManager>();
 builder.Services.AddTransient<ITagDAL, TagDB>();

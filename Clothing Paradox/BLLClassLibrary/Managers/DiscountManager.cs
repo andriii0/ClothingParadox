@@ -13,14 +13,14 @@ namespace BLLClassLibrary.Managers
     public class DiscountManager
     {
         private IDiscountDAL discountDAL;
-        private DiscountStrategyFactory discountStrategyFactory;
+        private DiscountStrategyPicker discountStrategyFactory;
 
         private const int LOW_STOCK = 10;
         private const int LOW_STOCK_DISCOUNT = 10; //%
         private const int LOW_POPULARITY_THRESHOLD = 5;
         private const int LOW_POPULARITY_DISCOUNT = 15; //%
 
-        public DiscountManager(IDiscountDAL discountDAL, DiscountStrategyFactory discountStrategyFactory)
+        public DiscountManager(IDiscountDAL discountDAL, DiscountStrategyPicker discountStrategyFactory)
         {
             this.discountDAL = discountDAL;
             this.discountStrategyFactory = discountStrategyFactory;
