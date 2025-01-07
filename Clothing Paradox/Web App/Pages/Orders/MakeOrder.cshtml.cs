@@ -1,6 +1,7 @@
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
@@ -10,6 +11,7 @@ using Web_App.Helpers;
 
 namespace Web_App.Pages.Orders
 {
+    [Authorize]
     public class MakeOrderModel : PageModel
     {
         private UserManager userManager;

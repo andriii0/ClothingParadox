@@ -49,6 +49,11 @@ namespace Web_App.Pages.Products
 
         public IActionResult OnPostAddToCart(int? productId)
         {
+            if (!User.Identity.IsAuthenticated)
+            {
+                return RedirectToPage("/Account/Login", new { errorMsg = "Please, log in before using cart." });
+            }
+
             try
             {
                 product = productManager.GetProductInfo((int)productId);

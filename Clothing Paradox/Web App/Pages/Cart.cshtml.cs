@@ -1,5 +1,6 @@
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Managers;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Web_App.DTO;
@@ -7,6 +8,7 @@ using Web_App.Helpers;
 
 namespace Web_App.Pages
 {
+    [Authorize]
     public class CartModel : PageModel
     {
         private ProductManager productManager;

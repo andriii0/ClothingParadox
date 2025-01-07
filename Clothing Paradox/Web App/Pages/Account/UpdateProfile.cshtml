@@ -14,19 +14,6 @@
         <div class="col-md-6 d-flex flex-column justify-content-center">
             <h2 class="text-center mb-4">Update Your Profile</h2>
 
-            @if (!ModelState.IsValid)
-            {
-                <div class="alert alert-danger fade show mb-4 p-3 rounded" role="alert" style="background-color: #ffe6e6; border: 1px solid #ffcccc; color: #cc0000;">
-                    <strong>Error:</strong>
-                    <ul class="mb-0">
-                        @foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
-                        {
-                            <li>@error.ErrorMessage</li>
-                        }
-                    </ul>
-                </div>
-            }
-
             <form method="post" class="profile-update-form" novalidate>
                 <div class="mb-3">
                     <label asp-for="ProfileFormModel.Name" class="form-label">Name <span class="text-danger">*</span></label>
@@ -92,6 +79,19 @@
                     <label for="ConfirmNewPassword" class="form-label">Confirm New Password</label>
                     <input type="password" id="ConfirmNewPassword" name="ConfirmNewPassword" class="form-control"/>
                 </div>
+                
+                @if (!ModelState.IsValid)
+                {
+                    <div class="alert alert-danger fade show mb-4 p-3 rounded" role="alert" style="background-color: #ffe6e6; border: 1px solid #ffcccc; color: #cc0000;">
+                        <strong>Error:</strong>
+                        <ul class="mb-0">
+                            @foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <li>@error.ErrorMessage</li>
+                            }
+                        </ul>
+                    </div>
+                }
 
                 <button type="submit" class="btn btn-primary w-100">Update</button>
             </form>

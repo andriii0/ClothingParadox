@@ -4,10 +4,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Web_App.DTO;
 
 namespace Web_App.Pages.Account
 {
+    [Authorize]
     public class UpdateProfileModel : PageModel
     {
         private readonly UserManager userManager;
@@ -23,12 +25,14 @@ namespace Web_App.Pages.Account
         [Compare("NewPassword", ErrorMessage = "Passwords do not match.")]
         public string? ConfirmNewPassword { get; set; }
 
+        private User user;
+
         public UpdateProfileModel(UserManager userManager)
         {
             this.userManager = userManager;
         }
 
-        private User? GetUserByCookie()
+        private User GetUserByCookie()
         {
             int id;
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
@@ -41,29 +45,22 @@ namespace Web_App.Pages.Account
 
         public IActionResult OnGet()
         {
-            User? user = GetUserByCookie();
-            if (user == null)
+            try
+            {
+                user = GetUserByCookie();
+
+                ProfileFormModel = new ProfileFormModel(user);
+                return Page();
+            }
+            catch (NullReferenceException e)
             {
                 return RedirectToPage("/Account/Login");
             }
-
-            ProfileFormModel = new ProfileFormModel(user);
-            return Page();
         }
 
         public IActionResult OnPost()
         {
-            if (!ModelState.IsValid)
-            {
-                return Page();
-            }
-
-            User? user = GetUserByCookie();
-            if (user == null)
-            {
-                ModelState.AddModelError(string.Empty, "User not found.");
-                return RedirectToPage("/Account/Login");
-            }
+            user = GetUserByCookie();
 
             user.Name = ProfileFormModel.Name;
             user.Email = ProfileFormModel.Email;
@@ -86,10 +83,10 @@ namespace Web_App.Pages.Account
             }
             else
             {
-                isUpdated = userManager.UpdateUser(user);
+                isUpdated = userManager.UpdateUser(user, CurrentPassword);
                 if (!isUpdated)
                 {
-                    ModelState.AddModelError(string.Empty, "Failed to update profile.");
+                    ModelState.AddModelError(string.Empty, "Failed to update profile. Current password may be incorrect");
                     return Page();
                 }
             }

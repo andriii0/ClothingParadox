@@ -48,6 +48,7 @@ namespace BLLClassLibrary.Managers
                 Discount? discount = GetDiscountByProductId(product.Id);
                 CreateLowStockDiscount(product); // low stock discount
                 CreateLowPopularityDiscount(product);
+                CreateHolidayDiscount(product);
                 RemoveInvalidDiscounts(product);
 
                 IDiscountStrategy? strategy = discountStrategyFactory.GetStrategy(discount);
@@ -90,17 +91,85 @@ namespace BLLClassLibrary.Managers
 
         public void CreateLowPopularityDiscount(Product product)
         {
-            if (product.SalesCount < LOW_POPULARITY_THRESHOLD && GetDiscountByProductId(product.Id) == null)
+            if (product.SalesCount < 5 && GetDiscountByProductId(product.Id) == null)
             {
+                decimal fixedDiscount = CalculateFixedDiscount(product.Price);
+
                 Discount lowPopularityDiscount = new Discount(
                     0,
                     "Low Popularity Discount",
-                    LOW_POPULARITY_DISCOUNT,
-                    true,
+                    fixedDiscount,
+                    false, // Fixed discount
                     product.Id
                 );
 
                 CreateDiscount(lowPopularityDiscount);
+            }
+        }
+
+        private decimal CalculateFixedDiscount(decimal price)
+        {
+            if (price > 150)
+            {
+                return 25;
+            }
+            else if (price > 100)
+            {
+                return 15;
+            }
+            else if (price > 80)
+            {
+                return 10;
+            }
+            else if (price > 20)
+            {
+                return 5;
+            }
+            else if (price > 10)
+            {
+                return 2;
+            }
+
+            return 0;
+        }
+
+        public void CreateHolidayDiscount(Product product)
+        {
+            var holidayDiscounts = new Dictionary<string, (DateOnly Start, DateOnly End, decimal DiscountPercentage)>
+            {
+                {
+                    "New Year Discount",
+                    (new DateOnly(DateTime.Now.Year, 12, 25), new DateOnly(DateTime.Now.Year + 1, 1, 5), 20m)
+                },
+                {
+                    "Valentine's Day Discount",
+                    (new DateOnly(DateTime.Now.Year, 2, 10), new DateOnly(DateTime.Now.Year, 2, 15), 15m)
+                },
+                {
+                    "Black Friday Discount",
+                    (new DateOnly(DateTime.Now.Year, 11, 24), new DateOnly(DateTime.Now.Year, 11, 27), 25m)
+                }
+            };
+
+            var today = DateOnly.FromDateTime(DateTime.Now);
+
+            foreach (var holiday in holidayDiscounts)
+            {
+                if (today >= holiday.Value.Start && today <= holiday.Value.End)
+                {
+                    if (GetDiscountByProductId(product.Id) == null)
+                    {
+                        Discount holidayDiscount = new Discount(
+                            0,
+                            holiday.Key,
+                            holiday.Value.DiscountPercentage,
+                            true,
+                            product.Id
+                        );
+
+                        CreateDiscount(holidayDiscount);
+                    }
+                }
             }
         }
 
@@ -114,13 +183,40 @@ namespace BLLClassLibrary.Managers
                 {
                     DeleteDiscount(discount.Id);
                 }
-
-                if (discount.Name == "Low Popularity Discount" && product.SalesCount >= LOW_POPULARITY_THRESHOLD)
+                else if (discount.Name == "Low Popularity Discount" && product.SalesCount >= 5)
                 {
                     DeleteDiscount(discount.Id);
                 }
-            }
+                else
+                {
+                    var holidayDiscounts = new Dictionary<string, (DateOnly Start, DateOnly End)>
+                    {
+                        {
+                            "New Year Discount",
+                            (new DateOnly(DateTime.Now.Year, 12, 25), new DateOnly(DateTime.Now.Year + 1, 1, 5))
+                        },
+                        {
+                            "Valentine's Day Discount",
+                            (new DateOnly(DateTime.Now.Year, 2, 10), new DateOnly(DateTime.Now.Year, 2, 15))
+                        },
+                        {
+                            "Black Friday Discount",
+                            (new DateOnly(DateTime.Now.Year, 11, 24), new DateOnly(DateTime.Now.Year, 11, 27))
+                        }
+                    };
 
+                    if (holidayDiscounts.ContainsKey(discount.Name))
+                    {
+                        var holidayPeriod = holidayDiscounts[discount.Name];
+                        var today = DateOnly.FromDateTime(DateTime.Now);
+
+                        if (today > holidayPeriod.End)
+                        {
+                            DeleteDiscount(discount.Id);
+                        }
+                    }
+                }
+            }
         }
     }
 }

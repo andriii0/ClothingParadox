@@ -1,6 +1,7 @@
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Managers;
 using DALClassLibrary;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
@@ -8,6 +9,7 @@ using Web_App.DTO;
 
 namespace Web_App.Pages.Account
 {
+    [Authorize]
     public class MyOrdersModel : PageModel
     {
         private OrderManager orderManager;
@@ -25,15 +27,15 @@ namespace Web_App.Pages.Account
         {
             try
             {
-                var user = GetUserByCookie();
-                if (user == null)
-                {
-                    return RedirectToPage("/Account/Login");
-                }
-
+                User user = GetUserByCookie();
                 Orders = user.orders;
 
                 return Page();
+            }
+            catch (NullReferenceException e)
+            {
+                return RedirectToPage("/Account/Login",
+                    new { errorMsg = "You should be logged in to check your orders!." });
             }
             catch (Exception ex)
             {
