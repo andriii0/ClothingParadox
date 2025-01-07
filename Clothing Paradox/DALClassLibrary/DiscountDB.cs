@@ -182,5 +182,39 @@ namespace DALClassLibrary
 
             return discount;
         }
+        public List<Discount> GetDiscountsByProductId(int productId)
+        {
+            var discounts = new List<Discount>();
+
+            try
+            {
+                using (SqlCommand cmd = GetCommand(GET_DISCOUNT_BY_PRODUCT_ID))
+                {
+                    OpenConnection();
+                    cmd.Parameters.AddWithValue("@ProductID", productId);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            discounts.Add(new Discount(
+                                (int)reader["Id"],
+                                reader["Name"].ToString(),
+                                (decimal)reader["Value"],
+                                (bool)reader["IsPercentage"],
+                                productId
+                            ));
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                CloseConnection();
+            }
+
+            return discounts;
+        }
+
     }
 }

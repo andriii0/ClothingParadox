@@ -98,8 +98,7 @@
             @if (User.IsInRole("Admin") || User.IsInRole("SalesManager"))
             {
                 <div class="mt-3">
-                    <form method="get" asp-page="/Admin/ManageProductDiscount">
-                        <input type="hidden" name="productId" value="@Model.productModel.Id" />
+                    <form method="get" asp-page="/Admin/ManageProductDiscount" asp-route-productId="Model.productModel.Id" novalidate>
                         <button type="submit" class="btn btn-warning">
                             Manage Discounts
                         </button>
@@ -113,8 +112,4 @@
 else
 {
     <p class="text-danger">Product not found.</p>
-}
-
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
 }

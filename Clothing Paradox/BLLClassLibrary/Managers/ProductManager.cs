@@ -51,6 +51,13 @@ namespace BLLClassLibrary.Managers
         {
             List <Product> products = productDAL.GetAllProducts();
 
+            return products;
+        }
+
+        public List<Product> SearchProductsPaged(string search, bool? isVintage, int skip, int take)
+        {
+            List<Product> products = productDAL.SearchProductsPaged(search, isVintage, skip, take);
+
             foreach (Product product in products)
             {
                 ApplyDiscountToProduct(product);
@@ -59,16 +66,13 @@ namespace BLLClassLibrary.Managers
             return products;
         }
 
-        public List<Product> SearchProductsPaged(string search, bool? isVintage, int skip, int take)
-        {
-            List<Product> products = productDAL.SearchProductsPaged(search, isVintage, skip, take);
-
-            return products;
-        }
-
         public List<Product> SearchProductsPaged(string? name, string? brand, string? collectionName, bool? includeVintage, Condition? condition, List<Tag>? tags, int skip, int take)
         {
             List<Product> products = productDAL.SearchProductsPaged(name, brand, collectionName, includeVintage, condition, tags, skip, take);
+            foreach (Product product in products)
+            {
+                ApplyDiscountToProduct(product);
+            }
 
             return products;
         }

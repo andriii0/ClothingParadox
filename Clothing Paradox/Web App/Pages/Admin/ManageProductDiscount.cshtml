@@ -1,4 +1,55 @@
-﻿@page
+﻿@page "{productId:int}"
 @model Web_App.Pages.Admin.ManageProductDiscountModel
 @{
+    ViewData["Title"] = "Manage Product Discounts";
 }
+
+<h1>Manage Discounts for @Model.product?.Name</h1>
+
+@if (Model.product?.discount != null)
+{
+    <div>
+        <h3>Current Discount</h3>
+        <p><strong>Name:</strong> @Model.product.discount.Name</p>
+        <p><strong>Value:</strong> @Model.product.discount.Value @if (Model.product.discount.IsPercentage)
+            {
+                <span>%</span>
+            }</p>
+
+        <form method="post" asp-page-handler="DeleteDiscount" novalidate>
+            <input type="hidden" name="discountId" value="@Model.product.discount.Id" />
+            <button type="submit" class="btn btn-danger">Delete Discount</button>
+        </form>
+    </div>
+}
+else
+{
+    <h2>Create a New Discount</h2>
+    <form method="post" asp-page-handler="CreateDiscount" novalidate>
+        <div class="form-group">
+            <label for="discountName">Discount Name</label>
+            <input type="text" id="discountName" name="discountName" class="form-control" required/>
+        </div>
+
+        <div class="form-group">
+            <label for="discountValue">Discount Value</label>
+            <input type="number" id="discountValue" name="discountValue" class="form-control" step="0.01" required/>
+        </div>
+
+        <div class="form-group">
+            <label>Discount Type</label>
+            <div>
+                <input type="radio" id="percentage" name="isPercentage" value="true" checked/>
+                <label for="percentage">Percentage</label>
+            </div>
+            <div>
+                <input type="radio" id="fixed" name="isPercentage" value="false"/>
+                <label for="fixed">Fixed Amount</label>
+            </div>
+        </div>
+
+        <input type="hidden" name="productId" value="@Model.product?.Id"/>
+        <button type="submit" class="btn btn-primary">Create Discount</button>
+    </form>
+}
+<a asp-page="/Products/ProductPage" asp-route-productId="product.Id" class="btn btn-secondary">Back to Product</a>

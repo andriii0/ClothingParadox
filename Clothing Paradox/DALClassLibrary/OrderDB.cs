@@ -34,8 +34,8 @@ namespace DALClassLibrary
         ";
 
         private const string ADD_ORDER_PRODUCT = @"
-            INSERT INTO OrderProducts (OrderId, ProductId, Quantity, ProductName, ProductSize, Price, Discount) 
-            VALUES (@OrderId, @ProductId, @Quantity, @ProductName, @ProductSize, @Price, @Discount);
+            INSERT INTO OrderProducts (OrderId, ProductId, Quantity, ProductName, ProductSize, Price, DiscountId) 
+            VALUES (@OrderId, @ProductId, @Quantity, @ProductName, @ProductSize, @Price, @DiscountId);
         ";
         private const string DELETE_ORDER_PRODUCTS_BY_ORDER = @"
             DELETE FROM OrderProducts 
@@ -278,9 +278,6 @@ namespace DALClassLibrary
 
                     var product = productDal.GetProductInfo(productId);
 
-                    decimal discountAmount = product.discount != null
-                        ? product.Price - product.GetPriceWithDiscount()
-                        : 0;
 
                     cmd.Parameters.AddWithValue("@OrderId", orderId);
                     cmd.Parameters.AddWithValue("@ProductId", productId);
@@ -288,7 +285,7 @@ namespace DALClassLibrary
                     cmd.Parameters.AddWithValue("@ProductName", product.Name);
                     cmd.Parameters.AddWithValue("@ProductSize", product.Size);
                     cmd.Parameters.AddWithValue("@Price", product.GetPriceWithDiscount());
-                    cmd.Parameters.AddWithValue("@Discount", discountAmount > 0 ? discountAmount : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@DiscountId", product.discount != null ? product.discount.Id : DBNull.Value);
 
                     cmd.ExecuteNonQuery();
                 }

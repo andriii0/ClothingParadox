@@ -15,5 +15,6 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         List<Discount> GetAllDiscounts();
         Discount? GetDiscountById(int id);
         Discount? GetDiscountByProductId(int productId);
+        List<Discount> GetDiscountsByProductId(int productId);
     }
 }
