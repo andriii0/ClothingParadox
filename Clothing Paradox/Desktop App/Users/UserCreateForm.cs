@@ -57,52 +57,66 @@ namespace Desktop_App.Users
 
         private bool CreateUser()
         {
-            if (!userManager.ValidateEmail(EmailTxtBox.Text))
+            try
             {
-                MessageBox.Show("Please enter a valid email address.");
+                if (!userManager.ValidateEmail(EmailTxtBox.Text))
+                {
+                    MessageBox.Show("Please enter a valid email address.");
+                    return false;
+                }
+
+                if (PasswordTxtBox.Text.Length < 4)
+                {
+                    MessageBox.Show("Password must be at least 4 characters long.");
+                    return false;
+                }
+
+                if (string.IsNullOrWhiteSpace(NameTxtBox.Text) ||
+                    string.IsNullOrWhiteSpace(EmailTxtBox.Text) ||
+                    string.IsNullOrWhiteSpace(PasswordTxtBox.Text))
+                {
+                    MessageBox.Show("Please fill in all required fields, including a password.");
+                    return false;
+                }
+
+                var newUser = new User(
+                    id: 0,
+                    name: NameTxtBox.Text,
+                    dateOfBirth: null,
+                    phoneNumber: PhoneTxtBox.Text,
+                    email: EmailTxtBox.Text,
+                    address: AddressTxtBox.Text,
+                    city: CityTxtBox.Text,
+                    country: CountryTxtBox.Text,
+                    postalCode: PostalCodeTxtBox.Text,
+                    passwordHash: "", // Password is hashed in userManager.AddUser method
+                    passwordSalt: "", //same with hash
+                    orders: null,
+                    role: Role.Customer // by default
+                );
+
+                bool isUserCreated = userManager.AddUser(newUser, PasswordTxtBox.Text);
+
+                if (isUserCreated)
+                {
+                    MessageBox.Show("New user created successfully.");
+                    GoBack.Invoke();
+                    return true;
+                }
+                else
+                {
+                    MessageBox.Show("Failed to create user.");
+                    return false;
+                }
+            }
+            catch (InvalidOperationException e)
+            {
+                MessageBox.Show(e.Message);
                 return false;
             }
-
-            if (PasswordTxtBox.Text.Length < 4)
+            catch (Exception e)
             {
-                MessageBox.Show("Password must be at least 4 characters long.");
-                return false;
-            }
-            if (string.IsNullOrWhiteSpace(NameTxtBox.Text) ||
-                string.IsNullOrWhiteSpace(EmailTxtBox.Text) ||
-                string.IsNullOrWhiteSpace(PasswordTxtBox.Text))
-            {
-                MessageBox.Show("Please fill in all required fields, including a password.");
-                return false;
-            }
-
-            var newUser = new User(
-                id: 0,
-                name: NameTxtBox.Text,
-                dateOfBirth: null,
-                phoneNumber: PhoneTxtBox.Text,
-                email: EmailTxtBox.Text,
-                address: AddressTxtBox.Text,
-                city: CityTxtBox.Text,
-                country: CountryTxtBox.Text,
-                postalCode: PostalCodeTxtBox.Text,
-                passwordHash: "", // Password is hashed in userManager.AddUser method
-                passwordSalt: "", //same with hash
-                orders: null,
-                role: Role.Customer // by default
-            );
-
-            bool isUserCreated = userManager.AddUser(newUser, PasswordTxtBox.Text);
-
-            if (isUserCreated)
-            {
-                MessageBox.Show("New user created successfully.");
-                GoBack.Invoke();
-                return true;
-            }
-            else
-            {
-                MessageBox.Show("Failed to create user.");
+                MessageBox.Show(e.Message);
                 return false;
             }
         }

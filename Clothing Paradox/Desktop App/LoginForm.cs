@@ -66,9 +66,13 @@ namespace Desktop_App
             {
                 MessageBox.Show("User not found or Incorrect credentials");
             }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
             catch (Exception ex)
             {
-                MessageBox.Show("You are not connected to VPN. Please, before using the application, ensure u are connected to CiscoVPN");
+                MessageBox.Show(ex.Message);
             }
         }
     }

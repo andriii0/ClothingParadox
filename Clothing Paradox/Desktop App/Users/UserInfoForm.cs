@@ -32,6 +32,15 @@ namespace Desktop_App.Users
         {
             InitializeComponent();
 
+            try
+            {
+
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                throw;
+            }
             this.user = userManager.GetUserInfo(user.Id);
             this.currentUser = currentUser;
             this.userManager = userManager;
@@ -101,20 +110,31 @@ namespace Desktop_App.Users
 
         private void UpdateUser()
         {
-            user.Name = NameTxtBox.Text;
-            user.Email = EmailTxtBox.Text;
-            user.PhoneNumber = PhoneTxtBox.Text;
-            user.Address = AddressTxtBox.Text;
-            user.City = CityTxtBox.Text;
-            user.Country = CountryTxtBox.Text;
-            user.PostalCode = PostalCodeTxtBox.Text;
+            try
+            {
+                user.Name = NameTxtBox.Text;
+                user.Email = EmailTxtBox.Text;
+                user.PhoneNumber = PhoneTxtBox.Text;
+                user.Address = AddressTxtBox.Text;
+                user.City = CityTxtBox.Text;
+                user.Country = CountryTxtBox.Text;
+                user.PostalCode = PostalCodeTxtBox.Text;
 
-            userManager.UpdateUser(user);
+                userManager.UpdateUser(user);
 
-            MessageBox.Show("User information updated successfully.");
+                MessageBox.Show("User information updated successfully.");
 
-            ApproveChangesBtn.Visible = false;
-            originalRole = user.Role;
+                ApproveChangesBtn.Visible = false;
+                originalRole = user.Role;
+            }
+            catch (InvalidOperationException e)
+            {
+                MessageBox.Show(e.Message);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.Message);
+            }
         }
 
         private void RoleLbl_Click(object sender, EventArgs e)

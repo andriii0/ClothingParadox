@@ -36,38 +36,49 @@ namespace Desktop_App.Users
 
         public void LoadUsers(string searchText = "")
         {
-            List<User> users;
-
-            if (string.IsNullOrWhiteSpace(searchText))
+            try
             {
-                users = userManager.GetAllUsers();
+                List<User> users;
+
+                if (string.IsNullOrWhiteSpace(searchText))
+                {
+                    users = userManager.GetAllUsers();
+                }
+                else //search
+                {
+                    users = userManager.GetAllUsers()
+                        .Where(u => u.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                                    u.Email.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                                    u.PhoneNumber.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                                    (u.Address != null && u.Address.Contains(searchText, StringComparison.OrdinalIgnoreCase)) ||
+                                    u.Role.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+                }
+                NothingFoundLbl.Visible = users.Count == 0;
+
+                UsersPanel.Controls.Clear();
+                int yOffset = 0;
+                foreach (User user in users)
+                {
+                    UserUC userControl = new UserUC(user);
+                    userControl.SetUserData(user);
+                    userControl.UserClicked += OnUserClicked;
+
+                    userControl.Location = new Point(0, yOffset);
+                    yOffset += userControl.Height + 10;
+
+                    UsersPanel.Controls.Add(userControl);
+                }
+                UsersPanel.AutoScrollMinSize = new Size(UsersPanel.Width, yOffset);
             }
-            else //search
+            catch (InvalidOperationException e)
             {
-                users = userManager.GetAllUsers()
-                    .Where(u => u.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-                                u.Email.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-                                u.PhoneNumber.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-                                (u.Address != null && u.Address.Contains(searchText, StringComparison.OrdinalIgnoreCase)) ||
-                                u.Role.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase))
-                    .ToList();
+                MessageBox.Show(e.Message);
             }
-            NothingFoundLbl.Visible = users.Count == 0;
-
-            UsersPanel.Controls.Clear();
-            int yOffset = 0;
-            foreach (User user in users)
+            catch (Exception e)
             {
-                UserUC userControl = new UserUC(user);
-                userControl.SetUserData(user);
-                userControl.UserClicked += OnUserClicked;
-
-                userControl.Location = new Point(0, yOffset);
-                yOffset += userControl.Height + 10;
-
-                UsersPanel.Controls.Add(userControl);
+                MessageBox.Show(e.Message);
             }
-            UsersPanel.AutoScrollMinSize = new Size(UsersPanel.Width, yOffset);
         }
 
         private void OnUserClicked(User user)
