@@ -34,30 +34,29 @@ namespace Desktop_App.Users
 
             try
             {
+                this.user = userManager.GetUserInfo(user.Id);
+                this.currentUser = currentUser;
+                this.userManager = userManager;
+                this.originalRole = user.Role;
 
+                RestrictionLbl.Visible = false;
+                ApproveChangesBtn.Visible = false;
+                DeleteUserBtn.Visible = false;
+                DeleteBorder.Visible = false;
+
+                NameTxtBox.TextChanged += TextBox_TextChanged;
+                EmailTxtBox.TextChanged += TextBox_TextChanged;
+                CountryTxtBox.TextChanged += TextBox_TextChanged;
+                PostalCodeTxtBox.TextChanged += TextBox_TextChanged;
+                CityTxtBox.TextChanged += TextBox_TextChanged;
+                PhoneTxtBox.TextChanged += TextBox_TextChanged;
+                AddressTxtBox.TextChanged += TextBox_TextChanged;
             }
-            catch (Exception e)
+            catch (InvalidOperationException e)
             {
-                Console.WriteLine(e);
-                throw;
+                MessageBox.Show(e.Message);
             }
-            this.user = userManager.GetUserInfo(user.Id);
-            this.currentUser = currentUser;
-            this.userManager = userManager;
-            this.originalRole = user.Role;
 
-            RestrictionLbl.Visible = false;
-            ApproveChangesBtn.Visible = false;
-            DeleteUserBtn.Visible = false;
-            DeleteBorder.Visible = false;
-
-            NameTxtBox.TextChanged += TextBox_TextChanged;
-            EmailTxtBox.TextChanged += TextBox_TextChanged;
-            CountryTxtBox.TextChanged += TextBox_TextChanged;
-            PostalCodeTxtBox.TextChanged += TextBox_TextChanged;
-            CityTxtBox.TextChanged += TextBox_TextChanged;
-            PhoneTxtBox.TextChanged += TextBox_TextChanged;
-            AddressTxtBox.TextChanged += TextBox_TextChanged;
         }
 
         private void UserInfoForm_Load(object sender, EventArgs e)
@@ -191,17 +190,24 @@ namespace Desktop_App.Users
 
             if (result == DialogResult.Yes)
             {
-                bool success = userManager.DeleteUser(user);
-                if (success)
+                try
                 {
-                    MessageBox.Show("User was successfully deleted!");
-                }
-                else
-                {
-                    MessageBox.Show("Failed to delete the user. Please try again.");
-                }
+                    bool success = userManager.DeleteUser(user);
+                    if (success)
+                    {
+                        MessageBox.Show("User was successfully deleted!");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Failed to delete the user. Please try again.");
+                    }
 
-                UserDeleted?.Invoke();
+                    UserDeleted?.Invoke();
+                }
+                catch (InvalidOperationException e)
+                {
+                    MessageBox.Show(e.Message);
+                }
             }
         }
 
