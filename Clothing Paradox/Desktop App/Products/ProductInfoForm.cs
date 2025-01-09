@@ -294,6 +294,10 @@ namespace Desktop_App.Products
                     MessageBox.Show("Product was not saved");
                 }
             }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
             catch (Exception ex)
             {
                 MessageBox.Show("An error occurred while saving changes: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -321,6 +325,10 @@ namespace Desktop_App.Products
                     productManager.DeleteProduct(product);
                     MessageBox.Show("Product has been successfully deleted.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     GoBackToProducts?.Invoke();
+                }
+                catch (InvalidOperationException ex)
+                {
+                    MessageBox.Show(ex.Message);
                 }
                 catch (Exception ex)
                 {
@@ -427,6 +435,10 @@ namespace Desktop_App.Products
 
                     MessageBox.Show("Image deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
+                catch (InvalidOperationException ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
                 catch (Exception ex)
                 {
                     MessageBox.Show("An error occurred while deleting the image: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -459,17 +471,24 @@ namespace Desktop_App.Products
 
         private void AddImageBtn_Click(object sender, EventArgs e)
         {
-            ProductImageAdd productImageAdd = new ProductImageAdd();
-            productImageAdd.ShowDialog();
-
-            if (!string.IsNullOrWhiteSpace(productImageAdd.imageLink))
+            try
             {
-                string link = productImageAdd.imageLink;
-                product.Images.Add(link);
-                productManager.AddProductImage(product.Id, link);
-                currentImageIndex = product.Images.Count - 1;
-                MessageBox.Show($"Image link added: {link}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadImage(link);
+                ProductImageAdd productImageAdd = new ProductImageAdd();
+                productImageAdd.ShowDialog();
+
+                if (!string.IsNullOrWhiteSpace(productImageAdd.imageLink))
+                {
+                    string link = productImageAdd.imageLink;
+                    product.Images.Add(link);
+                    productManager.AddProductImage(product.Id, link);
+                    currentImageIndex = product.Images.Count - 1;
+                    MessageBox.Show($"Image link added: {link}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadImage(link);
+                }
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message);
             }
         }
     }

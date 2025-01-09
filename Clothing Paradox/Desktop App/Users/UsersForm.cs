@@ -18,17 +18,14 @@ namespace Desktop_App.Users
 {
     public partial class UsersForm : Form
     {
-
-        private User currentUser;
         private UserManager userManager;
 
         public event Action<User> UserSelected;
         public event Action CreateUser;
 
-        public UsersForm(User user, UserManager userManager)
+        public UsersForm(UserManager userManager)
         {
             InitializeComponent();
-            this.currentUser = user;
             this.userManager = userManager;
             LoadUsers();
             UsersPanel.AutoScroll = true;
@@ -84,11 +81,6 @@ namespace Desktop_App.Users
         private void OnUserClicked(User user)
         {
             UserSelected?.Invoke(user);
-        }
-
-        private void UsersForm_Load(object sender, EventArgs e)
-        {
-
         }
 
         private void AddUserBtn_Click(object sender, EventArgs e)

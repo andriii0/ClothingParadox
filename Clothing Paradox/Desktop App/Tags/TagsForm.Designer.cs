@@ -34,7 +34,7 @@
             BtnMaximize = new Button();
             TagsPanel = new CuoreUI.Controls.cuiBorder();
             cuiBorder3 = new CuoreUI.Controls.cuiBorder();
-            AddUsersBtn = new CuoreUI.Controls.cuiPictureBox();
+            AddTagBtn = new CuoreUI.Controls.cuiPictureBox();
             TopBarPanel.SuspendLayout();
             cuiBorder3.SuspendLayout();
             SuspendLayout();
@@ -119,7 +119,7 @@
             // 
             // cuiBorder3
             // 
-            cuiBorder3.Controls.Add(AddUsersBtn);
+            cuiBorder3.Controls.Add(AddTagBtn);
             cuiBorder3.Location = new Point(850, 51);
             cuiBorder3.Name = "cuiBorder3";
             cuiBorder3.OutlineThickness = 1F;
@@ -129,20 +129,20 @@
             cuiBorder3.Size = new Size(47, 40);
             cuiBorder3.TabIndex = 11;
             // 
-            // AddUsersBtn
+            // AddTagBtn
             // 
-            AddUsersBtn.BackColor = Color.Transparent;
-            AddUsersBtn.BackgroundImage = Properties.Resources.icons8_плюс_30;
-            AddUsersBtn.BackgroundImageLayout = ImageLayout.Center;
-            AddUsersBtn.Content = null;
-            AddUsersBtn.CornerRadius = 8;
-            AddUsersBtn.ImageTint = Color.White;
-            AddUsersBtn.Location = new Point(4, 3);
-            AddUsersBtn.Margin = new Padding(4, 3, 4, 3);
-            AddUsersBtn.Name = "AddUsersBtn";
-            AddUsersBtn.Size = new Size(39, 34);
-            AddUsersBtn.TabIndex = 0;
-            AddUsersBtn.Click += AddUsersBtn_Click;
+            AddTagBtn.BackColor = Color.Transparent;
+            AddTagBtn.BackgroundImage = Properties.Resources.icons8_плюс_30;
+            AddTagBtn.BackgroundImageLayout = ImageLayout.Center;
+            AddTagBtn.Content = null;
+            AddTagBtn.CornerRadius = 8;
+            AddTagBtn.ImageTint = Color.White;
+            AddTagBtn.Location = new Point(4, 3);
+            AddTagBtn.Margin = new Padding(4, 3, 4, 3);
+            AddTagBtn.Name = "AddTagBtn";
+            AddTagBtn.Size = new Size(39, 34);
+            AddTagBtn.TabIndex = 0;
+            AddTagBtn.Click += AddTagBtn_Click;
             // 
             // TagsForm
             // 
@@ -170,6 +170,6 @@
         private Button BtnMaximize;
         private CuoreUI.Controls.cuiBorder TagsPanel;
         private CuoreUI.Controls.cuiBorder cuiBorder3;
-        private CuoreUI.Controls.cuiPictureBox AddUsersBtn;
+        private CuoreUI.Controls.cuiPictureBox AddTagBtn;
     }
 }

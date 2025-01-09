@@ -109,7 +109,7 @@ namespace Desktop_App
         }
         private void BtnUsers_Click(object sender, EventArgs e)
         {
-            usersForm = new UsersForm(currentUser, userManager);
+            usersForm = new UsersForm(userManager);
             GoBackFromUserInfo();
         }
 

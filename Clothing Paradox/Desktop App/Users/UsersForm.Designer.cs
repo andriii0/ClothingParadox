@@ -215,7 +215,6 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "UsersForm";
             Text = "Employees";
-            Load += UsersForm_Load;
             cuiBorder1.ResumeLayout(false);
             cuiBorder1.PerformLayout();
             cuiBorder2.ResumeLayout(false);

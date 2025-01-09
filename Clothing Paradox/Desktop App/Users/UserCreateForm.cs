@@ -13,7 +13,6 @@ namespace Desktop_App.Users
     public partial class UserCreateForm : Form
     {
         private UserManager userManager;
-        private Role currentRole = Role.Customer;
         public event Action GoBack;
 
         public UserCreateForm(UserManager userManager)

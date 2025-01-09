@@ -35,20 +35,39 @@ namespace Desktop_App.Templates
 
         public void LoadTags()
         {
-            List<Tag> Tags = tagManager.GetAllTags();
-
-            int yOffset = 0;
-            foreach (Tag Tag in Tags)
+            try
             {
-                tagUc = new TagUC(Tag, false);
-                tagUc.TagClicked += TagUc_TagClicked;
+                TagsPanel.Controls.Clear();
+                List<Tag> Tags = tagManager.GetAllTags();
 
-                tagUc.Location = new Point(0, yOffset);
-                yOffset += tagUc.Height + 10;
+                int xOffset = 0;
+                int yOffset = 0;
+                int maxRowItems = TagsPanel.Width / 200;
+                int spacing = 10;
 
-                TagsPanel.Controls.Add(tagUc);
+                foreach (Tag tag in Tags)
+                {
+                    tagUc = new TagUC(tag, false);
+                    tagUc.TagClicked += TagUc_TagClicked;
+
+                    tagUc.Location = new Point(xOffset, yOffset);
+                    xOffset += tagUc.Width + spacing;
+
+                    if (xOffset + tagUc.Width > TagsPanel.Width)
+                    {
+                        xOffset = 0;
+                        yOffset += tagUc.Height + spacing;
+                    }
+
+                    TagsPanel.Controls.Add(tagUc);
+                }
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message);
             }
         }
+
 
         private void TagUc_TagClicked(object? sender, Tag tag)
         {
@@ -56,20 +75,27 @@ namespace Desktop_App.Templates
             tagManageForm.DeleteTag += () => DeleteTag(tag);
             tagManageForm.ShowDialog();
 
-            if (!string.IsNullOrWhiteSpace(tagManageForm.TagName) && tag.Name != tagManageForm.TagName)
+            try
             {
-                tag.Name = tagManageForm.TagName;
+                if (!string.IsNullOrWhiteSpace(tagManageForm.TagName) && tag.Name != tagManageForm.TagName)
+                {
+                    tag.Name = tagManageForm.TagName;
 
-                try
-                {
-                    tagManager.UpdateTag(tag);
-                    MessageBox.Show("Update was succesfull!");
-                    LoadTags();
+                    try
+                    {
+                        tagManager.UpdateTag(tag);
+                        MessageBox.Show("Update was succesfull!");
+                        LoadTags();
+                    }
+                    catch (Exception e)
+                    {
+                        MessageBox.Show("Update was not succesfull!" + e.Message);
+                    }
                 }
-                catch (Exception e)
-                {
-                    MessageBox.Show("Update was not succesfull!" + e.Message);
-                }
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message);
             }
         }
 
@@ -81,13 +107,17 @@ namespace Desktop_App.Templates
                 MessageBox.Show("Tag was deleted!");
                 LoadTags();
             }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
             catch (Exception e)
             {
                 MessageBox.Show("Tag was not deleted!" + e.Message);
             }
         }
 
-        private void AddUsersBtn_Click(object sender, EventArgs e)
+        private void AddTagBtn_Click(object sender, EventArgs e)
         {
             TagCreateForm tagCreateForm = new TagCreateForm();
             tagCreateForm.ShowDialog();
@@ -100,6 +130,10 @@ namespace Desktop_App.Templates
                     tagManager.AddTag(newTag);
                     MessageBox.Show("Was created succesfully!");
                     LoadTags();
+                }
+                catch (InvalidOperationException ex)
+                {
+                    MessageBox.Show(ex.Message);
                 }
                 catch (Exception ex)
                 {

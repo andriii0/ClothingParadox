@@ -55,63 +55,71 @@ namespace Desktop_App.Products
 
         public void LoadPage(int? pageNumber)
         {
-            if (pageNumber == null) {
-                pageNumber = lastPage;
-            }
-            else
+            try
             {
-                lastPage = pageNumber.Value;
-            }
-            ProductsPanel.Controls.Clear();
+                if (pageNumber == null)
+                {
+                    pageNumber = lastPage;
+                }
+                else
+                {
+                    lastPage = pageNumber.Value;
+                }
+                ProductsPanel.Controls.Clear();
 
-            List<Product> products = productManager.SearchProductsPaged(
-                currentSearch,
-                null,
-                pageNumber.Value * pageSize,
-                pageSize
-            );
-
-            int totalProducts = productManager.CountProductsBySearch(currentSearch, null);
-            totalPages = (int)Math.Ceiling((double)totalProducts / pageSize);
-
-
-            if (products.Count == 0 && pageNumber > 0)
-            {
-                currentPage--;
-                return;
-            }
-
-            int margin = 10;
-            int itemsPerRow = 2;
-
-            int maxWidth = 0;
-            int totalHeight = 0;
-
-            for (int i = 0; i < products.Count; i++)
-            {
-                Product product = products[i];
-                var productUC = new ProductUC(product, productManager, tagManager);
-
-                productUC.ProductClicked += OnProductClicked;
-
-                int column = i % itemsPerRow;
-                int row = i / itemsPerRow;
-
-                productUC.Location = new Point(
-                    column * (productUC.Width + margin),
-                    row * (productUC.Height + margin)
+                List<Product> products = productManager.SearchProductsPaged(
+                    currentSearch,
+                    null,
+                    pageNumber.Value * pageSize,
+                    pageSize
                 );
 
-                ProductsPanel.Controls.Add(productUC);
+                int totalProducts = productManager.CountProductsBySearch(currentSearch, null);
+                totalPages = (int)Math.Ceiling((double)totalProducts / pageSize);
 
-                maxWidth = Math.Max(maxWidth, productUC.Location.X + productUC.Width);
-                totalHeight = Math.Max(totalHeight, productUC.Location.Y + productUC.Height);
+
+                if (products.Count == 0 && pageNumber > 0)
+                {
+                    currentPage--;
+                    return;
+                }
+
+                int margin = 10;
+                int itemsPerRow = 2;
+
+                int maxWidth = 0;
+                int totalHeight = 0;
+
+                for (int i = 0; i < products.Count; i++)
+                {
+                    Product product = products[i];
+                    var productUC = new ProductUC(product);
+
+                    productUC.ProductClicked += OnProductClicked;
+
+                    int column = i % itemsPerRow;
+                    int row = i / itemsPerRow;
+
+                    productUC.Location = new Point(
+                        column * (productUC.Width + margin),
+                        row * (productUC.Height + margin)
+                    );
+
+                    ProductsPanel.Controls.Add(productUC);
+
+                    maxWidth = Math.Max(maxWidth, productUC.Location.X + productUC.Width);
+                    totalHeight = Math.Max(totalHeight, productUC.Location.Y + productUC.Height);
+                }
+
+                ProductsPanel.AutoScrollMinSize = new Size(maxWidth + margin, totalHeight + margin);
+
+                currentPage = pageNumber.Value;
+                UpdatePageComboBox();
             }
-
-            ProductsPanel.AutoScrollMinSize = new Size(maxWidth + margin, totalHeight + margin);
-
-            currentPage = pageNumber.Value;
-            UpdatePageComboBox();
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
 

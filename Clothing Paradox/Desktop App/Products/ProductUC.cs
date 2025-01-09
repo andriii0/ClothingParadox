@@ -19,7 +19,7 @@ namespace Desktop_App.Products
 
         public event Action<Product> ProductClicked;
 
-        public ProductUC(Product product, ProductManager productManager, TagManager tagManager)
+        public ProductUC(Product product)
         {
             InitializeComponent();
             this.product = product;

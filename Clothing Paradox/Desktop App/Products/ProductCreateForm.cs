@@ -228,6 +228,10 @@ namespace Desktop_App.Products
                     MessageBox.Show("Failed to create the product.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
             catch (Exception ex)
             {
                 MessageBox.Show("An error occurred while creating the product: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);

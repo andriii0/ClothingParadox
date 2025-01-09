@@ -29,46 +29,53 @@ namespace Desktop_App.Tags
         }
         private void LoadTags()
         {
-            List<Tag> allTags = tagManager.GetAllTags();
-
-            TagsBorder.Controls.Clear();
-            AssignedTagsBorder.Controls.Clear();
-
-            int tagsYOffset = 0;
-            int assignedTagsYOffset = 0;
-
-            foreach (var tag in allTags)
+            try
             {
-                bool isAssigned = assignedTags.Any(t => t.Id == tag.Id);
-                var tagUC = new TagUC(tag, isAssigned);
+                List<Tag> allTags = tagManager.GetAllTags();
 
-                tagUC.TagClicked += TagUC_TagClicked;
+                TagsBorder.Controls.Clear();
+                AssignedTagsBorder.Controls.Clear();
 
-                int tagUCWidth = tagUC.Width;
-                int tagsBorderCenterX = (TagsBorder.Width - tagUCWidth) / 2;
-                int assignedTagsBorderCenterX = (AssignedTagsBorder.Width - tagUCWidth) / 2;
+                int tagsYOffset = 0;
+                int assignedTagsYOffset = 0;
 
-                if (isAssigned)
+                foreach (var tag in allTags)
                 {
-                    tagUC.Location = new Point(assignedTagsBorderCenterX, assignedTagsYOffset);
-                    AssignedTagsBorder.Controls.Add(tagUC);
-                    assignedTagsYOffset += tagUC.Height + 5;
+                    bool isAssigned = assignedTags.Any(t => t.Id == tag.Id);
+                    var tagUC = new TagUC(tag, isAssigned);
+
+                    tagUC.TagClicked += TagUC_TagClicked;
+
+                    int tagUCWidth = tagUC.Width;
+                    int tagsBorderCenterX = (TagsBorder.Width - tagUCWidth) / 2;
+                    int assignedTagsBorderCenterX = (AssignedTagsBorder.Width - tagUCWidth) / 2;
+
+                    if (isAssigned)
+                    {
+                        tagUC.Location = new Point(assignedTagsBorderCenterX, assignedTagsYOffset);
+                        AssignedTagsBorder.Controls.Add(tagUC);
+                        assignedTagsYOffset += tagUC.Height + 5;
+                    }
+                    else
+                    {
+                        tagUC.Location = new Point(tagsBorderCenterX, tagsYOffset);
+                        TagsBorder.Controls.Add(tagUC);
+                        tagsYOffset += tagUC.Height + 5;
+                    }
                 }
-                else
-                {
-                    tagUC.Location = new Point(tagsBorderCenterX, tagsYOffset);
-                    TagsBorder.Controls.Add(tagUC);
-                    tagsYOffset += tagUC.Height + 5;
-                }
+
+                TagsBorder.AutoScroll = true;
+                AssignedTagsBorder.AutoScroll = true;
+
+                TagsBorder.AutoScrollMinSize = new Size(0, tagsYOffset);
+                AssignedTagsBorder.AutoScrollMinSize = new Size(0, assignedTagsYOffset);
+
+                UpdateTagPanels(assignedTags.Count);
             }
-
-            TagsBorder.AutoScroll = true;
-            AssignedTagsBorder.AutoScroll = true;
-
-            TagsBorder.AutoScrollMinSize = new Size(0, tagsYOffset);
-            AssignedTagsBorder.AutoScrollMinSize = new Size(0, assignedTagsYOffset);
-
-            UpdateTagPanels(assignedTags.Count);
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
         private void TagUC_TagClicked(object sender, Tag tag)
         {

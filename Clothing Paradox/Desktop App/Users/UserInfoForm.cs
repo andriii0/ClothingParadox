@@ -204,9 +204,9 @@ namespace Desktop_App.Users
 
                     UserDeleted?.Invoke();
                 }
-                catch (InvalidOperationException e)
+                catch (InvalidOperationException ex)
                 {
-                    MessageBox.Show(e.Message);
+                    MessageBox.Show(ex.Message);
                 }
             }
         }
