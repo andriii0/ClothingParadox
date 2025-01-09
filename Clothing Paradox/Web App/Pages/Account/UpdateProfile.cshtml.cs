@@ -43,8 +43,14 @@ namespace Web_App.Pages.Account
             return this.userManager.GetUserInfo(id);
         }
 
-        public IActionResult OnGet()
+        public IActionResult OnGet(string? errorMsg)
         {
+            if (!string.IsNullOrEmpty(errorMsg))
+            {
+                ModelState.AddModelError(string.Empty, errorMsg);
+                return Page();
+            }
+
             try
             {
                 user = GetUserByCookie();
@@ -71,27 +77,36 @@ namespace Web_App.Pages.Account
             user.Country = ProfileFormModel.Country;
             user.PostalCode = ProfileFormModel.PostalCode;
 
-            bool isUpdated;
-            if (!string.IsNullOrEmpty(NewPassword))
+            try
             {
-                isUpdated = userManager.UpdateUser(user, CurrentPassword, NewPassword);
-                if (!isUpdated)
+                bool isUpdated;
+                if (!string.IsNullOrEmpty(NewPassword))
                 {
-                    ModelState.AddModelError(string.Empty, "Current password is incorrect.");
-                    return Page();
+                    isUpdated = userManager.UpdateUser(user, CurrentPassword, NewPassword);
+                    if (!isUpdated)
+                    {
+                        ModelState.AddModelError(string.Empty, "Current password is incorrect.");
+                        return Page();
+                    }
                 }
+                else
+                {
+                    isUpdated = userManager.UpdateUser(user, CurrentPassword);
+                    if (!isUpdated)
+                    {
+                        ModelState.AddModelError(string.Empty, "Failed to update profile. Current password may be incorrect");
+                        return Page();
+                    }
+                }
+
+                return RedirectToPage("Profile", new { message = "Profile updated successfully." });
             }
-            else
+            catch (InvalidOperationException ex)
             {
-                isUpdated = userManager.UpdateUser(user, CurrentPassword);
-                if (!isUpdated)
-                {
-                    ModelState.AddModelError(string.Empty, "Failed to update profile. Current password may be incorrect");
-                    return Page();
-                }
+                OnGet(errorMsg: ex.Message);
+                return Page();
             }
 
-            return RedirectToPage("Profile", new { message = "Profile updated successfully." });
         }
     }
 }
