@@ -76,12 +76,19 @@
                         $@Model.productManager.GetProductInfo(Model.productModel.Id).Price.ToString("F2")
                     </span>
                     <span class="text-danger fw-bold">$@Model.productModel.Price.ToString("F2")</span>
+                    <span class="badge bg-danger ms-2">
+                        @Model.productModel.Discount.Name -
+                        @Model.productModel.Discount.Value
+                        @(Model.productModel.Discount.IsPercentage ? "%" : "$")
+                    </span>
                 }
                 else
                 {
                     <span class="fw-bold">$@Model.productModel.Price.ToString("F2")</span>
                 }
             </p>
+
+
             @if (Model.productModel.Condition != null)
             {
                 <p><strong>Condition:</strong> @Model.productModel.Condition</p>
@@ -100,11 +107,7 @@
             @if (User.IsInRole(Role.Admin.ToString()) || User.IsInRole(Role.SalesManager.ToString()))
             {
                 <div class="mt-3">
-                    <form method="get" asp-page="/Admin/ManageProductDiscount" asp-route-productId="Model.product.Id" novalidate>
-                        <button type="submit" class="btn btn-warning">
-                            Manage Discounts
-                        </button>
-                    </form>
+                    <a href="ManageProductDiscount @Model.product.Id" class="btn btn-warning">Manage Discount</a>
                 </div>
             }
 

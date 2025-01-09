@@ -22,17 +22,23 @@
             @foreach (var category in Model.TopCategories)
             {
                 <div class="col">
-                    <div class="category-card position-relative overflow-hidden rounded shadow"
-                         style="@(!string.IsNullOrEmpty(category.ImageUrl) ? $"background-image: url('{category.ImageUrl}'); background-size: cover; background-position: center;" : "") height: 150px;">
-                        <div class="category-content position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-50 text-white p-2 text-center">
-                            <h5 class="card-title">@category.Name</h5>
+                    <a href="@category.Url" class="text-decoration-none">
+                        <div class="category-card position-relative overflow-hidden rounded shadow"
+                             style="
+                                /* background-image: url('@category.ImageUrl'); background-size: cover; background-position: center; */
+                                background-color: @($"#{new Random().Next(0x1000000):X6}");
+                                height: 150px;">
+                            <div class="category-content position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-50 text-white p-2 text-center">
+                                <h5 class="card-title">@category.Name</h5>
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
             }
         </div>
     </div>
 </section>
+
 
 <section id="recommended-products-section" class="py-5">
     <div class="container">
@@ -47,13 +53,30 @@
                             <img src="@product.Images?.FirstOrDefault()" class="card-img-top" alt="@product.Name">
                             <div class="card-body">
                                 <h5 class="card-title">@product.Name</h5>
-                                <p class="card-text">$@product.Price.ToString("F2")</p>
-                                <a href="/ProductPage @product.Id" class="btn btn-primary">View Details</a>
+
+                                @if (product.GetPriceWithDiscount() < product.Price)
+                                {
+                                    <p class="card-text">
+                                        <span style="text-decoration: line-through; color: gray;">
+                                            $@product.Price.ToString("F2")
+                                        </span>
+                                        <strong style="font-size: 1.2em; color: red; margin-left: 8px;">
+                                            $@product.GetPriceWithDiscount().ToString("F2")
+                                        </strong>
+                                    </p>
+                                } 
+                                else 
+                                {
+                                    <p class="card-text">$@product.Price.ToString("F2")</p>
+                                }
+
+                                <a href="/ProductPage/@product.Id" class="btn btn-primary">View Details</a>
                             </div>
                         </div>
                     </div>
                 }
             </div>
+
         }
         else
         {
@@ -87,30 +110,36 @@
         document.getElementById('loading-indicator').style.display = 'block';
 
         fetch(`/Products/Index?handler=LazyLoadProducts&search=${search}&skip=${skip}&take=${take}`)
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.json();
+            })
             .then(data => {
+                console.log('Received data:', data); 
+
+                if (!data.products || data.products.length === 0) {
+                    console.warn('No products found.');
+                    return;
+                }
+
                 const container = document.getElementById('last-products-container');
 
                 data.products.forEach(product => {
                     const productCard = document.createElement('div');
                     productCard.className = 'col';
 
-                    let priceContent;
-
-                    if (product.discount !== null && product.GetPriceWithDiscount !== undefined) {
-                        const discountedPrice = product.GetPriceWithDiscount;
+                    let priceContent = `<strong class="product-price">$${product.price.toFixed(2)}</strong>`;
+                    if (product.discountPrice && product.discountPrice < product.price) {
                         priceContent = `
                             <span style="text-decoration: line-through; color: gray;">
-                                $${(product.price || 0).toFixed(2)}
+                                $${product.price.toFixed(2)}
                             </span>
                             <strong style="font-size: 1.2em; color: red; margin-left: 8px;">
-                                $${discountedPrice.toFixed(2)}
+                                $${product.discountPrice.toFixed(2)}
                             </strong>`;
-                    } else {
-                        priceContent = `<strong class="product-price">$${(product.price || 0).toFixed(2)}</strong>`;
                     }
-
-
 
                     productCard.innerHTML = `
                         <div class="card h-100 product-card">
@@ -130,18 +159,20 @@
                 skip += take;
 
                 if (data.products.length < take) {
+                    console.log('No more products to load.');
                     window.removeEventListener('scroll', handleScroll);
                 }
-
-                isLoading = false;
-                document.getElementById('loading-indicator').style.display = 'none';
             })
             .catch(error => {
                 console.error('Error loading products:', error);
+            })
+            .finally(() => {
                 isLoading = false;
                 document.getElementById('loading-indicator').style.display = 'none';
             });
     }
+
+
 
 
     function handleScroll() {

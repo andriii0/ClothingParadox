@@ -19,6 +19,7 @@ namespace Web_App.DTO
         public DateOnly? ReleaseDate { get; set; }
         public string? CollectionName { get; set; }
         public Condition? Condition { get;  set; }
+        public Discount Discount { get; set; }
 
         public ProductModel(){}
 
@@ -35,6 +36,7 @@ namespace Web_App.DTO
             Price = product.GetPriceWithDiscount();
             Images = product.Images;
             ReleaseDate = product.ReleaseDate;
+            Discount = product.discount;
 
             foreach (Tag tag in product.Tags)
             {

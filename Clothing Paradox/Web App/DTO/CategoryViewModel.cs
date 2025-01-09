@@ -4,11 +4,13 @@
     {
         public string Name { get; set; } 
         public string? ImageUrl { get; set; } 
+        public string Url { get; set; }
 
-        public CategoryViewModel(string name, string? imageUrl = null)
+        public CategoryViewModel(string name, string? imageUrl = null, string url = null)
         {
             Name = name;
             ImageUrl = imageUrl;
+            Url = url;
         }
 
         public CategoryViewModel() { }

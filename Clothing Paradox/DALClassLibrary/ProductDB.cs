@@ -26,7 +26,7 @@ namespace DAL
                  CollectionName LIKE '%' + @Search + '%')
                 AND 
                 (@IsVintage IS NULL OR IsVintage = @IsVintage)
-            ORDER BY Id
+            ORDER BY Id DESC
             OFFSET @Skip ROWS FETCH NEXT @Take ROWS ONLY;
         ";
 
@@ -50,7 +50,7 @@ namespace DAL
                     INNER JOIN Tags T2 ON PT2.TagId = T2.Id 
                     WHERE PT2.ProductId = P.Id AND T2.Name IN (SELECT value FROM STRING_SPLIT(@Tags, ','))
                 ) = (SELECT COUNT(value) FROM STRING_SPLIT(@Tags, ',')))
-            ORDER BY P.Id DESC -- Сортировка только по ID в порядке убывания
+            ORDER BY P.Id DESC 
             OFFSET ISNULL(@Skip, 0) ROWS FETCH NEXT ISNULL(@Take, 10) ROWS ONLY;
         ";
 

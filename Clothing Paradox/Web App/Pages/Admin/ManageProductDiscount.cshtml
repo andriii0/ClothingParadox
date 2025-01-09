@@ -1,55 +1,108 @@
-﻿@page "/ManageProductDiscount{productId:int}"
+﻿@page "/ManageProductDiscount{productID:int}"
 @model Web_App.Pages.Admin.ManageProductDiscountModel
 @{
     ViewData["Title"] = "Manage Product Discounts";
 }
 
-<h1>Manage Discounts for @Model.product?.Name</h1>
-
-@if (Model.product?.discount != null)
-{
-    <div>
-        <h3>Current Discount</h3>
-        <p><strong>Name:</strong> @Model.product.discount.Name</p>
-        <p><strong>Value:</strong> @Model.product.discount.Value @if (Model.product.discount.IsPercentage)
+<div class="container mt-4">
+    <div class="row">
+        <aside class="col-md-3">
+            @if (Model.product != null)
             {
-                <span>%</span>
-            }</p>
+                <div class="card">
+                    <img src="@Model.product.Images.FirstOrDefault()" class="card-img-top" alt="@Model.product.Name">
+                    <div class="card-body">
+                        <h5 class="card-title">@Model.product.Name</h5>
+                        <p class="card-text">
+                            @if (Model.product.discount != null)
+                            {
+                                <span style="text-decoration: line-through; color: grey;">$@Model.product.Price</span>
+                                <strong style="margin-left: 10px;">$@Model.product.GetPriceWithDiscount().ToString("F2")</strong>
+                            }
+                            else
+                            {
+                                <strong>$@Model.product.Price</strong>
+                            }
+                        </p>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">Product not found!</div>
+            }
+        </aside>
 
-        <form method="post" asp-page-handler="DeleteDiscount" novalidate>
-            <input type="hidden" name="discountId" value="@Model.product.discount.Id" />
-            <button type="submit" class="btn btn-danger">Delete Discount</button>
-        </form>
+        <main class="col-md-9">
+            <h1>Manage Discounts for @Model.product?.Name</h1>
+
+            @if (!string.IsNullOrEmpty(Model.Message))
+            {
+                <div class="alert alert-success">
+                    <p>@Model.Message</p>
+                </div>
+            }
+
+            @if (!ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@error.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            @if (Model.product?.discount != null)
+            {
+                <div class="current-discount">
+                    <h3>Current Discount</h3>
+                    <p><strong>Discount Name:</strong> @Model.product.discount.Name</p>
+                    <p>
+                        <strong>Discount Value:</strong> @Model.product.discount.Value
+                        @if (Model.product.discount.IsPercentage)
+                        {
+                            <span>%</span>
+                        }
+                    </p>
+
+                    <form method="post" asp-page-handler="DeleteDiscount" novalidate>
+                        <input type="hidden" name="discountId" value="@Model.product.discount.Id" />
+                        <button type="submit" class="btn btn-danger">Delete Discount</button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <h2>Create a New Discount</h2>
+                <form method="post" asp-page-handler="CreateDiscount" novalidate>
+                    <div class="form-group">
+                        <label for="discountName">Discount Name</label>
+                        <input type="text" id="discountName" name="discountName" class="form-control" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="discountValue">Discount Value</label>
+                        <input type="number" id="discountValue" name="discountValue" class="form-control" step="0.01" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Discount Type</label>
+                        <div>
+                            <input type="radio" id="percentage" name="isPercentage" value="true" checked />
+                            <label for="percentage">Percentage</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="fixed" name="isPercentage" value="false" />
+                            <label for="fixed">Fixed Amount</label>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="productId" value="@Model.product?.Id" />
+                    <button type="submit" class="btn btn-primary">Create Discount</button>
+                </form>
+            }
+            <a asp-page="/Products/ProductPage" asp-route-productId="@Model.product?.Id" class="btn btn-secondary mt-3">Back to Product</a>
+        </main>
     </div>
-}
-else
-{
-    <h2>Create a New Discount</h2>
-    <form method="post" asp-page-handler="CreateDiscount" novalidate>
-        <div class="form-group">
-            <label for="discountName">Discount Name</label>
-            <input type="text" id="discountName" name="discountName" class="form-control" required/>
-        </div>
-
-        <div class="form-group">
-            <label for="discountValue">Discount Value</label>
-            <input type="number" id="discountValue" name="discountValue" class="form-control" step="0.01" required/>
-        </div>
-
-        <div class="form-group">
-            <label>Discount Type</label>
-            <div>
-                <input type="radio" id="percentage" name="isPercentage" value="true" checked/>
-                <label for="percentage">Percentage</label>
-            </div>
-            <div>
-                <input type="radio" id="fixed" name="isPercentage" value="false"/>
-                <label for="fixed">Fixed Amount</label>
-            </div>
-        </div>
-
-        <input type="hidden" name="productId" value="@Model.product?.Id"/>
-        <button type="submit" class="btn btn-primary">Create Discount</button>
-    </form>
-}
-<a asp-page="/Products/ProductPage" asp-route-productId="product.Id" class="btn btn-secondary">Back to Product</a>
+</div>
