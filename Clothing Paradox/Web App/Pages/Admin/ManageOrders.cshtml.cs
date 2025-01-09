@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Web_App.Pages.Admin
 {
-    [Authorize]
+    [Authorize(Roles = $"{nameof(Role.Admin)},{nameof(Role.SalesManager)}")]
     public class ManageOrdersModel : PageModel
     {
         private OrderManager orderManager;
@@ -23,11 +23,6 @@ namespace Web_App.Pages.Admin
 
         public void OnGet(string? errorMsg, string? message)
         {
-            if (!User.IsInRole(Role.Admin.ToString()) || !User.IsInRole(Role.SalesManager.ToString()))
-            {
-                RedirectToPage("/Account/Login", new { errorMsg = "You are not admin!." });
-            }
-
             Orders = orderManager.GetAllOrders();
 
             if (!string.IsNullOrEmpty(errorMsg))

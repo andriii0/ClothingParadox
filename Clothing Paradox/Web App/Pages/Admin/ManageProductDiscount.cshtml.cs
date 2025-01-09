@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Web_App.Pages.Admin
 {
-    [Authorize]
+    [Authorize(Roles = $"{nameof(Role.Admin)},{nameof(Role.SalesManager)}")]
     public class ManageProductDiscountModel : PageModel
     {
         public Product? product { get; set; }
@@ -23,12 +23,6 @@ namespace Web_App.Pages.Admin
 
         public IActionResult? OnGet(int productId, string? errorMsg, string? message)
         {
-            if (!User.IsInRole(Role.Admin.ToString()) || !User.IsInRole(Role.SalesManager.ToString()))
-            {
-                return RedirectToPage("/Account/Login", new { errorMsg = "You are not admin!." });
-            }
-
-
             product = productManager.GetProductInfo(productId);
             return Page();
         }

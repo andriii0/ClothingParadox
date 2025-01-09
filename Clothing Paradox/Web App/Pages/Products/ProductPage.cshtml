@@ -1,4 +1,6 @@
 ﻿@page "/ProductPage{productId:int}"
+@using BLLClassLibrary.Enums
+@using Microsoft.AspNetCore.Mvc.TagHelpers
 @model Web_App.Pages.Products.ProductPageModel
 @{
     Layout = "_Layout";
@@ -95,10 +97,10 @@
                 <button type="submit" id="add-to-cart-btn" class="btn btn-primary mt-3">Add to Cart</button>
             </form>
             
-            @if (User.IsInRole("Admin") || User.IsInRole("SalesManager"))
+            @if (User.IsInRole(Role.Admin.ToString()) || User.IsInRole(Role.SalesManager.ToString()))
             {
                 <div class="mt-3">
-                    <form method="get" asp-page="/Admin/ManageProductDiscount" asp-route-productId="Model.productModel.Id" novalidate>
+                    <form method="get" asp-page="/Admin/ManageProductDiscount" asp-route-productId="Model.product.Id" novalidate>
                         <button type="submit" class="btn btn-warning">
                             Manage Discounts
                         </button>

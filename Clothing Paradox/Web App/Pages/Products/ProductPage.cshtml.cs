@@ -36,13 +36,13 @@ namespace Web_App.Pages.Products
                 var productTagIds = product.Tags.Select(tag => tag.Id).ToList();
                 HttpContext.Session.AddViewedProductTags(productTagIds);
                 HttpContext.Session.AddViewedProductId(product.Id);
+
+                productModel = new ProductModel(product);
             }
             catch (Exception e)
             {
                 OnGet(productId, errorMsg: "Product was not found");
             }
-
-            productModel = new ProductModel(product);
 
             return Page();
         }
