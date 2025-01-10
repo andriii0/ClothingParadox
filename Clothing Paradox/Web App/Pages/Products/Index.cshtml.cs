@@ -23,18 +23,18 @@ namespace Web_App.Pages.Products
         {
             this.productManager = productManager;
             this.tagManager = tagManager;
-
             TopCategories = new List<CategoryViewModel>
             {
-                new CategoryViewModel { Name = "Topwear", ImageUrl = null, Url = "Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Topwear" },
-                new CategoryViewModel { Name = "Bottomwear", ImageUrl = null, Url = "Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Bottomwear" },
-                new CategoryViewModel { Name = "Footwear", ImageUrl = null, Url = "Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Footwear" },
-                new CategoryViewModel { Name = "Accessories", ImageUrl = null, Url = "Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Accessories" },
-                new CategoryViewModel { Name = "Outerwear", ImageUrl = null, Url = "Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Outerwear" },
-                new CategoryViewModel { Name = "Unisex", ImageUrl = null, Url = "Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Unisex" },
-                new CategoryViewModel { Name = "Men", ImageUrl = null, Url = "Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Men" },
-                new CategoryViewModel { Name = "Women", ImageUrl = null, Url = "Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Women" }
+                new CategoryViewModel { Name = "Topwear", ImageUrl = null, Url = "/Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Topwear" },
+                new CategoryViewModel { Name = "Bottomwear", ImageUrl = null, Url = "/Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Bottomwear" },
+                new CategoryViewModel { Name = "Footwear", ImageUrl = null, Url = "/Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Footwear" },
+                new CategoryViewModel { Name = "Accessories", ImageUrl = null, Url = "/Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Accessories" },
+                new CategoryViewModel { Name = "Outerwear", ImageUrl = null, Url = "/Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Outerwear" },
+                new CategoryViewModel { Name = "Unisex", ImageUrl = null, Url = "/Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Unisex" },
+                new CategoryViewModel { Name = "Men", ImageUrl = null, Url = "/Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Men" },
+                new CategoryViewModel { Name = "Women", ImageUrl = null, Url = "/Search?page=1&name=&brand=&collectionName=&condition=&includeVintage=true&tags=Women" }
             };
+
         }
 
         public void OnGet()

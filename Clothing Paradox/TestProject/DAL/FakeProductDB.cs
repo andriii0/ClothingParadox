@@ -1,4 +1,5 @@
 ﻿using BLLClassLibrary.Entities;
+using BLLClassLibrary.Enums;
 using BLLClassLibrary.Interfaces.DALInterfaces;
 using System;
 using System.Collections.Generic;
@@ -45,32 +46,72 @@ namespace TestProject.DAL
             return new List<Product>(products);
         }
 
-        public List<Product> SearchProducts(string search, bool? isVintage)
+        public List<Product> SearchProductsPaged(string search, bool? isVintage, int skip, int take)
         {
-            List<Product> filteredProducts = new List<Product>(products);
+            var filteredProducts = products.AsEnumerable();
 
             if (isVintage.HasValue)
             {
-                filteredProducts = filteredProducts.Where(p =>
-                    (isVintage.Value && p is VintageProduct) || (!isVintage.Value && p is DefaultProduct)).ToList();
+                filteredProducts = filteredProducts.Where(p => isVintage.Value && p is VintageProduct || !isVintage.Value && p is DefaultProduct);
             }
 
-            if (string.IsNullOrEmpty(search))
+            if (!string.IsNullOrEmpty(search))
             {
-                return filteredProducts;
+                search = search.ToLower();
+                filteredProducts = filteredProducts.Where(p =>
+                    (p.Name != null && p.Name.ToLower().Contains(search)) ||
+                    (p.Brand != null && p.Brand.ToLower().Contains(search)) ||
+                    (p.Description != null && p.Description.ToLower().Contains(search)) ||
+                    (p.MadeOf != null && p.MadeOf.ToLower().Contains(search)) ||
+                    (p.OriginCountry != null && p.OriginCountry.ToLower().Contains(search)) ||
+                    p.Price.ToString().Contains(search) ||
+                    p.AmountInStock.ToString().Contains(search) ||
+                    (p.Tags != null && p.Tags.Any(t => t.Name.ToLower().Contains(search))) ||
+                    (p is VintageProduct vp && vp.Condition.ToString().ToLower().Contains(search)));
             }
 
-            search = search.ToLower();
-
-            return filteredProducts.Where(p =>
-                (p.Name != null && p.Name.ToLower().Contains(search)) ||
-                (p.Brand != null && p.Brand.ToLower().Contains(search)) ||
-                (p is DefaultProduct dp && dp.CollectionName != null && dp.CollectionName.ToLower().Contains(search)) ||
-                p.Price.ToString().Contains(search) ||
-                p.AmountInStock.ToString().Contains(search) ||
-                (p is VintageProduct vp && vp.Condition.ToString().ToLower().Contains(search))
-            ).ToList();
+            return filteredProducts.Skip(skip).Take(take).ToList();
         }
+
+        public List<Product> SearchProductsPaged(string? name, string? brand, string? collectionName, bool? includeVintage, Condition? condition, List<Tag>? tags, int skip, int take)
+        {
+            var filteredProducts = products.AsEnumerable();
+
+            if (!string.IsNullOrEmpty(name))
+            {
+                filteredProducts = filteredProducts.Where(p => p.Name != null && p.Name.Contains(name, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrEmpty(brand))
+            {
+                filteredProducts = filteredProducts.Where(p => p.Brand != null && p.Brand.Contains(brand, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrEmpty(collectionName))
+            {
+                filteredProducts = filteredProducts.Where(p =>
+                    p is DefaultProduct dp && dp.CollectionName != null && dp.CollectionName.Contains(collectionName, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (includeVintage.HasValue)
+            {
+                filteredProducts = filteredProducts.Where(p => includeVintage.Value && p is VintageProduct || !includeVintage.Value && p is DefaultProduct);
+            }
+
+            if (condition.HasValue)
+            {
+                filteredProducts = filteredProducts.Where(p => p is VintageProduct vp && vp.Condition == condition.Value);
+            }
+
+            if (tags != null && tags.Count > 0)
+            {
+                var tagIds = tags.Select(t => t.Id).ToList();
+                filteredProducts = filteredProducts.Where(p => p.Tags != null && p.Tags.Any(t => tagIds.Contains(t.Id)));
+            }
+
+            return filteredProducts.Skip(skip).Take(take).ToList();
+        }
+
         public bool ProductExists(string name, string brand)
         {
             return products.Any(p => p.Name?.Equals(name, StringComparison.OrdinalIgnoreCase) == true &&
@@ -79,23 +120,68 @@ namespace TestProject.DAL
 
         public int CountProductsBySearch(string search, bool? isVintage)
         {
-            if (string.IsNullOrEmpty(search) && !isVintage.HasValue)
+            var filteredProducts = products.AsEnumerable();
+
+            if (isVintage.HasValue)
             {
-                return products.Count;
+                filteredProducts = filteredProducts.Where(p => isVintage.Value && p is VintageProduct || !isVintage.Value && p is DefaultProduct);
             }
 
-            search = search?.ToLower();
+            if (!string.IsNullOrEmpty(search))
+            {
+                search = search.ToLower();
+                filteredProducts = filteredProducts.Where(p =>
+                    (p.Name != null && p.Name.ToLower().Contains(search)) ||
+                    (p.Brand != null && p.Brand.ToLower().Contains(search)) ||
+                    (p.Description != null && p.Description.ToLower().Contains(search)) ||
+                    (p.MadeOf != null && p.MadeOf.ToLower().Contains(search)) ||
+                    (p.OriginCountry != null && p.OriginCountry.ToLower().Contains(search)) ||
+                    p.Price.ToString().Contains(search) ||
+                    p.AmountInStock.ToString().Contains(search) ||
+                    (p.Tags != null && p.Tags.Any(t => t.Name.ToLower().Contains(search))) ||
+                    (p is VintageProduct vp && vp.Condition.ToString().ToLower().Contains(search)));
+            }
 
-            return products.Count(p =>
-                (string.IsNullOrEmpty(search) ||
-                 (p.Name != null && p.Name.ToLower().Contains(search)) ||
-                 (p.Brand != null && p.Brand.ToLower().Contains(search)) ||
-                 (p is DefaultProduct dp && dp.CollectionName != null && dp.CollectionName.ToLower().Contains(search)) ||
-                 p.Price.ToString().Contains(search) ||
-                 p.AmountInStock.ToString().Contains(search) ||
-                 (p is VintageProduct vp && vp.Condition.ToString().ToLower().Contains(search))) &&
-                (!isVintage.HasValue || (p is VintageProduct && isVintage.Value) || (p is DefaultProduct && !isVintage.Value))
-            );
+            return filteredProducts.Count();
+        }
+
+        public int CountProductsBySearch(string? name, string? brand, string? collectionName, bool? includeVintage, Condition? condition, List<Tag>? tags)
+        {
+            var filteredProducts = products.AsEnumerable();
+
+            if (!string.IsNullOrEmpty(name))
+            {
+                filteredProducts = filteredProducts.Where(p => p.Name != null && p.Name.Contains(name, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrEmpty(brand))
+            {
+                filteredProducts = filteredProducts.Where(p => p.Brand != null && p.Brand.Contains(brand, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrEmpty(collectionName))
+            {
+                filteredProducts = filteredProducts.Where(p =>
+                    p is DefaultProduct dp && dp.CollectionName != null && dp.CollectionName.Contains(collectionName, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (includeVintage.HasValue)
+            {
+                filteredProducts = filteredProducts.Where(p => includeVintage.Value && p is VintageProduct || !includeVintage.Value && p is DefaultProduct);
+            }
+
+            if (condition.HasValue)
+            {
+                filteredProducts = filteredProducts.Where(p => p is VintageProduct vp && vp.Condition == condition.Value);
+            }
+
+            if (tags != null && tags.Count > 0)
+            {
+                var tagIds = tags.Select(t => t.Id).ToList();
+                filteredProducts = filteredProducts.Where(p => p.Tags != null && p.Tags.Any(t => tagIds.Contains(t.Id)));
+            }
+
+            return filteredProducts.Count();
         }
     }
 }

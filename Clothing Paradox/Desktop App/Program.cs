@@ -29,9 +29,10 @@ namespace Desktop_App
             UserManager userManager = new UserManager(userDal);
             ProductManager productManager = new ProductManager(productDal, imageDal, discountManager);
             TagManager tagManager = new TagManager(tagDal);
+            OrderManager orderManager = new OrderManager(orderDal, discountManager);
 
             ApplicationConfiguration.Initialize();
-            Application.Run(new LoginForm(userManager, productManager, tagManager, discountManager));
+            Application.Run(new LoginForm(userManager, productManager, tagManager, discountManager, orderManager));
         }
     }
 }

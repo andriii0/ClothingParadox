@@ -45,11 +45,11 @@ namespace BLLClassLibrary.Managers
         {
             if (product != null)
             {
+                RemoveInvalidDiscounts(product);
                 Discount? discount = GetDiscountByProductId(product.Id);
                 CreateLowStockDiscount(product); // low stock discount
                 CreateLowPopularityDiscount(product);
                 CreateHolidayDiscount(product);
-                RemoveInvalidDiscounts(product);
 
                 IDiscountStrategy? strategy = discountStrategyFactory.GetStrategy(discount);
                 product.discount = discount;
@@ -109,29 +109,17 @@ namespace BLLClassLibrary.Managers
 
         private decimal CalculateFixedDiscount(decimal price)
         {
-            if (price > 150)
+            return price switch
             {
-                return 25;
-            }
-            else if (price > 100)
-            {
-                return 15;
-            }
-            else if (price > 80)
-            {
-                return 10;
-            }
-            else if (price > 20)
-            {
-                return 5;
-            }
-            else if (price > 10)
-            {
-                return 2;
-            }
-
-            return 0;
+                > 150 => 25,
+                > 100 => 15,
+                > 80 => 10,
+                > 20 => 5,
+                > 10 => 2,
+                _ => 0 
+            };
         }
+
 
         public void CreateHolidayDiscount(Product product)
         {

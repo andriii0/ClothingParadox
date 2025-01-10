@@ -20,7 +20,7 @@ namespace InsertDBConsole
         private static readonly DiscountStrategyPicker discountStrategyFactory = new DiscountStrategyPicker();
         private static readonly IDiscountDAL discountDal = new DiscountDB();
         private static readonly DiscountManager discountManager = new DiscountManager(discountDal, discountStrategyFactory);
-        private static readonly IProductDAL productDal = new ProductDB(TagDal, imageDal);
+        private static readonly IProductDAL productDal = new ProductDB(TagDal, imageDal, discountDal);
         private static readonly ProductManager productManager = new ProductManager(productDal, imageDal, discountManager);
 
         public static List<Product> CreateProductsFromParsedData(List<ParsedProduct> parsedProducts)
@@ -66,7 +66,8 @@ namespace InsertDBConsole
                         tags,
                         parsedProduct.Images,
                         salesCount,
-                        releaseDate
+                        releaseDate,
+                        null
                     );
                 }
                 else
@@ -87,7 +88,8 @@ namespace InsertDBConsole
                         tags,
                         parsedProduct.Images,
                         salesCount,
-                        releaseDate
+                        releaseDate,
+                        null
                     );
                 }
 

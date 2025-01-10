@@ -92,7 +92,7 @@
                                         @if (product.discount != null)
                                         {
                                             <span style="text-decoration: line-through; color: grey;">$@product.Price</span>
-                                            <strong style="margin-left: 10px;">$@product.GetPriceWithDiscount().ToString("F2")</strong>
+                                            <strong style="margin-left: 10px; color: red;">$@product.GetPriceWithDiscount().ToString("F2")</strong>
                                         }
                                         else
                                         {

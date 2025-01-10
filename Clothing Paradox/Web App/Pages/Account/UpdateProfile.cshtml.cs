@@ -19,6 +19,7 @@ namespace Web_App.Pages.Account
         [BindProperty] public string? CurrentPassword { get; set; }
 
         [BindProperty, DataType(DataType.Password)]
+        [Compare("CurrentPassword", ErrorMessage = "New password must be different from the old password")]
         public string? NewPassword { get; set; }
 
         [BindProperty, DataType(DataType.Password)]
@@ -79,22 +80,31 @@ namespace Web_App.Pages.Account
 
             try
             {
-                bool isUpdated;
                 if (!string.IsNullOrEmpty(NewPassword))
                 {
-                    isUpdated = userManager.UpdateUser(user, CurrentPassword, NewPassword);
-                    if (!isUpdated)
+                    if (string.IsNullOrEmpty(CurrentPassword))
                     {
-                        ModelState.AddModelError(string.Empty, "Current password is incorrect.");
+                        ModelState.AddModelError(string.Empty, "Current password is required to set a new password.");
+                        return Page();
+                    }
+
+                    if (CurrentPassword == NewPassword)
+                    {
+                        OnGet(errorMsg: "New password cannot be the same as the current password.");
+                        return Page();
+                    }
+
+                    if (!userManager.UpdateUser(user, CurrentPassword, NewPassword))
+                    {
+                        ModelState.AddModelError(string.Empty, "Failed to update profile. Current password may be incorrect.");
                         return Page();
                     }
                 }
                 else
                 {
-                    isUpdated = userManager.UpdateUser(user, CurrentPassword);
-                    if (!isUpdated)
+                    if (!userManager.UpdateUser(user, string.IsNullOrEmpty(CurrentPassword) ? null : CurrentPassword))
                     {
-                        ModelState.AddModelError(string.Empty, "Failed to update profile. Current password may be incorrect");
+                        ModelState.AddModelError(string.Empty, "Failed to update profile. Current password may be incorrect.");
                         return Page();
                     }
                 }
@@ -108,5 +118,6 @@ namespace Web_App.Pages.Account
             }
 
         }
+
     }
 }

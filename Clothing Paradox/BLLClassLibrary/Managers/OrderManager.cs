@@ -22,31 +22,36 @@ namespace BLLClassLibrary.Managers
 
         public bool AddOrder(Order order, User user, int? discountId = null)
         {
-            if (discountId.HasValue)
+            if (user != null)
             {
-                Discount? discount = discountManager.GetDiscountById(discountId.Value);
-                if (discount != null)
+                if (order.Products.Count > 0 && order.TotalAmount > 0)
                 {
-                    foreach (var product in order.Products.Keys)
+                    if (discountId.HasValue)
                     {
-                        discountManager.ApplyDiscount(product);
+                        Discount? discount = discountManager.GetDiscountById(discountId.Value);
+                        if (discount != null)
+                        {
+                            foreach (var product in order.Products.Keys)
+                            {
+                                discountManager.ApplyDiscount(product);
+                            }
+                        }
                     }
+                    else
+                    {
+                        foreach (var product in order.Products.Keys)
+                        {
+                            discountManager.ApplyDiscount(product);
+                        }
+                    }
+
+                    order.TotalAmount = order.Products.Sum(p => p.Key.GetPriceWithDiscount() * p.Value);
+
+                    return orderDAL.AddOrder(order, user);
                 }
             }
-            else
-            {
-                foreach (var product in order.Products.Keys)
-                {
-                    discountManager.ApplyDiscount(product);
-                }
-            }
-
-            order.TotalAmount = order.Products.Sum(p => p.Key.GetPriceWithDiscount() * p.Value);
-
-            return orderDAL.AddOrder(order, user);
+            return false;
         }
-
-
 
         public bool UpdateOrder(Order order)
         {

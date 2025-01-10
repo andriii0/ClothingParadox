@@ -15,8 +15,10 @@ namespace TestProject.DAL
 
         public bool AddUser(User user)
         {
-            if (users.Any(u => u.Email == user.Email)) return false;
-            user.Id = users.Count + 1; 
+            if (users.Any(u => u.Email.Equals(user.Email, StringComparison.OrdinalIgnoreCase)))
+                return false;
+
+            user.Id = users.Count + 1;
             users.Add(user);
             return true;
         }
@@ -24,16 +26,31 @@ namespace TestProject.DAL
         public bool UpdateUser(User user)
         {
             var existingUser = users.FirstOrDefault(u => u.Id == user.Id);
-            if (existingUser == null) return false;
+            if (existingUser == null)
+                return false;
 
-            users.Remove(existingUser);
-            users.Add(user);
+            existingUser.Name = user.Name;
+            existingUser.DateOfBirth = user.DateOfBirth;
+            existingUser.PhoneNumber = user.PhoneNumber;
+            existingUser.Email = user.Email;
+            existingUser.Address = user.Address;
+            existingUser.City = user.City;
+            existingUser.Country = user.Country;
+            existingUser.PostalCode = user.PostalCode;
+            existingUser.PasswordHash = user.PasswordHash;
+            existingUser.PasswordSalt = user.PasswordSalt;
+            existingUser.Role = user.Role;
+            existingUser.orders = new List<Order>(user.orders);
             return true;
         }
 
         public bool DeleteUser(User user)
         {
-            return users.Remove(user);
+            var existingUser = users.FirstOrDefault(u => u.Id == user.Id);
+            if (existingUser == null)
+                return false;
+
+            return users.Remove(existingUser);
         }
 
         public User GetUserInfo(int id)
@@ -43,12 +60,17 @@ namespace TestProject.DAL
 
         public User GetUserInfoByEmail(string email)
         {
-            return users.FirstOrDefault(u => u.Email == email);
+            return users.FirstOrDefault(u => u.Email.Equals(email, StringComparison.OrdinalIgnoreCase));
         }
 
         public List<User> GetAllUsers()
         {
             return new List<User>(users);
+        }
+
+        public int GetUserCount()
+        {
+            return users.Count;
         }
     }
 }

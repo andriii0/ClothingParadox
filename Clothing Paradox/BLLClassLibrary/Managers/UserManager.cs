@@ -30,15 +30,16 @@ namespace BLLClassLibrary.Managers
         {
             return userDAL.UpdateUser(user);
         }
-        public bool UpdateUser(User user, string currentPassword)
+        public bool UpdateUser(User user, string? currentPassword = null)
         {
-            if (!CheckPassword(user, currentPassword))
+            if (!string.IsNullOrEmpty(currentPassword) && !CheckPassword(user, currentPassword))
             {
                 return false;
             }
 
             return userDAL.UpdateUser(user);
         }
+
         public bool UpdateUser(User user, string currentPassword, string newPassword)
         {
             if (!CheckPassword(user, currentPassword))

@@ -33,15 +33,6 @@
             cuiBorder1 = new CuoreUI.Controls.cuiBorder();
             OrdersLbl = new CuoreUI.Controls.cuiLabel();
             cuiLabel1 = new CuoreUI.Controls.cuiLabel();
-            cuiBorder2 = new CuoreUI.Controls.cuiBorder();
-            CommentsLbl = new CuoreUI.Controls.cuiLabel();
-            cuiLabel3 = new CuoreUI.Controls.cuiLabel();
-            cuiBorder3 = new CuoreUI.Controls.cuiBorder();
-            WishlistItemsLbl = new CuoreUI.Controls.cuiLabel();
-            cuiLabel5 = new CuoreUI.Controls.cuiLabel();
-            cuiBorder4 = new CuoreUI.Controls.cuiBorder();
-            LikesGivenLbl = new CuoreUI.Controls.cuiLabel();
-            cuiLabel7 = new CuoreUI.Controls.cuiLabel();
             PictureBox = new CuoreUI.Controls.cuiPictureBox();
             RoleLbl = new CuoreUI.Controls.cuiLabel();
             TopBarPanel = new CuoreUI.Controls.cuiBorder();
@@ -68,9 +59,6 @@
             cuiBorder12 = new CuoreUI.Controls.cuiBorder();
             NameTxtBox = new TextBox();
             cuiBorder1.SuspendLayout();
-            cuiBorder2.SuspendLayout();
-            cuiBorder3.SuspendLayout();
-            cuiBorder4.SuspendLayout();
             TopBarPanel.SuspendLayout();
             DeleteBorder.SuspendLayout();
             cuiBorder5.SuspendLayout();
@@ -110,13 +98,13 @@
             // 
             cuiBorder1.Controls.Add(OrdersLbl);
             cuiBorder1.Controls.Add(cuiLabel1);
-            cuiBorder1.Location = new Point(28, 566);
+            cuiBorder1.Location = new Point(315, 566);
             cuiBorder1.Name = "cuiBorder1";
             cuiBorder1.OutlineThickness = 1F;
             cuiBorder1.PanelColor = Color.FromArgb(235, 87, 87);
             cuiBorder1.PanelOutlineColor = Color.FromArgb(235, 87, 87);
             cuiBorder1.Rounding = new Padding(15);
-            cuiBorder1.Size = new Size(189, 76);
+            cuiBorder1.Size = new Size(315, 76);
             cuiBorder1.TabIndex = 2;
             // 
             // OrdersLbl
@@ -126,7 +114,7 @@
             OrdersLbl.Font = new Font("Segoe UI Black", 24F, FontStyle.Bold);
             OrdersLbl.ForeColor = Color.White;
             OrdersLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Center;
-            OrdersLbl.Location = new Point(23, 23);
+            OrdersLbl.Location = new Point(168, 12);
             OrdersLbl.Margin = new Padding(4, 3, 4, 3);
             OrdersLbl.Name = "OrdersLbl";
             OrdersLbl.Size = new Size(143, 50);
@@ -139,128 +127,11 @@
             cuiLabel1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
             cuiLabel1.ForeColor = Color.White;
             cuiLabel1.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Center;
-            cuiLabel1.Location = new Point(23, 3);
+            cuiLabel1.Location = new Point(17, 22);
             cuiLabel1.Margin = new Padding(4, 3, 4, 3);
             cuiLabel1.Name = "cuiLabel1";
             cuiLabel1.Size = new Size(143, 26);
             cuiLabel1.TabIndex = 0;
-            // 
-            // cuiBorder2
-            // 
-            cuiBorder2.Controls.Add(CommentsLbl);
-            cuiBorder2.Controls.Add(cuiLabel3);
-            cuiBorder2.Location = new Point(254, 566);
-            cuiBorder2.Name = "cuiBorder2";
-            cuiBorder2.OutlineThickness = 1F;
-            cuiBorder2.PanelColor = Color.FromArgb(87, 188, 144);
-            cuiBorder2.PanelOutlineColor = Color.FromArgb(87, 188, 144);
-            cuiBorder2.Rounding = new Padding(15);
-            cuiBorder2.Size = new Size(189, 76);
-            cuiBorder2.TabIndex = 3;
-            // 
-            // CommentsLbl
-            // 
-            CommentsLbl.BackColor = Color.Transparent;
-            CommentsLbl.Content = "999";
-            CommentsLbl.Font = new Font("Segoe UI Black", 24F, FontStyle.Bold);
-            CommentsLbl.ForeColor = Color.White;
-            CommentsLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Center;
-            CommentsLbl.Location = new Point(23, 23);
-            CommentsLbl.Margin = new Padding(4, 3, 4, 3);
-            CommentsLbl.Name = "CommentsLbl";
-            CommentsLbl.Size = new Size(143, 50);
-            CommentsLbl.TabIndex = 1;
-            // 
-            // cuiLabel3
-            // 
-            cuiLabel3.BackColor = Color.Transparent;
-            cuiLabel3.Content = "COMMENTS";
-            cuiLabel3.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            cuiLabel3.ForeColor = Color.White;
-            cuiLabel3.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Center;
-            cuiLabel3.Location = new Point(23, 3);
-            cuiLabel3.Margin = new Padding(4, 3, 4, 3);
-            cuiLabel3.Name = "cuiLabel3";
-            cuiLabel3.Size = new Size(143, 26);
-            cuiLabel3.TabIndex = 0;
-            // 
-            // cuiBorder3
-            // 
-            cuiBorder3.Controls.Add(WishlistItemsLbl);
-            cuiBorder3.Controls.Add(cuiLabel5);
-            cuiBorder3.Location = new Point(476, 566);
-            cuiBorder3.Name = "cuiBorder3";
-            cuiBorder3.OutlineThickness = 1F;
-            cuiBorder3.PanelColor = Color.FromArgb(60, 60, 60);
-            cuiBorder3.PanelOutlineColor = Color.FromArgb(60, 60, 60);
-            cuiBorder3.Rounding = new Padding(15);
-            cuiBorder3.Size = new Size(189, 76);
-            cuiBorder3.TabIndex = 3;
-            // 
-            // WishlistItemsLbl
-            // 
-            WishlistItemsLbl.BackColor = Color.Transparent;
-            WishlistItemsLbl.Content = "999";
-            WishlistItemsLbl.Font = new Font("Segoe UI Black", 24F, FontStyle.Bold);
-            WishlistItemsLbl.ForeColor = Color.White;
-            WishlistItemsLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Center;
-            WishlistItemsLbl.Location = new Point(23, 23);
-            WishlistItemsLbl.Margin = new Padding(4, 3, 4, 3);
-            WishlistItemsLbl.Name = "WishlistItemsLbl";
-            WishlistItemsLbl.Size = new Size(143, 50);
-            WishlistItemsLbl.TabIndex = 1;
-            // 
-            // cuiLabel5
-            // 
-            cuiLabel5.BackColor = Color.Transparent;
-            cuiLabel5.Content = "WISHLIST\\ ITEMS";
-            cuiLabel5.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            cuiLabel5.ForeColor = Color.White;
-            cuiLabel5.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Center;
-            cuiLabel5.Location = new Point(23, 3);
-            cuiLabel5.Margin = new Padding(4, 3, 4, 3);
-            cuiLabel5.Name = "cuiLabel5";
-            cuiLabel5.Size = new Size(143, 26);
-            cuiLabel5.TabIndex = 0;
-            // 
-            // cuiBorder4
-            // 
-            cuiBorder4.Controls.Add(LikesGivenLbl);
-            cuiBorder4.Controls.Add(cuiLabel7);
-            cuiBorder4.Location = new Point(690, 566);
-            cuiBorder4.Name = "cuiBorder4";
-            cuiBorder4.OutlineThickness = 1F;
-            cuiBorder4.PanelColor = Color.FromArgb(87, 140, 235);
-            cuiBorder4.PanelOutlineColor = Color.FromArgb(87, 140, 235);
-            cuiBorder4.Rounding = new Padding(15);
-            cuiBorder4.Size = new Size(189, 76);
-            cuiBorder4.TabIndex = 3;
-            // 
-            // LikesGivenLbl
-            // 
-            LikesGivenLbl.BackColor = Color.Transparent;
-            LikesGivenLbl.Content = "999";
-            LikesGivenLbl.Font = new Font("Segoe UI Black", 24F, FontStyle.Bold);
-            LikesGivenLbl.ForeColor = Color.White;
-            LikesGivenLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Center;
-            LikesGivenLbl.Location = new Point(23, 23);
-            LikesGivenLbl.Margin = new Padding(4, 3, 4, 3);
-            LikesGivenLbl.Name = "LikesGivenLbl";
-            LikesGivenLbl.Size = new Size(143, 50);
-            LikesGivenLbl.TabIndex = 1;
-            // 
-            // cuiLabel7
-            // 
-            cuiLabel7.BackColor = Color.Transparent;
-            cuiLabel7.Content = "LIKES\\ GIVEN";
-            cuiLabel7.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            cuiLabel7.ForeColor = Color.White;
-            cuiLabel7.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Center;
-            cuiLabel7.Location = new Point(23, 3);
-            cuiLabel7.Margin = new Padding(4, 3, 4, 3);
-            cuiLabel7.Name = "cuiLabel7";
-            cuiLabel7.Size = new Size(143, 26);
-            cuiLabel7.TabIndex = 0;
             // 
             // PictureBox
             // 
@@ -629,9 +500,6 @@
             Controls.Add(TopBarPanel);
             Controls.Add(RoleLbl);
             Controls.Add(PictureBox);
-            Controls.Add(cuiBorder4);
-            Controls.Add(cuiBorder3);
-            Controls.Add(cuiBorder2);
             Controls.Add(cuiBorder1);
             Controls.Add(cuiSeparator2);
             Controls.Add(cuiSeparator1);
@@ -641,9 +509,6 @@
             Text = "Employees";
             Load += UserInfoForm_Load;
             cuiBorder1.ResumeLayout(false);
-            cuiBorder2.ResumeLayout(false);
-            cuiBorder3.ResumeLayout(false);
-            cuiBorder4.ResumeLayout(false);
             TopBarPanel.ResumeLayout(false);
             DeleteBorder.ResumeLayout(false);
             cuiBorder5.ResumeLayout(false);
@@ -670,15 +535,6 @@
         private CuoreUI.Controls.cuiBorder cuiBorder1;
         private CuoreUI.Controls.cuiLabel OrdersLbl;
         private CuoreUI.Controls.cuiLabel cuiLabel1;
-        private CuoreUI.Controls.cuiBorder cuiBorder2;
-        private CuoreUI.Controls.cuiLabel CommentsLbl;
-        private CuoreUI.Controls.cuiLabel cuiLabel3;
-        private CuoreUI.Controls.cuiBorder cuiBorder3;
-        private CuoreUI.Controls.cuiLabel WishlistItemsLbl;
-        private CuoreUI.Controls.cuiLabel cuiLabel5;
-        private CuoreUI.Controls.cuiBorder cuiBorder4;
-        private CuoreUI.Controls.cuiLabel LikesGivenLbl;
-        private CuoreUI.Controls.cuiLabel cuiLabel7;
         private CuoreUI.Controls.cuiPictureBox PictureBox;
         private CuoreUI.Controls.cuiLabel RoleLbl;
         private CuoreUI.Controls.cuiBorder TopBarPanel;

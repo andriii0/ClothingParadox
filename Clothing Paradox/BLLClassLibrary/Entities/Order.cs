@@ -12,11 +12,11 @@ namespace BLLClassLibrary.Entities
     public class Order
     {
         public int OrderId { get; set; }
-        public int CustomerId { get; private set; }
-        public DateTime? Date { get; private set; }
+        public int CustomerId { get; set; }
+        public DateTime? Date { get; set; }
         public OrderStatus? OrderStatus { get; set; }
         public decimal TotalAmount { get; set; }
-        public Dictionary<Product, int> Products { get; private set; } // Product with purchased amount
+        public Dictionary<Product, int> Products { get; set; } // Product with purchased amount
         public string Address { get; set; }
         public string City { get; set; }
         public string Country { get; set; }

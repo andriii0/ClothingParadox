@@ -260,6 +260,15 @@ namespace DAL
                         cmd.Parameters.AddWithValue("@CollectionName", newProduct.CollectionName ?? (object)DBNull.Value);
                     }
 
+                    var existingTags = tagDb.GetProductTags(product.Id).Select(t => t.Id).ToHashSet();
+                    foreach (Tag tag in product.Tags)
+                    {
+                        if (!existingTags.Contains(tag.Id))
+                        {
+                            tagDb.AddTagToProduct(product.Id, tag.Id);
+                        }
+                    }
+
                     int rowsAffected = cmd.ExecuteNonQuery();
                     isUpdated = rowsAffected > 0;
                 }

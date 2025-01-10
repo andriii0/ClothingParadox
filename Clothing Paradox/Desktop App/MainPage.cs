@@ -27,6 +27,7 @@ namespace Desktop_App
         private ProductManager productManager;
         private TagManager tagManager;
         private DiscountManager discountManager;
+        private OrderManager orderManager;
 
         private MainPageManager buttonDesigner;
         public event Action LoggedOut;
@@ -36,7 +37,7 @@ namespace Desktop_App
         private UsersForm usersForm;
         private ProductsForm productsForm;
 
-        public MainPage(User currentUser, UserManager userManager, LoginForm loginForm, ProductManager productManager, TagManager tagManager, DiscountManager discountManager)
+        public MainPage(User currentUser, UserManager userManager, LoginForm loginForm, ProductManager productManager, TagManager tagManager, DiscountManager discountManager, OrderManager orderManager)
         {
             InitializeComponent();
             MainPanel.Height = BtnUsers.Height;
@@ -47,6 +48,7 @@ namespace Desktop_App
             this.productManager = productManager;
             this.tagManager = tagManager;
             this.discountManager = discountManager;
+            this.orderManager = orderManager;
 
             this.loginForm = loginForm;
         }
@@ -103,7 +105,7 @@ namespace Desktop_App
 
         private void MainPage_Load(object sender, EventArgs e)
         {
-            buttonDesigner = new MainPageManager(currentUser, userManager, loginForm, productManager, tagManager, discountManager);
+            buttonDesigner = new MainPageManager(currentUser, userManager, loginForm, productManager, tagManager, discountManager, orderManager);
             WelcomeLbl.Text = $"Welcome, {currentUser.Name}";
             DashboardBtn_Click(sender, e);
         }
@@ -120,7 +122,7 @@ namespace Desktop_App
 
         private void DashboardBtn_Click(object sender, EventArgs e)
         {
-            DashboardForm dashboardForm = new DashboardForm();
+            DashboardForm dashboardForm = new DashboardForm(orderManager, productManager, userManager);
 
             buttonDesigner.ButtonDesign(dashboardForm, PnlNav, BtnUsers);
         }

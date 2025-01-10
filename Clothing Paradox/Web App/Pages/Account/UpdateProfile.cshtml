@@ -67,18 +67,22 @@
 
                 <div class="mb-3">
                     <label for="CurrentPassword" class="form-label">Current Password</label>
-                    <input type="password" id="CurrentPassword" name="CurrentPassword" class="form-control"/>
+                    <input type="password" id="CurrentPassword" name="CurrentPassword" class="form-control" />
+                    <span asp-validation-for="CurrentPassword" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label for="NewPassword" class="form-label">New Password</label>
-                    <input type="password" id="NewPassword" name="NewPassword" class="form-control"/>
+                    <input type="password" id="NewPassword" name="NewPassword" class="form-control" />
+                    <span asp-validation-for="NewPassword" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label for="ConfirmNewPassword" class="form-label">Confirm New Password</label>
-                    <input type="password" id="ConfirmNewPassword" name="ConfirmNewPassword" class="form-control"/>
+                    <input type="password" id="ConfirmNewPassword" name="ConfirmNewPassword" class="form-control" />
+                    <span asp-validation-for="ConfirmNewPassword" class="text-danger"></span>
                 </div>
+
                 
                 @if (!ModelState.IsValid)
                 {

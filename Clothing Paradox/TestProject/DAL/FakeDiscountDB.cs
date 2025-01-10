@@ -14,14 +14,20 @@ namespace TestProject.DAL
 
         public bool CreateDiscount(Discount discount)
         {
-            discount.Id = discounts.Count + 1;
+            if (discounts.Any(d => d.ProductId == discount.ProductId))
+            {
+                return false;
+            }
+
+            discount.Id = discounts.Any() ? discounts.Max(d => d.Id) + 1 : 1;
             discounts.Add(discount);
             return true;
         }
 
+
         public bool DeleteDiscount(int id)
         {
-            var discount = discounts.Find(d => d.Id == id);
+            Discount discount = discounts.FirstOrDefault(d => d.Id == id);
             if (discount != null)
             {
                 discounts.Remove(discount);
@@ -37,17 +43,22 @@ namespace TestProject.DAL
 
         public Discount? GetDiscountById(int id)
         {
-            return discounts.Find(d => d.Id == id);
+            return discounts.FirstOrDefault(d => d.Id == id);
         }
 
         public Discount? GetDiscountByProductId(int productId)
         {
-            return discounts.Find(d => d.ProductId == productId);
+            return discounts.FirstOrDefault(d => d.ProductId == productId);
+        }
+
+        public List<Discount> GetDiscountsByProductId(int productId)
+        {
+            return discounts.Where(d => d.ProductId == productId).ToList();
         }
 
         public bool UpdateDiscount(Discount discount)
         {
-            var existing = discounts.Find(d => d.Id == discount.Id);
+            Discount? existing = discounts.FirstOrDefault(d => d.Id == discount.Id);
             if (existing != null)
             {
                 existing.Name = discount.Name;

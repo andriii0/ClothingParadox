@@ -13,7 +13,7 @@ namespace BLLClassLibrary.Entities
     {
         // set is public because user info is changeable (Desktop UserInfoForm)
         public int Id { get; set; }
-        public string Name { get;  set; }
+        public string Name { get; set; }
         public DateOnly? DateOfBirth { get;  set; }   //DateOnly
         public string PhoneNumber { get; set; }
         public string Email { get; set; }
@@ -23,7 +23,7 @@ namespace BLLClassLibrary.Entities
         public string? PostalCode { get; set; }
         public string? PasswordHash { get; set; } //saving hashed password so set is public 
         public string? PasswordSalt { get; set; }
-        public List<Order>? orders { get; private set; }
+        public List<Order>? orders { get; set; }
         public Role Role { get; set; }
 
 

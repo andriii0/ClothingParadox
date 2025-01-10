@@ -83,6 +83,16 @@ namespace Desktop_App.Properties {
         /// <summary>
         ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap artificial_photography_vB5qtt8X4NA_unsplash {
+            get {
+                object obj = ResourceManager.GetObject("artificial-photography-vB5qtt8X4NA-unsplash", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap general_img_portrait {
             get {
                 object obj = ResourceManager.GetObject("general-img-portrait", resourceCulture);

@@ -110,6 +110,7 @@ namespace DALClassLibrary
         {
             bool result = false;
 
+
             try
             {
                 using (SqlCommand cmd = GetCommand(ADD_PRODUCT_TAG))

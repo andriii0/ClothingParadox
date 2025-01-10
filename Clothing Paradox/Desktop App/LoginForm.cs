@@ -11,17 +11,19 @@ namespace Desktop_App
         private ProductManager productManager;
         private TagManager tagManager;
         private DiscountManager discountManager;
+        private OrderManager orderManager;
 
         private MainPage mainForm;
-        private bool DebugMode = true;
+        private bool DebugMode = false;
 
-        public LoginForm(UserManager userManager, ProductManager productManager, TagManager tagManager, DiscountManager discountManager)
+        public LoginForm(UserManager userManager, ProductManager productManager, TagManager tagManager, DiscountManager discountManager, OrderManager orderManager)
         {
             InitializeComponent();
             this.userManager = userManager; 
             this.productManager = productManager;
             this.tagManager = tagManager;
             this.discountManager = discountManager;
+            this.orderManager = orderManager;
 
             if (DebugMode == true)
             {
@@ -48,7 +50,7 @@ namespace Desktop_App
 
                 if (user.Role == Role.Admin || user.Role == Role.SalesManager)
                 {
-                    mainForm = new MainPage(user, userManager, this, productManager, tagManager, discountManager);
+                    mainForm = new MainPage(user, userManager, this, productManager, tagManager, discountManager, orderManager);
                     mainForm.Show();
                     mainForm.LoggedOut += () => PasswordTxtBox.Clear();
                     this.Hide();
