@@ -19,7 +19,6 @@ namespace BLLClassLibrary.Interfaces.DALInterfaces
         List<Product> SearchProductsPaged(string? name, string? brand, string? collectionName, bool? includeVintage, Condition? condition, List<Tag>? tags, int skip, int take);
         bool ProductExists(string name, string brand);
         int CountProductsBySearch(string search, bool? isVintage);
-
         int CountProductsBySearch(string? name, string? brand, string? collectionName, bool? includeVintage, Condition? condition, List<Tag>? tags);
     }
 }

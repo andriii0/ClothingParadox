@@ -39,7 +39,6 @@ namespace BLLClassLibrary.Managers
 
             return userDAL.UpdateUser(user);
         }
-
         public bool UpdateUser(User user, string currentPassword, string newPassword)
         {
             if (!CheckPassword(user, currentPassword))
@@ -96,7 +95,6 @@ namespace BLLClassLibrary.Managers
             string hashedPassword = HashPassword(password, user.PasswordSalt);
             return user.PasswordHash == hashedPassword;
         }
-
         private string HashPassword(string password, string salt)
         {
             using (var sha256 = SHA256.Create())
@@ -115,12 +113,10 @@ namespace BLLClassLibrary.Managers
             }
             return Convert.ToBase64String(saltBytes);
         }
-
         public List<User> GetAllUsers()
         {
             return userDAL.GetAllUsers();
         }
-
         public bool ValidateEmail(string email)
         {
             var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
@@ -131,7 +127,6 @@ namespace BLLClassLibrary.Managers
             List<User> users = GetAllUsers();
             return users.Any(user => user.Email == email);
         }
-
         public int GetUserCount()
         {
             return userDAL.GetUserCount();
