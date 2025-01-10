@@ -63,16 +63,23 @@ namespace Web_App.Pages.Admin
         {
             try
             {
-                var discount = new Discount(
-                    id: 0,
-                    name: discountName,
-                    value: discountValue,
-                    isPercentage: isPercentage,
-                    productId: productId
-                );
+                if (discountValue > 0)
+                {
+                    Discount discount = new Discount(
+                        id: 0,
+                        name: discountName,
+                        value: discountValue,
+                        isPercentage: isPercentage,
+                        productId: productId
+                    );
 
-                discountManager.CreateDiscount(discount);
-                OnGet(productId: productId, errorMsg: null, message: "Discount created successfully!");
+                    discountManager.CreateDiscount(discount);
+                    OnGet(productId: productId, errorMsg: null, message: "Discount created successfully!");
+                }
+                else
+                {
+                    OnGet(productId: product.Id, errorMsg: "You can`t make discount negative", message: null);
+                }
             }
             catch (Exception e)
             {
