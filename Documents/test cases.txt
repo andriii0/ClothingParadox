@@ -1,0 +1,16 @@
+Products
+CRUD of the product is available to both the Sales manager and the admin only on the desktop. The product can be made either regular or vintage. As a result of creating the product, a special algorithm will offer you a recommended price depending on the product itself. You can also add a product image when creating or editing by inserting a direct link (url) to the image you want to add. You can also delete an image. The image that is currently displayed will be deleted.
+
+Users
+User creation and update is available both on the web and on the desktop. However, account management on the desktop is only available to the Admin. Only the Admin can delete accounts, and only on the desktop.
+
+Discounts
+To see discounts on products, just go to the website. I made it so that discounts added by algorithms were available for the first products that you see on the main page and on the search page. To add / remove a discount, you need to go to the product page from the admin account or sales manager, and click on the "Manage discounts" button. There you can create the desired discount.
+
+Tags
+Tags can be created/updated/deleted only on the desktop. Both the admin and the sales manager can do this. Also, adding tags to a product is available on the desktop, on the product page itself when creating or changing a product. To do this, click on the "Tags label: (click to edit)"  at the very top of the page
+
+Orders
+Orders can only be viewed on the web. When logging in as Sales manager or Admin, the Admin Panel appears on the header at the top, where you can view orders, and by clicking on Info of any of them, you can see all the information about the order (including products, address, customer id, date of creation, and the total price of the order) and change their status. You can delete orders by clicking on the Delete button. When creating an order, the site will ask the user for the address, postal code, city, and country, if the user has not entered this data in his account. If the user has added this data about himself, it will be automatically inserted into the text boxes.
+
+
