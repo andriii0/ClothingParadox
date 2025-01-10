@@ -78,12 +78,12 @@ namespace Web_App.Pages.Admin
                 }
                 else
                 {
-                    OnGet(productId: product.Id, errorMsg: "You can`t make discount negative", message: null);
+                    OnGet(productId: productId, errorMsg: "You can`t make discount negative", message: null);
                 }
             }
             catch (Exception e)
             {
-                OnGet(productId: product.Id, errorMsg: "Could not create discount: " + e.Message, message: null);
+                OnGet(productId: productId, errorMsg: "Could not create discount: " + e.Message, message: null);
             }
 
             return Page();
