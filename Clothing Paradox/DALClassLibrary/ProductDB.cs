@@ -31,7 +31,7 @@ namespace DAL
         ";
 
         private const string SEARCH_PRODUCTS_PAGED_BY_PARAMS = @"
-            SELECT P.*
+            SELECT DISTINCT P.*
             FROM Products P
             INNER JOIN ProductTags PT ON P.Id = PT.ProductId
             INNER JOIN Tags T ON PT.TagId = T.Id
@@ -40,9 +40,7 @@ namespace DAL
                 (@Brand IS NULL OR P.Brand LIKE '%' + @Brand + '%') AND
                 (@CollectionName IS NULL OR P.CollectionName LIKE '%' + @CollectionName + '%') AND
                 (@IncludeVintage IS NULL OR @IncludeVintage = 1 OR (@IncludeVintage = 0 AND P.IsVintage = 0)) AND
-                (@Condition IS NULL OR P.Condition = @Condition)
-            GROUP BY P.Id, P.Name, P.Brand, P.Description, P.MadeOf, P.OriginCountry, P.Size, P.AmountInStock, P.IsVintage, P.Condition, P.ReleaseDate, P.CollectionName, P.Price, P.SalesCount
-            HAVING 
+                (@Condition IS NULL OR P.Condition = @Condition) AND
                 (@Tags IS NULL OR 
                 (
                     SELECT COUNT(DISTINCT TagId) 
@@ -52,8 +50,8 @@ namespace DAL
                 ) = (SELECT COUNT(value) FROM STRING_SPLIT(@Tags, ',')))
             ORDER BY P.Id DESC 
             OFFSET ISNULL(@Skip, 0) ROWS FETCH NEXT ISNULL(@Take, 10) ROWS ONLY;
-        ";
 
+        ";
 
         private const string PRODUCT_EXISTS = @"
             SELECT COUNT(*)
@@ -260,14 +258,23 @@ namespace DAL
                         cmd.Parameters.AddWithValue("@CollectionName", newProduct.CollectionName ?? (object)DBNull.Value);
                     }
 
-                    var existingTags = tagDb.GetProductTags(product.Id).Select(t => t.Id).ToHashSet();
-                    foreach (Tag tag in product.Tags)
+                    var existingTagIds = tagDb.GetProductTags(product.Id).Select(t => t.Id);
+                    var productTagIds = product.Tags.Select(t => t.Id);
+
+                    var tagsToAdd = productTagIds.Except(existingTagIds);
+
+                    var tagsToRemove = existingTagIds.Except(productTagIds);
+
+                    foreach (var tagId in tagsToAdd)
                     {
-                        if (!existingTags.Contains(tag.Id))
-                        {
-                            tagDb.AddTagToProduct(product.Id, tag.Id);
-                        }
+                        tagDb.AddTagToProduct(product.Id, tagId);
                     }
+
+                    foreach (var tagId in tagsToRemove)
+                    {
+                        tagDb.RemoveTagFromProduct(product.Id, tagId);
+                    }
+
 
                     int rowsAffected = cmd.ExecuteNonQuery();
                     isUpdated = rowsAffected > 0;
