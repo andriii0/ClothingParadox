@@ -31,27 +31,27 @@ namespace DAL
         ";
 
         private const string SEARCH_PRODUCTS_PAGED_BY_PARAMS = @"
-            SELECT DISTINCT P.*
-            FROM Products P
-            INNER JOIN ProductTags PT ON P.Id = PT.ProductId
-            INNER JOIN Tags T ON PT.TagId = T.Id
-            WHERE 
-                (@Name IS NULL OR P.Name LIKE '%' + @Name + '%') AND
-                (@Brand IS NULL OR P.Brand LIKE '%' + @Brand + '%') AND
-                (@CollectionName IS NULL OR P.CollectionName LIKE '%' + @CollectionName + '%') AND
-                (@IncludeVintage IS NULL OR @IncludeVintage = 1 OR (@IncludeVintage = 0 AND P.IsVintage = 0)) AND
-                (@Condition IS NULL OR P.Condition = @Condition) AND
-                (@Tags IS NULL OR 
-                (
-                    SELECT COUNT(DISTINCT TagId) 
-                    FROM ProductTags PT2 
-                    INNER JOIN Tags T2 ON PT2.TagId = T2.Id 
-                    WHERE PT2.ProductId = P.Id AND T2.Name IN (SELECT value FROM STRING_SPLIT(@Tags, ','))
-                ) = (SELECT COUNT(value) FROM STRING_SPLIT(@Tags, ',')))
-            ORDER BY P.Id DESC 
-            OFFSET ISNULL(@Skip, 0) ROWS FETCH NEXT ISNULL(@Take, 10) ROWS ONLY;
+        SELECT DISTINCT P.*
+        FROM Products P
+        INNER JOIN ProductTags PT ON P.Id = PT.ProductId
+        INNER JOIN Tags T ON PT.TagId = T.Id
+        WHERE 
+            (@Name IS NULL OR P.Name LIKE '%' + @Name + '%') AND
+            (@Brand IS NULL OR P.Brand LIKE '%' + @Brand + '%') AND
+            (@CollectionName IS NULL OR P.CollectionName LIKE '%' + @CollectionName + '%') AND
+            ((@IncludeVintage IS NULL AND P.IsVintage = 0) OR (@IncludeVintage = 1 AND P.IsVintage = 1) OR (@IncludeVintage = 0 AND P.IsVintage = 0)) AND
+            (@Condition IS NULL OR P.Condition = @Condition) AND
+            (@Tags IS NULL OR 
+            (
+                SELECT COUNT(DISTINCT TagId) 
+                FROM ProductTags PT2 
+                INNER JOIN Tags T2 ON PT2.TagId = T2.Id 
+                WHERE PT2.ProductId = P.Id AND T2.Name IN (SELECT value FROM STRING_SPLIT(@Tags, ','))
+            ) = (SELECT COUNT(value) FROM STRING_SPLIT(@Tags, ',')))
+        ORDER BY P.Id DESC 
+        OFFSET ISNULL(@Skip, 0) ROWS FETCH NEXT ISNULL(@Take, 10) ROWS ONLY;
+    ";
 
-        ";
 
         private const string PRODUCT_EXISTS = @"
             SELECT COUNT(*)

@@ -64,7 +64,8 @@
                                 type="checkbox" 
                                 value="@tag.Name" 
                                 id="tag_@tag.Id" 
-                                name="tags" />
+                                name="tags" 
+                                @(Model.SearchModel.Tags?.Contains(tag.Name) == true ? "checked" : "") />
                             <label class="form-check-label" for="tag_@tag.Id">@tag.Name</label>
                         </div>
                     }
