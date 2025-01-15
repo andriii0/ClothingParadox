@@ -16,17 +16,17 @@
                 <input type="hidden" name="page" value="1" /> 
 
                 <div class="mb-3">
-                    <label for="name" class="form-label">Name</label>
-                    <input type="text" id="name" name="name" class="form-control" value="@Model.SearchModel.Name">
+                    <label asp-for="SearchModel.Name" class="form-label">Name</label>
+                    <input type="text" id="name" name="name" class="form-control">
                 </div>
 
                 <div class="mb-3">
-                    <label for="brand" class="form-label">Brand</label>
+                    <label asp-for="SearchModel.Brand" class="form-label">Brand</label>
                     <input type="text" id="brand" name="brand" class="form-control" value="@Model.SearchModel.Brand">
                 </div>
 
                 <div class="mb-3">
-                    <label for="collectionName" class="form-label">Collection</label>
+                    <label asp-for="SearchModel.CollectionName" class="form-label">Collection</label>
                     <input type="text" id="collectionName" name="collectionName" class="form-control" value="@Model.SearchModel.CollectionName">
                 </div>
                 <div class="mb-3" id="conditionFilter" style="display:@(Model.SearchModel.IncludeVintage == true ? "" : "none");">
@@ -40,22 +40,22 @@
                     </select>
                 </div>
                 <div class="form-check">
-                    <input type="hidden" name="includeVintage" value="false" />
-                    <input
+                    <input 
                         type="checkbox"
                         id="includeVintage"
                         name="includeVintage"
                         class="form-check-input"
                         value="true"
-                        @(Model.SearchModel.IncludeVintage == true ? "checked" : "")
+                        asp-for="SearchModel.IncludeVintage"
                         onchange="
-                document.getElementById('conditionFilter').style.display = this.checked ? '' : 'none'; 
-            "/>
-                    <label class="form-check-label" for="includeVintage">Include vintage products</label>
+            document.getElementById('conditionFilter').style.display = this.checked ? '' : 'none'; 
+        " />
+                    <label class="form-check-label" asp-for="SearchModel.IncludeVintage">Include vintage products</label>
                 </div>
 
+
                 <div class="mb-3">
-                    <label for="tags" class="form-label">Tags</label>
+                    <label asp-for="SearchModel.Tags" class="form-label">Tags</label>
                     @foreach (var tag in Model.Tags)
                     {
                         <div class="form-check">
@@ -64,8 +64,7 @@
                                 type="checkbox" 
                                 value="@tag.Name" 
                                 id="tag_@tag.Id" 
-                                name="tags" 
-                                @(Model.SearchModel.Tags?.Contains(tag.Name) == true ? "checked" : "")>
+                                name="tags" />
                             <label class="form-check-label" for="tag_@tag.Id">@tag.Name</label>
                         </div>
                     }

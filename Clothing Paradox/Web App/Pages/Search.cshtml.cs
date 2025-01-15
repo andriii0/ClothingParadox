@@ -37,10 +37,11 @@ namespace Web_App.Pages
             string? name,
             string? brand,
             string? collectionName,
-            bool? includeVintage,
+            bool includeVintage,
             Condition? condition,
             string[]? tags)
         {
+
             if (includeVintage == false || includeVintage == null)
             {
                 condition = null;
@@ -49,7 +50,7 @@ namespace Web_App.Pages
             SearchModel.Name = name;
             SearchModel.Brand = brand;
             SearchModel.CollectionName = collectionName;
-            SearchModel.IncludeVintage = includeVintage ?? true;
+            SearchModel.IncludeVintage = includeVintage;
             SearchModel.Condition = condition;
             SearchModel.Tags = tags?.ToList() ?? new List<string>();
 
@@ -94,7 +95,7 @@ namespace Web_App.Pages
                 { "name", SearchModel.Name },
                 { "brand", SearchModel.Brand },
                 { "collectionName", SearchModel.CollectionName },
-                { "includeVintage", SearchModel.IncludeVintage?.ToString() },
+                { "includeVintage", SearchModel.IncludeVintage.ToString() },
                 { "condition", SearchModel.Condition?.ToString() },
                 { "tags", SearchModel.Tags != null && SearchModel.Tags.Count > 0 ? string.Join(",", SearchModel.Tags) : null }
             };
