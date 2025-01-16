@@ -9,7 +9,7 @@ namespace Web_App.DTO
         public string? CollectionName { get; set; }
         public bool IncludeVintage { get; set; } 
         public Condition? Condition { get; set; }
-        public List<string>? Tags { get; set; }
+        public List<string>? Tags { get; set; } = new List<string>();
 
         public SearchModel() { }
     }

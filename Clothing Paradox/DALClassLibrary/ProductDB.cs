@@ -39,7 +39,7 @@ namespace DAL
             (@Name IS NULL OR P.Name LIKE '%' + @Name + '%') AND
             (@Brand IS NULL OR P.Brand LIKE '%' + @Brand + '%') AND
             (@CollectionName IS NULL OR P.CollectionName LIKE '%' + @CollectionName + '%') AND
-            ((@IncludeVintage IS NULL AND P.IsVintage = 0) OR (@IncludeVintage = 1 AND P.IsVintage = 1) OR (@IncludeVintage = 0 AND P.IsVintage = 0)) AND
+            (@IncludeVintage IS NULL OR @IncludeVintage = 1 OR (@IncludeVintage = 0 AND P.IsVintage = 0)) AND
             (@Condition IS NULL OR P.Condition = @Condition) AND
             (@Tags IS NULL OR 
             (

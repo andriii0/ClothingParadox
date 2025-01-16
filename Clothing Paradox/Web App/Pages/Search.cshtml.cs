@@ -14,47 +14,52 @@ namespace Web_App.Pages
 
         [BindProperty]
         public SearchModel SearchModel { get; set; }
-        public int TotalProductsCount { get; set; }
-        public List<Product> Products { get; private set; }
-        public List<Tag> Tags { get; private set; }
-        public List<Condition> Conditions { get; private set; }
+        public List<Product> Products { get; private set; } = new();
+        public List<Tag> Tags { get; private set; } = new();
+        public List<Condition> Conditions { get; private set; } = Enum.GetValues<Condition>().ToList();
 
         public int PageSize { get; set; } = 21;
-        public int currentPage { get; set; }
+        public int CurrentPage { get; private set; }
+        public int TotalProductsCount { get; private set; }
+
+        public int TotalPages { get; private set; }
+        public int StartPage { get; private set; }
+        public int EndPage { get; private set; }
 
         public SearchPageModel(ProductManager productManager, TagManager tagManager)
         {
             this.productManager = productManager;
             this.tagManager = tagManager;
-            this.SearchModel = new SearchModel();
-            this.Products = new List<Product>();
-            this.Tags = new List<Tag>();
-            this.Conditions = Enum.GetValues<Condition>().ToList();
+            SearchModel = new SearchModel();
         }
 
-        public IActionResult? OnGet(
-            int? currentPage,
-            string? name,
-            string? brand,
-            string? collectionName,
-            bool includeVintage,
-            Condition? condition,
-            string[]? tags)
+        public IActionResult OnGet(int? currentPage, SearchModel searchModel)
         {
-
-            if (includeVintage == false || includeVintage == null)
+            if (searchModel != null)
             {
-                condition = null;
+                SearchModel = searchModel;
+                SearchModel.IncludeVintage = true;
             }
 
-            SearchModel.Name = name;
-            SearchModel.Brand = brand;
-            SearchModel.CollectionName = collectionName;
-            SearchModel.IncludeVintage = includeVintage;
-            SearchModel.Condition = condition;
-            SearchModel.Tags = tags?.ToList() ?? new List<string>();
+            Search(currentPage ?? 1);
 
+            return Page();
+        }
+
+
+        public void OnPost(int currentPage = 1)
+        {
+            Search(currentPage);
+            if (SearchModel.IncludeVintage == null)
+            {
+                SearchModel.IncludeVintage = true;
+            }
+        }
+
+        private void Search(int currentPage)
+        {
             Tags = tagManager.GetAllTags();
+
 
             TotalProductsCount = productManager.CountProductsBySearch(
                 SearchModel.Name,
@@ -65,13 +70,16 @@ namespace Web_App.Pages
                 Tags.Where(t => SearchModel.Tags.Contains(t.Name)).ToList()
             );
 
-            int totalPages = TotalProductsCount > 0
+            TotalPages = TotalProductsCount > 0
                 ? (int)Math.Ceiling((double)TotalProductsCount / PageSize)
                 : 1;
 
-            this.currentPage = Math.Clamp(currentPage ?? 1, 1, totalPages);
+            CurrentPage = Math.Clamp(currentPage, 1, TotalPages);
 
-            int skip = (this.currentPage - 1) * PageSize;
+            StartPage = Math.Max(1, CurrentPage - 10);
+            EndPage = Math.Min(TotalPages, CurrentPage + 10);
+
+            int skip = (CurrentPage - 1) * PageSize;
 
             Products = productManager.SearchProductsPaged(
                 SearchModel.Name,
@@ -84,9 +92,11 @@ namespace Web_App.Pages
                 PageSize
             );
 
-            return Page();
+            if (Products.Count == 0 && CurrentPage > 1)
+            {
+                Search(CurrentPage - 1);
+            }
         }
-
         public string GeneratePageUrl(int page)
         {
             var queryParams = new Dictionary<string, string?>
@@ -97,7 +107,7 @@ namespace Web_App.Pages
                 { "collectionName", SearchModel.CollectionName },
                 { "includeVintage", SearchModel.IncludeVintage.ToString() },
                 { "condition", SearchModel.Condition?.ToString() },
-                { "tags", SearchModel.Tags != null && SearchModel.Tags.Count > 0 ? string.Join(",", SearchModel.Tags) : null }
+                { "tags", SearchModel.Tags != null && SearchModel.Tags.Any() ? string.Join(",", SearchModel.Tags) : null }
             };
 
             var queryString = string.Join("&", queryParams
