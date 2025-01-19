@@ -61,27 +61,25 @@ namespace DAL
 
         private const string COUNT_PRODUCTS_BY_SEARCH = "SELECT COUNT(*) FROM Products WHERE (@Search IS NULL OR Name LIKE @Search OR Brand LIKE @Search OR CollectionName LIKE @Search) AND (@IsVintage IS NULL OR IsVintage = @IsVintage);";
         private const string COUNT_PRODUCTS_BY_PARAMS = @"
-            SELECT COUNT(DISTINCT P.Id)
-            FROM Products P
-            LEFT JOIN ProductTags PT ON P.Id = PT.ProductId
-            LEFT JOIN Tags T ON PT.TagId = T.Id
-            WHERE
-                (@Name IS NULL OR P.Name LIKE '%' + @Name + '%') AND
-                (@Brand IS NULL OR P.Brand LIKE '%' + @Brand + '%') AND
-                (@CollectionName IS NULL OR P.CollectionName LIKE '%' + @CollectionName + '%') AND
-                (@IncludeVintage IS NULL OR @IncludeVintage = 1 OR (@IncludeVintage = 0 AND P.IsVintage = 0)) AND
-                (@Condition IS NULL OR P.Condition = @Condition) AND
-                (@Tags IS NULL OR NOT EXISTS (
-                    SELECT 1
-                    FROM STRING_SPLIT(@Tags, ',') AS TagFilter
-                    WHERE TagFilter.value NOT IN (
-                        SELECT T2.Name
-                        FROM ProductTags PT2
-                        INNER JOIN Tags T2 ON PT2.TagId = T2.Id
-                        WHERE PT2.ProductId = P.Id
-                    )
-                ));
-        ";
+        SELECT COUNT(DISTINCT P.Id)
+        FROM Products P
+        INNER JOIN ProductTags PT ON P.Id = PT.ProductId
+        INNER JOIN Tags T ON PT.TagId = T.Id
+        WHERE
+            (@Name IS NULL OR P.Name LIKE '%' + @Name + '%') AND
+            (@Brand IS NULL OR P.Brand LIKE '%' + @Brand + '%') AND
+            (@CollectionName IS NULL OR P.CollectionName LIKE '%' + @CollectionName + '%') AND
+            (@IncludeVintage IS NULL OR @IncludeVintage = 1 OR (@IncludeVintage = 0 AND P.IsVintage = 0)) AND
+            (@Condition IS NULL OR P.Condition = @Condition) AND
+            (@Tags IS NULL OR 
+            (
+                SELECT COUNT(DISTINCT TagId) 
+                FROM ProductTags PT2 
+                INNER JOIN Tags T2 ON PT2.TagId = T2.Id 
+                WHERE PT2.ProductId = P.Id AND T2.Name IN (SELECT value FROM STRING_SPLIT(@Tags, ','))
+            ) = (SELECT COUNT(value) FROM STRING_SPLIT(@Tags, ',')));
+    ";
+
 
 
         private ITagDAL tagDb;
