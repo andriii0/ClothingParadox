@@ -43,20 +43,20 @@
             TagPanel.PanelColor = Color.FromArgb(224, 224, 224);
             TagPanel.PanelOutlineColor = Color.FromArgb(224, 224, 224);
             TagPanel.Rounding = new Padding(10);
-            TagPanel.Size = new Size(316, 70);
+            TagPanel.Size = new Size(389, 70);
             TagPanel.TabIndex = 0;
             // 
             // TagNameLbl
             // 
             TagNameLbl.BackColor = Color.Transparent;
             TagNameLbl.Content = "Tag\\ name";
-            TagNameLbl.Font = new Font("Segoe UI Black", 15.75F, FontStyle.Bold);
+            TagNameLbl.Font = new Font("Segoe UI Black", 20.75F, FontStyle.Bold);
             TagNameLbl.ForeColor = Color.FromArgb(60, 60, 60);
             TagNameLbl.HorizontalAlignment = CuoreUI.Controls.cuiLabel.HorizontalAlignments.Center;
-            TagNameLbl.Location = new Point(4, 3);
+            TagNameLbl.Location = new Point(4, 6);
             TagNameLbl.Margin = new Padding(4, 3, 4, 3);
             TagNameLbl.Name = "TagNameLbl";
-            TagNameLbl.Size = new Size(308, 64);
+            TagNameLbl.Size = new Size(381, 64);
             TagNameLbl.TabIndex = 1;
             // 
             // TagUC
@@ -65,7 +65,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(TagPanel);
             Name = "TagUC";
-            Size = new Size(316, 70);
+            Size = new Size(389, 70);
             TagPanel.ResumeLayout(false);
             ResumeLayout(false);
         }
