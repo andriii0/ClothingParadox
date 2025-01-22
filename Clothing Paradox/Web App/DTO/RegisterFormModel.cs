@@ -20,7 +20,8 @@ namespace Web_App.DTO
         [DataType(DataType.Password)]
         public string Password { get; set; }
 
-        [Required, MinLength(4)]
+        [Required]
+        [MinLength(4, ErrorMessage = "Password should contain at least 4 symbols")]
         [DataType(DataType.Password)]
         [Compare("Password", ErrorMessage = "Passwords do not match.")]
         public string ConfirmPassword { get; set; }

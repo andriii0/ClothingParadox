@@ -22,7 +22,8 @@ namespace Web_App.Pages.Account
         [Compare("CurrentPassword", ErrorMessage = "New password must be different from the old password")]
         public string? NewPassword { get; set; }
 
-        [BindProperty, DataType(DataType.Password), MinLength(4)]
+        [BindProperty, DataType(DataType.Password)]
+        [MinLength(4, ErrorMessage = "Password should contain at least 4 symbols")]
         [Compare("NewPassword", ErrorMessage = "Passwords do not match.")]
         public string? ConfirmNewPassword { get; set; }
 
