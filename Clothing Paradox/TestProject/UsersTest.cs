@@ -57,7 +57,7 @@ namespace TestProject
                 id: 0,
                 name: "Test User",
                 dateOfBirth: new DateOnly(1990, 1, 1),
-                phoneNumber: "1234567890",
+                phoneNumber: "12345",
                 email: "duplicate@example.com",
                 address: "Test Address",
                 city: "Test City",
@@ -72,7 +72,7 @@ namespace TestProject
                 id: 0,
                 name: "Another User",
                 dateOfBirth: new DateOnly(1991, 2, 1),
-                phoneNumber: "0987654321",
+                phoneNumber: "12345",
                 email: "duplicate@example.com",
                 address: "Another Address",
                 city: "Another City",
@@ -103,13 +103,12 @@ namespace TestProject
         }
 
         [TestMethod]
-        public void ValidateEmail_InvalidEmail_ReturnsFalse()
+        public void ValidateEmail_InvalidEmail_ThrowsException()
         {
             string email = "invalid-email";
 
-            bool result = userManager.ValidateEmail(email);
-
-            Assert.IsFalse(result);
+            Assert.ThrowsException<InvalidOperationException>(() => { userManager.ValidateEmail(email); },
+                "Expected ValidateEmail to throw InvalidOperationException for an invalid email.");
         }
 
         [TestMethod]
