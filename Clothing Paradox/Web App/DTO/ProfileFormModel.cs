@@ -12,7 +12,9 @@ namespace Web_App.DTO
         [Required, EmailAddress]
         public string Email { get; set; }
 
-        [Phone]
+        [Required]
+        [Phone(ErrorMessage = "Invalid phone number format.")]
+        [RegularExpression(@"^\+?[1-9]\d{1,14}$", ErrorMessage = "Invalid phone number format.")]
         public string? PhoneNumber { get; set; }
 
         [DataType(DataType.Date)]

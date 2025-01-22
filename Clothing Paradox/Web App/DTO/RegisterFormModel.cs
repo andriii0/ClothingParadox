@@ -8,7 +8,8 @@ namespace Web_App.DTO
         public string Name { get; set; }
 
         [Required]
-        [DataType(DataType.PhoneNumber)]
+        [Phone(ErrorMessage = "Invalid phone number format.")]
+        [RegularExpression(@"^\+?[1-9]\d{1,14}$", ErrorMessage = "Invalid phone number format.")]
         public string PhoneNumber { get; set; }
 
         [Required]
