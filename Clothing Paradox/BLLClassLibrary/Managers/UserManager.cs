@@ -21,6 +21,8 @@ namespace BLLClassLibrary.Managers
 
         public bool AddUser(User user, string? password)
         {
+            Validate(user);
+            ValidatePassword(password);
             string salt = GenerateSalt();
             user.PasswordSalt = salt;
             user.PasswordHash = HashPassword(password, salt);
@@ -28,10 +30,12 @@ namespace BLLClassLibrary.Managers
         }
         public bool UpdateUser(User user)
         {
+            Validate(user);
             return userDAL.UpdateUser(user);
         }
         public bool UpdateUser(User user, string? currentPassword = null)
         {
+            Validate(user);
             if (!string.IsNullOrEmpty(currentPassword) && !CheckPassword(user, currentPassword))
             {
                 return false;
@@ -41,10 +45,12 @@ namespace BLLClassLibrary.Managers
         }
         public bool UpdateUser(User user, string currentPassword, string newPassword)
         {
+            Validate(user);
             if (!CheckPassword(user, currentPassword))
             {
                 return false; 
             }
+            ValidatePassword(newPassword);
 
             string salt = GenerateSalt();
             user.PasswordSalt = salt;
@@ -119,8 +125,52 @@ namespace BLLClassLibrary.Managers
         }
         public bool ValidateEmail(string email)
         {
-            var emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-            return Regex.IsMatch(email, emailPattern);
+            string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+            bool succes = Regex.IsMatch(email, emailPattern);
+            if (!succes)
+            {
+                throw new InvalidOperationException("Invalid email format!");
+            }
+            return true;
+        }
+
+        public bool ValidatePhone(string phone)
+        {
+            string phonePattern = @"^\+?[1-9]\d{1,14}$";
+            bool succes = Regex.IsMatch(phone, phonePattern);
+            if (!succes)
+            {
+                throw new InvalidOperationException("Invalid phone number format!");
+            }
+            return true;
+        }
+
+        public bool ValidatePassword(string password)
+        {
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                throw new InvalidOperationException("Password cannot be empty!");
+            }
+
+            if (password.Length < 4)
+            {
+                throw new InvalidOperationException("Password must be at least 4 characters long!");
+            }
+
+            return true;
+        }
+
+        public bool Validate(User user)
+        {
+            if (user == null)
+            {
+                throw new InvalidOperationException("User cannot be null!");
+            }
+
+            ValidateEmail(user.Email);
+            ValidatePhone(user.PhoneNumber);
+
+            return true;
         }
         public bool CheckIfUserExists(string email)
         {

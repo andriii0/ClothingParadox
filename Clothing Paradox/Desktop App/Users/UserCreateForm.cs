@@ -58,12 +58,6 @@ namespace Desktop_App.Users
         {
             try
             {
-                if (!userManager.ValidateEmail(EmailTxtBox.Text))
-                {
-                    MessageBox.Show("Please enter a valid email address.");
-                    return false;
-                }
-
                 if (PasswordTxtBox.Text.Length < 4)
                 {
                     MessageBox.Show("Password must be at least 4 characters long.");
