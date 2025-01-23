@@ -17,6 +17,9 @@ namespace Desktop_App
         private MainPage mainForm;
         private bool DebugMode = false;
 
+        private int loginAttempts = 0;  
+        private System.Windows.Forms.Timer lockoutTimer;
+
         public LoginForm(UserManager userManager, ProductManager productManager, TagManager tagManager, DiscountManager discountManager, OrderManager orderManager)
         {
             InitializeComponent();
@@ -31,10 +34,20 @@ namespace Desktop_App
                 LoginTxtBox.Text = "test1";
                 PasswordTxtBox.Text = "test1";
             }
+
+            lockoutTimer = new System.Windows.Forms.Timer();
+            lockoutTimer.Interval = 60000;  // 1 min
+            lockoutTimer.Tick += LockoutTimer_Tick;
         }
 
         private void SubmitButton_Click(object sender, EventArgs e)
         {
+            if (loginAttempts >= 4)
+            {
+                MessageBox.Show("Too many failed attempts. Please try again after 1 minute." + lockoutTimer.);
+                return;
+            }
+
             string login = LoginTxtBox.Text;
             string password = PasswordTxtBox.Text;
 
@@ -51,13 +64,24 @@ namespace Desktop_App
 
                 if (user == null)
                 {
-                    MessageBox.Show("Email is incorrect or user does not exists");
-                    return;
+                    loginAttempts++;
+                    if (loginAttempts >= 4)
+                    {
+                        MessageBox.Show("Too many failed attempts. Please wait for 1 minute.");
+                        lockoutTimer.Start();
+                        return;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Email is incorrect or user does not exist");
+                        return;
+                    }
                 }
 
                 if (user.Role == Role.Admin || user.Role == Role.SalesManager)
                 {
-                    mainForm = new MainPage(user, userManager, this, productManager, tagManager, discountManager, orderManager);
+                    mainForm = new MainPage(user, userManager, this, productManager, tagManager, discountManager,
+                        orderManager);
                     mainForm.Show();
                     mainForm.LoggedOut += () => PasswordTxtBox.Clear();
                     this.Hide();
@@ -70,7 +94,7 @@ namespace Desktop_App
                 {
                     MessageBox.Show("Unknown role");
                 }
-                
+
             }
             catch (NullReferenceException ex)
             {
@@ -85,5 +109,12 @@ namespace Desktop_App
                 MessageBox.Show(ex.Message);
             }
         }
+
+        private void LockoutTimer_Tick(object sender, EventArgs e)
+            {
+                lockoutTimer.Stop();
+                loginAttempts = 0;
+                MessageBox.Show("You can now try to log in again.");
+            }
     }
 }
