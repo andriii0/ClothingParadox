@@ -44,7 +44,7 @@ namespace Desktop_App
         {
             if (loginAttempts >= 4)
             {
-                MessageBox.Show("Too many failed attempts. Please try again after 1 minute." + lockoutTimer.);
+                MessageBox.Show("Too many failed attempts. Please try again after 1 minute.");
                 return;
             }
 
