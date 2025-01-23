@@ -1,4 +1,5 @@
 using System.Data.SqlClient;
+using System.Diagnostics.Eventing.Reader;
 using BLLClassLibrary.Entities;
 using BLLClassLibrary.Enums;
 using BLLClassLibrary.Managers;
@@ -48,6 +49,12 @@ namespace Desktop_App
             {
                 User user = userManager.GetUserInfoByEmail(login, password);
 
+                if (user == null)
+                {
+                    MessageBox.Show("Email is incorrect or user does not exists");
+                    return;
+                }
+
                 if (user.Role == Role.Admin || user.Role == Role.SalesManager)
                 {
                     mainForm = new MainPage(user, userManager, this, productManager, tagManager, discountManager, orderManager);
@@ -63,6 +70,7 @@ namespace Desktop_App
                 {
                     MessageBox.Show("Unknown role");
                 }
+                
             }
             catch (NullReferenceException ex)
             {

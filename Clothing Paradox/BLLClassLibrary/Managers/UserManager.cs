@@ -98,8 +98,13 @@ namespace BLLClassLibrary.Managers
         }
         private bool CheckPassword(User user, string password)
         {
-            string hashedPassword = HashPassword(password, user.PasswordSalt);
-            return user.PasswordHash == hashedPassword;
+            if (user != null)
+            {
+                string hashedPassword = HashPassword(password, user.PasswordSalt);
+                return user.PasswordHash == hashedPassword;
+            }
+
+            return false;
         }
         private string HashPassword(string password, string salt)
         {
